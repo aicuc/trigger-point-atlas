@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GuanTong &lt;trigger-point-atlas&gt; Web Component Embed Demo</title>
+  <script type="importmap">
+    {"imports":{"three":"../src/vendor/three.module.js"}}
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px;
+      background: #0b0d13;
+      color: #f1f5f9;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", sans-serif;
+    }
+    .wrap { max-width: 1200px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    h1 { margin: 0; font-size: 20px; color: #00e5ff; }
+    p { margin: 4px 0 0; font-size: 13px; color: #94a3b8; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: #131824;
+      border: 1px solid rgba(0, 229, 255, 0.18);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 14px; color: #e2e8f0; }
+    code {
+      display: block;
+      margin-bottom: 10px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: #090c12;
+      color: #a3e635;
+      font-size: 11.5px;
+      overflow-x: auto;
+    }
+    .back-link {
+      color: #00e5ff;
+      text-decoration: none;
+      font-size: 13px;
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>GuanTong (观痛) · &lt;trigger-point-atlas&gt; Embed Demo</h1>
+        <p>Drop-in zero-dependency Web Component in English &amp; Chinese with custom GLSL thermography shaders.</p>
+      </div>
+      <a class="back-link" href="../index.html">← Back to Full 3D Studio</a>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <h3>1. English Mode · Pseudo-Sciatica Chain (Thermal IR)</h3>
+        <code>&lt;trigger-point-atlas lang="en" point="TP32" chain="pseudo-sciatica" material="thermal"&gt;</code>
+        <trigger-point-atlas
+          lang="en"
+          point="TP32"
+          chain="pseudo-sciatica"
+          material="thermal"
+          style="height: 520px;">
+        </trigger-point-atlas>
+      </div>
+
+      <div class="card">
+        <h3>2. 中文模式 · 膏肓痛真凶「前中斜角肌」(深层筋膜着色器)</h3>
+        <code>&lt;trigger-point-atlas lang="zh" point="TP05" material="fascia"&gt;</code>
+        <trigger-point-atlas
+          lang="zh"
+          point="TP05"
+          material="fascia"
+          style="height: 520px;">
+        </trigger-point-atlas>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../src/lib/trigger-point-viewer.js"></script>
+</body>
+</html>

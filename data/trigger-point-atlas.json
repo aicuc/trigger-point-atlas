@@ -1,0 +1,4090 @@
+{
+  "name": "guantong-trigger-point-atlas",
+  "version": "1.1.0",
+  "title": "观痛 · 3D 肌筋膜激痛点与牵涉痛反查图谱",
+  "enTitle": "GuanTong — 3D Myofascial Trigger Point, Referred Pain & Posture Chain Atlas",
+  "license": "MIT",
+  "meshLicense": "CC0-1.0 (Adapted MakeHuman hm08 base mesh)",
+  "coordinateFrame": {
+    "units": "MakeHuman normalized atlas frame (1 unit ≈ 22 cm)",
+    "solesY": 0,
+    "kneeY": 2.9,
+    "pelvisNavelY": 5.2,
+    "chestY": 6.2,
+    "c7Y": 6.66,
+    "vertexY": 7.91,
+    "anteriorAxis": "+z",
+    "posteriorAxis": "-z",
+    "bilateralAxis": "±x"
+  },
+  "counts": {
+    "regions": 5,
+    "triggerPoints": 44,
+    "referredZonesTotal": 88,
+    "postureChains": 6,
+    "painComplaints": 10
+  },
+  "regions": [
+    {
+      "id": "head-neck",
+      "name": "头颈颌面",
+      "enName": "Head, Neck & Jaw",
+      "short": "头颈",
+      "enShort": "Head/Neck",
+      "color": "#00e5ff",
+      "cameraView": "head"
+    },
+    {
+      "id": "shoulder-back",
+      "name": "肩背胸廓",
+      "enName": "Shoulder, Back & Thorax",
+      "short": "肩背",
+      "enShort": "Shoulder/Back",
+      "color": "#38bdf8",
+      "cameraView": "back"
+    },
+    {
+      "id": "upper-limb",
+      "name": "上肢手腕",
+      "enName": "Arm, Forearm & Hand",
+      "short": "上肢",
+      "enShort": "Upper Limb",
+      "color": "#22d3ee",
+      "cameraView": "hand"
+    },
+    {
+      "id": "lumbar-pelvis",
+      "name": "腰腹骨盆",
+      "enName": "Lumbar, Abdomen & Pelvis",
+      "short": "腰臀",
+      "enShort": "Lumbar/Pelvis",
+      "color": "#a3e635",
+      "cameraView": "lumbar"
+    },
+    {
+      "id": "lower-limb",
+      "name": "下肢足踝",
+      "enName": "Thigh, Knee, Calf & Foot",
+      "short": "下肢",
+      "enShort": "Lower Limb",
+      "color": "#fb923c",
+      "cameraView": "legs"
+    }
+  ],
+  "postureChains": [
+    {
+      "id": "upper-crossed",
+      "name": "上交叉综合征 · 圆肩驼背乌龟脖链",
+      "enName": "Upper Crossed Syndrome Chain",
+      "subtitle": "胸小肌锁死肩胛前倾 → 上斜方肌/提肩胛肌被迫拉长过劳 → 枕下肌群代偿仰头看屏",
+      "enSubtitle": "Tight Pec Minor tilts scapula anteriorly -> overworked Upper Traps & Levator -> Suboccipital hyperextension",
+      "hotTag": "#脖子痛千万别乱扳#",
+      "enHotTag": "#ForwardHeadPosture",
+      "pointCodes": [
+        "TP14",
+        "TP03",
+        "TP04",
+        "TP01"
+      ],
+      "cameraView": "upper",
+      "mechanism": "久坐探颈盯屏幕时，前侧胸小肌短缩将肩胛骨向前下方拽离胸廓；后侧上斜方肌与提肩胛肌处于“被拉长却仍需持续发力吊住肩膀”的离心过劳状态，最终逼迫颅底枕下肌群剧烈收缩维持视线水平，引发顽固肩颈僵痛与穿透眼眶头痛。切忌只揉后背——必须先松前胸胸小肌！",
+      "enMechanism": "Prolonged screen slouching shortens Pectoralis Minor anteriorly, dragging the scapula into anterior tilt. Upper Trapezius and Levator Scapulae suffer eccentric overload trying to suspend the shoulder girdle, forcing the Suboccipitals to hyperextend the skull to keep eyes level. Release Pec Minor in front BEFORE rubbing the upper back!",
+      "releaseOrder": "① 胸小肌靠门框球压 60s → ② 上斜方肌捏提松解 → ③ 枕下肌群花生球枕底静压 → ④ 收下巴 + 墙角扩胸激活中下斜方肌",
+      "enReleaseOrder": "1. Doorframe ball release on Pec Minor (60s) -> 2. Pincer release Upper Trap -> 3. Peanut ball suboccipital decompression -> 4. Chin-tucks & lower-trap W/Y activation"
+    },
+    {
+      "id": "lower-crossed",
+      "name": "下交叉与久坐腰痛链 · 站起直不起腰",
+      "enName": "Lower Crossed & Desk Low-Back Pain Chain",
+      "subtitle": "久坐髂腰肌短缩拽弯腰椎 → 腰方肌侧向锁死骨盆 → 胸腰竖脊肌僵成铁板",
+      "enSubtitle": "Sitting shortens Iliopsoas -> Quadratus Lumborum splints pelvis -> Erector Spinae locks into spasm",
+      "hotTag": "#久坐臀肌失忆症#",
+      "enHotTag": "#SittingLowBackPain",
+      "pointCodes": [
+        "TP28",
+        "TP27",
+        "TP26",
+        "TP31"
+      ],
+      "cameraView": "lumbar",
+      "mechanism": "连续久坐 3 小时以上，髋屈肌核心「髂腰肌」处于极度缩短状态。当你猛然站起时，缩短的髂腰肌从腰椎前侧死死拽住 L1–L5，迫使后侧腰方肌与竖脊肌爆发保护性痉挛，同时臀肌被交互抑制（臀肌失忆症），表现为“站起前几步弯腰像老头、拼命捶后腰却越捶越痛”。",
+      "enMechanism": "Sitting for hours locks the Iliopsoas in a shortened state. Upon standing, it yanks anteriorly on L1–L5, triggering protective spasm in Quadratus Lumborum and Erector Spinae while reciprocally inhibiting the glutes (\"gluteal amnesia\"). Rubbing the lower back alone fails until the anterior hip flexors are released.",
+      "releaseOrder": "① 髂窝斜向轻柔呼吸松解髂腰肌 → ② 侧卧网球松解腰方肌与臀中肌 → ③ 臀桥唤醒臀大肌",
+      "enReleaseOrder": "1. Gentle breathing release of Iliacus inside ASIS + kneeling psoas stretch -> 2. Side-lying ball release on QL & Glute Medius -> 3. Glute bridges to reverse gluteal amnesia"
+    },
+    {
+      "id": "pseudo-sciatica",
+      "name": "假性坐骨神经痛链 · 90%误以为腰突",
+      "enName": "Pseudo-Sciatica Gluteal Referral Chain",
+      "subtitle": "臀小肌激痛点沿大腿外后侧一路闪电串痛至小腿外踝 + 梨状肌卡压坐骨神经通道",
+      "enSubtitle": "Gluteus Minimus refers pain down lateral thigh/calf to ankle + Piriformis crowds sciatic notch",
+      "hotTag": "#年纪轻轻腰椎间盘突出#",
+      "enHotTag": "#SciaticaMimic",
+      "pointCodes": [
+        "TP32",
+        "TP33",
+        "TP34",
+        "TP31"
+      ],
+      "cameraView": "back",
+      "mechanism": "Travell & Simons 临床经典发现：大量被怀疑“腰椎间盘突出压迫坐骨神经”的腿麻腿痛，真正的激痛点其实藏在髋外侧深层的「臀小肌」与臀深层的「梨状肌」！臀小肌牵涉痛精准覆盖臀下、大腿外后侧、膝外侧直至腓骨外踝，与 L5/S1 根性痛高度重叠，诱因往往只是久坐翘二郎腿或后裤兜揣厚钱包。",
+      "enMechanism": "Travell & Simons demonstrated that Gluteus Minimus trigger points project severe, persistent pain down the posterolateral thigh, knee, and calf to the ankle—indistinguishable to patients from L5/S1 radiculopathy (\"pseudo-sciatica\")—often compounded by Piriformis tension from cross-legged sitting.",
+      "releaseOrder": "① 侧卧靠墙将筋膜球置于大转子上方滚压臀小肌 → ② 坐姿 4 字滚压梨状肌 → ③ 仰卧 4 字抱膝拉伸（若伴随脚尖抬不起或大小便异常请立即就医排查真腰突！）",
+      "enReleaseOrder": "1. Wall ball release above greater trochanter (Glute Minimus) -> 2. Figure-4 ball release on Piriformis -> 3. Supine figure-4 stretch (Seek urgent spine evaluation if progressive weakness or saddle numbness occurs!)"
+    },
+    {
+      "id": "mouse-hand",
+      "name": "鼠标手与手指发麻链 · 颈胸腕三级卡压",
+      "enName": "Thoracic Outlet & Desk Forearm Tingling Chain",
+      "subtitle": "前中斜角肌 + 胸小肌上游胸廓出口牵涉 + 旋前圆肌/腕伸肌群下游双重串麻",
+      "enSubtitle": "Scalenes & Pec Minor upstream referral + Pronator Teres & Wrist Extensors downstream overload",
+      "hotTag": "#手麻不一定是颈椎病#",
+      "enHotTag": "#MouseArmTingling",
+      "pointCodes": [
+        "TP05",
+        "TP14",
+        "TP24",
+        "TP23"
+      ],
+      "cameraView": "front",
+      "mechanism": "悬空架肘握鼠标打字时，不仅前臂旋前圆肌与腕伸肌群持续等长收缩（引发肘外侧痛与大鱼际麻痛），上游颈侧「前中斜角肌」与胸前「胸小肌」更会同时向肩胛骨内侧缝（膏肓区）及桡侧/尺侧手指投射牵涉痛，形成经典的“双卡综合征（Double Crush）”。只贴手腕膏药往往无效！",
+      "enMechanism": "Hovering over a mouse and keyboard creates a classic upstream-downstream chain: Scalenes and Pectoralis Minor refer pain into the medial scapular border and down into the thumb/little finger, while Pronator Teres and Wrist Extensors mimic carpal tunnel and tennis elbow downstream.",
+      "releaseOrder": "① 指腹轻柔滑动松解锁骨上斜角肌外缘（避开动脉神经丛） → ② 胸小肌靠墙球压 → ③ 前臂旋前圆肌与腕伸肌群对侧拇指按压拨筋",
+      "enReleaseOrder": "1. Gentle fingertip glide on lateral Scalenes -> 2. Pec Minor ball release -> 3. Pin-and-stretch Pronator Teres & Wrist Extensors"
+    },
+    {
+      "id": "tech-migraine",
+      "name": "低头族偏头痛与眼眶痛链 · 头痛医颈肩",
+      "enName": "Tech-Neck Migraine & Orbital Headache Chain",
+      "subtitle": "胸锁乳突肌 + 上斜方肌 + 枕下肌群 + 颞肌联合向太阳穴、眉弓与眼眶深处投射跳痛",
+      "enNameShort": "Tech-Neck Migraine",
+      "enSubtitle": "SCM, Upper Trap, Suboccipitals & Temporalis converge onto temple, brow ridge & retro-orbital pain",
+      "hotTag": "#偏头痛居然是肩膀引起的#",
+      "enHotTag": "# CervicogenicHeadache",
+      "pointCodes": [
+        "TP02",
+        "TP03",
+        "TP01",
+        "TP07"
+      ],
+      "cameraView": "head",
+      "mechanism": "吃止痛药反复发作的“偏头痛/眼眶胀痛”，高达 70% 属于肌源性牵涉头痛：上斜方肌打出经典的「问号形牵涉轨迹」直击太阳穴；胸锁乳突肌向眉弓、前额与耳深部放射并伴随头晕恶心；枕下肌群像钢钉从后脑刺向眼球后方；紧咬牙关加班还会激活颞肌锁紧两侧太阳穴。",
+      "enMechanism": "Up to 70% of tension and cervicogenic \"migraines\" originate in neck-jaw myofascial knots: Upper Trapezius fires a question-mark arc straight to the temple; SCM projects to the brow ridge and deep ear with dizziness; Suboccipitals pierce behind the eye; clenching activates Temporalis.",
+      "releaseOrder": "① 微侧头捏起胸锁乳突肌浅表肌腹轻捏（严禁压颈动脉搏动处！） → ② 上斜方肌肩井区捏提 → ③ 花生球枕骨下缘静压呼吸 90s",
+      "enReleaseOrder": "1. Gentle pincer grasp on lifted SCM belly (NEVER press carotid pulse!) -> 2. Upper Trap pincer release -> 3. 90s suboccipital peanut-ball decompression"
+    },
+    {
+      "id": "runner-knee-heel",
+      "name": "跑者膝与足底晨痛链 · 膝痛医臀大腿、跟痛医小腿",
+      "enName": "Runner Knee & Morning Heel-Pain Chain",
+      "subtitle": "阔筋膜张肌/股外侧肌拽偏髌骨轨迹 → 股直肌投射膝前痛 → 比目鱼肌制造“假足底筋膜炎”",
+      "enSubtitle": "TFL & Vastus Lateralis pull patella laterally -> Rectus Femoris refers to kneecap -> Soleus drives heel pain",
+      "hotTag": "#膝盖痛千万别只揉膝盖#",
+      "enHotTag": "#RunnerKneeHeelChain",
+      "pointCodes": [
+        "TP34",
+        "TP36",
+        "TP35",
+        "TP42"
+      ],
+      "cameraView": "legs",
+      "mechanism": "上下楼梯膝盖前侧/外侧刺痛、晨起下床第一步脚后跟像踩钉子，痛点都在关节与足底，但真凶全在上游肌腹！股直肌与股外侧肌的激痛点死死锁住髌骨滑动轨迹并把痛感投射在膝盖骨正前方；而小腿深层「比目鱼肌」更是足跟底痛的头号隐形元凶，盲目踩指压板踩脚后跟反而加重筋膜微撕裂！",
+      "enMechanism": "Kneecap pain on stairs and sharp morning heel pain rarely originate where they hurt: Rectus Femoris and Vastus Lateralis project pain directly over the patella, while deep Soleus knots in the mid-calf refer piercing pain into the plantar heel pad (\"pseudo-plantar fasciitis\").",
+      "releaseOrder": "① 泡沫轴分段慢滚股直肌与股外侧肌（避开髂胫束骨突死碾） → ② 屈膝位筋膜球深压小腿中下段比目鱼肌 → ③ 扶墙屈膝踝背屈拉伸比目鱼肌",
+      "enReleaseOrder": "1. Slow segmental quad/TFL release above knee -> 2. Bent-knee ball compression on lower-mid Soleus -> 3. Bent-knee wall ankle dorsiflexion stretch"
+    }
+  ],
+  "hotPainShortcuts": [
+    {
+      "id": "temple",
+      "label": "太阳穴偏头痛",
+      "enLabel": "Temple Headache",
+      "query": "太阳穴",
+      "primaryCode": "TP03"
+    },
+    {
+      "id": "gaohuang",
+      "label": "肩胛缝膏肓痛",
+      "enLabel": "Inner Scapula Ache",
+      "query": "膏肓",
+      "primaryCode": "TP05"
+    },
+    {
+      "id": "sciatica",
+      "label": "屁股串腿麻(假腰突)",
+      "enLabel": "Sciatica-Like Leg Pain",
+      "query": "假性坐骨神经痛",
+      "primaryCode": "TP32"
+    },
+    {
+      "id": "lowback",
+      "label": "久坐起身直不起腰",
+      "enLabel": "Stiff Low Back Standing",
+      "query": "直不起腰",
+      "primaryCode": "TP28"
+    },
+    {
+      "id": "frontshoulder",
+      "label": "肩前深痛扣不上背扣",
+      "enLabel": "Anterior Shoulder Pain",
+      "query": "肩前痛",
+      "primaryCode": "TP10"
+    },
+    {
+      "id": "numbhand",
+      "label": "鼠标手腕与手指发麻",
+      "enLabel": "Hand & Finger Tingling",
+      "query": "手指发麻",
+      "primaryCode": "TP14"
+    },
+    {
+      "id": "kneestairs",
+      "label": "下楼梯膝盖正前痛",
+      "enLabel": "Anterior Knee on Stairs",
+      "query": "下楼梯膝盖",
+      "primaryCode": "TP35"
+    },
+    {
+      "id": "heel",
+      "label": "晨起下床脚后跟刺痛",
+      "enLabel": "Morning Plantar Heel Pain",
+      "query": "脚后跟刺痛",
+      "primaryCode": "TP42"
+    },
+    {
+      "id": "stiffneck",
+      "label": "落枕脖子转不动",
+      "enLabel": "Stiff Neck / Torticollis",
+      "query": "落枕",
+      "primaryCode": "TP04"
+    },
+    {
+      "id": "toothache",
+      "label": "查不出虫牙的大牙痛",
+      "enLabel": "Mystery Molar Toothache",
+      "query": "大牙痛",
+      "primaryCode": "TP06"
+    }
+  ],
+  "triggerPoints": [
+    {
+      "id": 0,
+      "code": "TP01",
+      "name": "枕下肌群",
+      "enName": "Suboccipital Muscles",
+      "latin": "Mm. suboccipitales",
+      "region": "head-neck",
+      "pos": [
+        0.16,
+        7.03,
+        -0.21
+      ],
+      "bilateral": true,
+      "referredZones": [
+        {
+          "label": "枕后穿透至眼眶深处",
+          "enLabel": "Occiput Piercing Behind Eye",
+          "pos": [
+            0.18,
+            7.51,
+            0.29
+          ],
+          "radius": 0.24
+        },
+        {
+          "label": "颞侧紧箍带状头痛",
+          "enLabel": "Temporal Ghost Headband",
+          "pos": [
+            0.32,
+            7.53,
+            0.08
+          ],
+          "radius": 0.26
+        }
+      ],
+      "symptoms": [
+        "眼眶深处胀痛",
+        "戴紧箍咒头痛",
+        "枕后穿透眼球痛",
+        "看屏幕眼花头昏"
+      ],
+      "enSymptoms": [
+        "Deep retro-orbital ache",
+        "Ghost headband headache",
+        "Occiput-to-eye pain",
+        "Screen eye strain"
+      ],
+      "habitTrigger": "脖子前探（乌龟脖）盯笔记本或躺床垫高枕头刷手机，颅底长期被动后仰折叠。",
+      "enHabitTrigger": "Forward-head laptop posture or propping head on high pillows while scrolling in bed.",
+      "bonyRuler": {
+        "anchorA": {
+          "label": "枕外隆凸 Inion",
+          "enLabel": "External Occipital Protuberance",
+          "pos": [
+            0,
+            7.12,
+            -0.25
+          ]
+        },
+        "anchorB": {
+          "label": "乳突 Mastoid",
+          "enLabel": "Mastoid Process",
+          "pos": [
+            0.31,
+            7.15,
+            -0.06
+          ]
+        },
+        "badge": "枕骨下缘凹陷连线中点",
+        "enBadge": "Suboccipital Groove Midpoint",
+        "tip": "顺后脑勺骨头下缘滑入发际凹陷（风池穴内侧），微收下巴即可摸到深层紧绷小肉柱。",
+        "enTip": "Slide fingers down the back of the skull until they drop into the soft hollow just below the occipital ridge."
+      },
+      "selfRelease": "仰卧将「花生球/双网球套袜子」垫在枕骨下缘凹陷（勿压颈椎骨），闭眼深呼吸静压 90 秒，配合微收下巴点头 10 次。",
+      "enSelfRelease": "Lie supine with a peanut ball tucked just beneath the skull base ridge (not on cervical vertebrae); breathe deeply for 90s with micro chin-nods.",
+      "redFlag": "⚠️ 严禁暴力向后仰头扳脖子或重手法猛戳！此处深层有椎动脉穿行，若出现天旋地转眩晕、复视、吞咽困难或口角发麻请立即停手就医。",
+      "enRedFlag": "⚠️ Never forcefully thrust or jab deeply! The vertebral artery passes right through the suboccipital triangle; stop immediately if vertigo, diplopia, or slurred speech occurs.",
+      "relatedAcupoint": {
+        "code": "GB20",
+        "name": "风池",
+        "url": "https://aicuc.github.io/3d-acupoint-atlas/?point=GB20"
+      },
+      "regionName": "头颈颌面",
+      "enRegionName": "Head, Neck & Jaw",
+      "regionColor": "#00e5ff",
+      "referralSpanCm": 15,
+      "isDistantReferral": true
+    },
+    {
+      "id": 1,
+      "code": "TP02",
+      "name": "胸锁乳突肌",
+      "enName": "Sternocleidomastoid (SCM)",
+      "latin": "M. sternocleidomastoideus",
+      "region": "head-neck",
+      "pos": [
+        0.2,
+        6.84,
+        0.12
+      ],
+      "bilateral": true,
+      "referredZones": [
+        {
+          "label": "前额与眉弓跳痛",
+          "enLabel": "Forehead & Supraorbital Brow",
+          "pos": [
+            0.16,
+            7.62,
+            0.28
+          ],
+          "radius": 0.25
+        },
+        {
+          "label": "眼眶周与鼻窦假痛",
+          "enLabel": "Orbit & Cheek Sinus Mimic",
+          "pos": [
+            0.16,
+            7.45,
+            0.31
+          ],
+          "radius": 0.2
+        },
+        {
+          "label": "耳深部闷痛与头顶痛",
+          "enLabel": "Deep Earache & Vertex",
+          "pos": [
+            0.34,
+            7.34,
+            0.08
+          ],
+          "radius": 0.21
+        }
+      ],
+      "symptoms": [
+        "前额眉棱骨痛",
+        "偏头痛伴头晕恶心",
+        "耳深处闷痛耳鸣",
+        "咽喉异物感干咳"
+      ],
+      "enSymptoms": [
+        "Forehead & brow ache",
+        "Headache with postural dizziness",
+        "Deep ear fullness/tinnitus",
+        "Throat lump sensation"
+      ],
+      "habitTrigger": "双屏办公长期歪头看副屏、侧趴睡觉、仰头刷顶棚或焦虑浅快胸式呼吸。",
+      "enHabitTrigger": "Rotated dual-monitor viewing, stomach sleeping, or chronic upper-chest stress breathing.",
+      "bonyRuler": {
+        "anchorA": {
+          "label": "耳后乳突 Mastoid",
+          "enLabel": "Mastoid Process",
+          "pos": [
+            0.31,
+            7.18,
+            -0.05
+          ]
+        },
+        "anchorB": {
+          "label": "胸骨上窝天突 Notch",
+          "enLabel": "Sternal Notch",
+          "pos": [
+            0,
+            6.67,
+            0.22
+          ]
+        },
+        "badge": "斜索肌腹中段捏起处",
+        "enBadge": "Mid-Belly Pincer Grasp",
+        "tip": "头向对侧微转并略低头，耳后斜向锁骨内端会浮起一条粗壮肌肉索，用拇食指将它向体表「拎起」再轻捏。",
+        "enTip": "Turn head slightly away and tilt chin down so the rope-like SCM pops out; lift the muscle belly away from the neck with a thumb-index pincer."
+      },
+      "selfRelease": "严禁用球顶压！仅用拇指与食指指腹将胸锁乳突肌轻轻向外「捏起拎离颈部」，从锁骨端向耳后分段温柔揉捏 45 秒。",
+      "enSelfRelease": "Pincer-lift ONLY (never press inward with a ball): gently pinch and lift the SCM belly away from underlying vessels for 45s.",
+      "redFlag": "⚠️ 高危禁区：颈内侧紧贴「颈动脉窦」与颈总动脉！绝不可向深处按压搏动点，严禁双侧同时按压（可致反射性晕厥甚至斑块脱落）！",
+      "enRedFlag": "⚠️ CRITICAL ZONE: Overlies the carotid artery & carotid sinus! Never press inward onto a pulse and NEVER compress both sides simultaneously.",
+      "relatedAcupoint": {
+        "code": "TE17",
+        "name": "翳风",
+        "url": "https://aicuc.github.io/3d-acupoint-atlas/?point=TE17"
+      },
+      "regionName": "头颈颌面",
+      "enRegionName": "Head, Neck & Jaw",
+      "regionColor": "#00e5ff",
+      "referralSpanCm": 18,
+      "isDistantReferral": true
+    },
+    {
+      "id": 2,
+      "code": "TP03",
+      "name": "上斜方肌",
+      "enName": "Upper Trapezius",
+      "latin": "M. trapezius (pars descendens)",
+      "region": "head-neck",
+      "pos": [
+        0.52,
+        6.56,
+        -0.09
+      ],
+      "bilateral": true,
+      "referredZones": [
+        {
+          "label": "太阳穴核心跳痛区",
+          "enLabel": "Temple Headache Bullseye",
+          "pos": [
+            0.32,
+            7.5,
+            0.13
+          ],
+          "radius": 0.25
+        },
+        {
+          "label": "颈后外侧问号传导带",
+          "enLabel": "Posterolateral Neck Arc",
+          "pos": [
+            0.25,
+            6.95,
+            -0.18
+          ],
+          "radius": 0.24
+        },
+        {
+          "label": "下颌角酸痛区",
+          "enLabel": "Angle of Jaw Ache",
+          "pos": [
+            0.29,
+            7.18,
+            0.12
+          ],
+          "radius": 0.18
+        }
+      ],
+      "symptoms": [
+        "太阳穴跳痛偏头痛",
+        "偏头痛居然是肩膀引起",
+        "肩井硬如石头",
+        "转头颈侧紧绷痛"
+      ],
+      "enSymptoms": [
+        "Classic temple headache",
+        "Migraine from tight shoulders",
+        "Rock-hard shoulder top",
+        "Posterolateral neck ache"
+      ],
+      "habitTrigger": "键盘桌面过高导致不自觉耸肩打字、单肩背重电脑包、寒冷空调直吹肩颈、打电话夹手机。",
+      "enHabitTrigger": "High desk/armrests forcing shrugged typing, heavy single-strap laptop bags, or cold AC drafts.",
+      "bonyRuler": {
+        "anchorA": {
+          "label": "C7 大椎棘突",
+          "enLabel": "C7 Spinous Process",
+          "pos": [
+            0,
+            6.66,
+            -0.29
+          ]
+        },
+        "anchorB": {
+          "label": "肩峰外端 Acromion",
+          "enLabel": "Lateral Acromion",
+          "pos": [
+            0.9,
+            6.45,
+            -0.05
+          ]
+        },
+        "badge": "颈根↔肩峰连线正中点",
+        "enBadge": "Midpoint C7 <-> Acromion",
+        "tip": "低头摸到脖子后最高凸骨（C7 大椎）与肩膀最外侧骨尖（肩峰），连线正中最高肩岭处一捏即酸爽放射至太阳穴。",
+        "enTip": "Locate C7 at the base of the neck and the bony tip of the shoulder (acromion); pinch the thick free ridge halfway between them."
+      },
+      "selfRelease": "对侧手虎口跨过胸前「钳捏提起」肩岭中点激痛点保持 30–45 秒至酸胀消退；或俯身靠门框用筋膜球顶压肩井中点，配合缓慢侧倾耳朵找肩膀拉伸 20 秒。",
+      "enSelfRelease": "Use opposite hand to pincer-squeeze the mid-fiber ridge for 30–45s, or lean forward into a doorframe with a lacrosse ball on the upper ridge, followed by gentle ear-to-shoulder tilt.",
+      "redFlag": "⚠️ 若上斜方肌属于「锁骨下沉/肩胛下回旋无力」体型，过度暴力拉伸反而越拉越紧；若伴随手臂触电样麻木请排查颈椎神经根。",
+      "enRedFlag": "⚠️ Avoid aggressive neck yanking! If your shoulder blade already sits depressed/drooped, prioritize serratus & upper-rotation strengthening over aggressive stretching.",
+      "relatedAcupoint": {
+        "code": "GB21",
+        "name": "肩井",
+        "url": "https://aicuc.github.io/3d-acupoint-atlas/?point=GB21"
+      },
+      "regionName": "头颈颌面",
+      "enRegionName": "Head, Neck & Jaw",
+      "regionColor": "#00e5ff",
+      "referralSpanCm": 22,
+      "isDistantReferral": true
+    },
+    {
+      "id": 3,
+      "code": "TP04",
+      "name": "提肩胛肌",
+      "enName": "Levator Scapulae",
+      "latin": "M. levator scapulae",
+      "region": "head-neck",
+      "pos": [
+        0.36,
+        6.53,
+        -0.23
+      ],
+      "bilateral": true,
+      "referredZones": [
+        {
+          "label": "颈肩转角僵死痛",
+          "enLabel": "Neck-Shoulder Angle Lock",
+          "pos": [
+            0.34,
+            6.62,
+            -0.22
+          ],
+          "radius": 0.24
+        },
+        {
+          "label": "肩胛骨内侧上缘酸痛",
+          "enLabel": "Superior Medial Scapula Border",
+          "pos": [
+            0.33,
+            6.24,
+            -0.34
+          ],
+          "radius": 0.25
+        }
+      ],
+      "symptoms": [
+        "落枕脖子转不动",
+        "倒车回头看后视镜痛",
+        "颈肩交界死结痛",
+        "肩胛内上角钻痛"
+      ],
+      "enSymptoms": [
+        "Stiff neck (\"cannot check blind spot\")",
+        "Morning torticollis",
+        "Neck-shoulder crook pain",
+        "Upper inner shoulder blade ache"
+      ],
+      "habitTrigger": "歪头睡觉落枕、侧头看文件打字、无扶手悬空手臂办公、背双肩包带过松耸肩。",
+      "enHabitTrigger": "Awkward sleeping pillow angle, typing while looking sideways at papers, or unsupported forearms.",
+      "bonyRuler": {
+        "anchorA": {
+          "label": "C1–C4 横突后侧",
+          "enLabel": "Upper Cervical Transverse",
+          "pos": [
+            0.24,
+            6.9,
+            -0.14
+          ]
+        },
+        "anchorB": {
+          "label": "肩胛骨上角 Sup. Angle",
+          "enLabel": "Superior Angle of Scapula",
+          "pos": [
+            0.38,
+            6.46,
+            -0.26
+          ]
+        },
+        "badge": "肩胛骨内上角附着结节",
+        "enBadge": "Superior Scapular Angle Insertion",
+        "tip": "手搭对侧肩膀把肩胛骨推开，顺肩胛骨内侧缘往上摸到最高「尖角」（肩胛上角），其正上方深层硬结即是落枕元凶。",
+        "enTip": "Palpate along the inner border of the shoulder blade up to its top-inner corner (superior angle); sink fingers through upper trap right into the knot."
+      },
+      "selfRelease": "背靠墙将网球置于「肩胛骨内上角」与颈根交界处（避开骨突），缓慢深呼吸点压 60 秒；随后做「闻腋下拉伸」（头转 45° 低头看向对侧腋窝）20 秒。",
+      "enSelfRelease": "Pin a tennis ball against a wall right above the superior medial corner of the shoulder blade for 60s, followed by a gentle 45° \"smell-your-armpit\" stretch.",
+      "redFlag": "⚠️ 急性落枕期肌肉处于剧烈保护性痉挛，切忌找人暴力“咔嚓扳脖子”，也不要用尖锐按摩头猛怼颈侧肩胛背神经！",
+      "enRedFlag": "⚠️ During acute stiff-neck spasm, never force rotation past pain or allow high-velocity neck cracking; avoid sharp tools near the dorsal scapular nerve.",
+      "relatedAcupoint": {
+        "code": "BL11",
+        "name": "大杼",
+        "url": "https://aicuc.github.io/3d-acupoint-atlas/?point=BL11"
+      },
+      "regionName": "头颈颌面",
+      "enRegionName": "Head, Neck & Jaw",
+      "regionColor": "#00e5ff",
+      "referralSpanCm": 7,
+      "isDistantReferral": false
+    },
+    {
+      "id": 4,
+      "code": "TP05",
+      "name": "前中斜角肌",
+      "enName": "Anterior & Middle Scalenes",
+      "latin": "Mm. scaleni anterior et medius",
+      "region": "head-neck",
+      "pos": [
+        0.31,
+        6.72,
+        0.04
+      ],
+      "bilateral": true,
+      "referredZones": [
+        {
+          "label": "肩胛骨内侧缝「膏肓痛」核心",
+          "enLabel": "Medial Scapular Border (\"Rhomboid Mimic\")",
+          "pos": [
+            0.33,
+            6.14,
+            -0.35
+          ],
+          "radius": 0.28
+        },
+        {
+          "label": "锁骨下前胸放射痛",
+          "enLabel": "Pectoral Upper Chest Zone",
+          "pos": [
+            0.44,
+            6.26,
+            0.34
+          ],
+          "radius": 0.24
+        },
+        {
+          "label": "大拇指与食指桡侧串麻痛",
+          "enLabel": "Thumb & Index Radial Referral",
+          "pos": [
+            1.72,
+            4.26,
+            0.11
+          ],
+          "radius": 0.24
+        }
+      ],
+      "symptoms": [
+        "肩胛骨缝膏肓痛越揉背越痛",
+        "大拇指食指发麻",
+        "前胸锁骨下隐痛",
+        "晨起手胀握不紧拳"
+      ],
+      "enSymptoms": [
+        "Persistent inner shoulder-blade (\"gaohuang\") ache",
+        "Thumb & index finger tingling",
+        "Upper chest ache",
+        "Morning hand puffiness"
+      ],
+      "habitTrigger": "低头驼背用手机、焦虑胸式吸气提肋骨、长期咳嗽哮喘、单侧托腮办公。",
+      "enHabitTrigger": "Slouched phone scrolling, paradoxical upper-chest breathing, chronic coughing, or resting chin on hand.",
+      "bonyRuler": {
+        "anchorA": {
+          "label": "胸锁乳突肌后缘",
+          "enLabel": "Posterior Border of SCM",
+          "pos": [
+            0.22,
+            6.8,
+            0.09
+          ]
+        },
+        "anchorB": {
+          "label": "锁骨中内1/3上窝",
+          "enLabel": "Supraclavicular Fossa",
+          "pos": [
+            0.36,
+            6.62,
+            0.14
+          ]
+        },
+        "badge": "锁骨上窝·胸锁乳突肌外后侧沟",
+        "enBadge": "groove behind SCM above clavicle",
+        "tip": "摸到颈前斜索（胸锁乳突肌）外后缘、锁骨上方约 2 横指的颈侧三角软窝，做一次短促吸鼻子动作会感到指下瞬间绷紧的正是斜角肌！",
+        "enTip": "Place fingertips in the soft triangle just behind the SCM and 2 finger-breadths above the collarbone; take a quick sniff—the muscle contracting under your fingers is the scalenes."
+      },
+      "selfRelease": "仅用并拢指腹贴住胸锁乳突肌后缘，以「3/10 极轻力度」向锁骨方向缓慢推滑配合腹式呼气沉肋骨 45 秒；切勿用筋膜枪或球猛顶！",
+      "enSelfRelease": "Use broad, flat fingertips ONLY (3/10 feather-light pressure) gliding gently behind SCM while exhaling to drop the first rib. NEVER use a massage gun here!",
+      "redFlag": "⚠️ 极高危神经血管通道：前、中斜角肌夹缝穿行「臂丛神经干」与「锁骨下动脉」！重按出现手臂触电放射麻痛必须立即松手！",
+      "enRedFlag": "⚠️ NEUROVASCULAR CORRIDOR: The brachial plexus and subclavian artery pass directly between anterior & middle scalenes! Stop immediately if electric tingling shoots down the arm.",
+      "relatedAcupoint": {
+        "code": "LU2",
+        "name": "云门",
+        "url": "https://aicuc.github.io/3d-acupoint-atlas/?point=LU2"
+      },
+      "regionName": "头颈颌面",
+      "enRegionName": "Head, Neck & Jaw",
+      "regionColor": "#00e5ff",
+      "referralSpanCm": 62,
+      "isDistantReferral": true
+    },
+    {
+      "id": 5,
+      "code": "TP06",
+      "name": "咬肌",
+      "enName": "Masseter",
+      "latin": "M. masseter",
+      "region": "head-neck",
+      "pos": [
+        0.3,
+        7.22,
+        0.14
+      ],
+      "bilateral": true,
+      "referredZones": [
+        {
+          "label": "上下后槽牙不明酸痛",
+          "enLabel": "Upper & Lower Molar Toothache",
+          "pos": [
+            0.22,
+            7.18,
+            0.26
+          ],
+          "radius": 0.2
+        },
+        {
+          "label": "颧部上颌窦与眉弓痛",
+          "enLabel": "Maxillary Sinus & Eyebrow",
+          "pos": [
+            0.19,
+            7.46,
+            0.3
+          ],
+          "radius": 0.21
+        },
+        {
+          "label": "颞下颌关节耳前痛与耳鸣",
+          "enLabel": "TMJ & Deep Ear Tinnitus",
+          "pos": [
+            0.35,
+            7.34,
+            0.1
+          ],
+          "radius": 0.18
+        }
+      ],
+      "symptoms": [
+        "大牙酸痛看牙医没蛀牙",
+        "夜磨牙晨起腮帮子僵",
+        "张嘴咔哒弹响痛",
+        "单侧低频耳鸣"
+      ],
+      "enSymptoms": [
+        "Molar toothache with normal dental X-ray",
+        "Night bruxism jaw stiffness",
+        "TMJ clicking/locking",
+        "Jaw-modulated tinnitus"
+      ],
+      "habitTrigger": "高压写代码/赶工不自觉紧咬后槽牙、夜间磨牙、单侧嚼硬牛肉干槟榔口香糖。",
+      "enHabitTrigger": "Subconscious jaw clenching under deadline stress, nocturnal bruxism, or unilateral gum chewing.",
+      "bonyRuler": {
+        "anchorA": {
+          "label": "颧弓下缘 Zygoma",
+          "enLabel": "Zygomatic Arch",
+          "pos": [
+            0.31,
+            7.36,
+            0.15
+          ]
+        },
+        "anchorB": {
+          "label": "下颌角 Mandible Angle",
+          "enLabel": "Angle of Mandible",
+          "pos": [
+            0.28,
+            7.13,
+            0.12
+          ]
+        },
+        "badge": "颧弓↔下颌角咬牙鼓起处",
+        "enBadge": "Cheek Bulge When Clenching",
+        "tip": "手指按在耳垂前下方脸颊，轻轻咬一下后槽牙，指下瞬间鼓起硬邦邦的方形肌肉团块即为咬肌主腹。",
+        "enTip": "Place fingers on the lower cheek between cheekbone and jaw angle; clench teeth gently to feel the thick rectangular masseter bulge."
+      },
+      "selfRelease": "微张嘴唇齿分离（舌尖轻抵上颚），用指关节或指腹从颧弓向下颌角缓慢画小圈揉压 60 秒；洗净手后可用拇指伸入口内颊侧做内外对捏松解。",
+      "enSelfRelease": "Part lips slightly (tongue resting on palate) and massage in slow circles from cheekbone to jaw angle for 60s, or perform gentle intra-oral thumb pincer release.",
+      "redFlag": "⚠️ 若下左颌放射性剧痛伴随胸闷、出冷汗、气短（尤其活动后发作），必须立即呼叫急救排查不典型心绞痛/心梗放射痛！",
+      "enRedFlag": "⚠️ RED FLAG: Sudden left jaw/tooth ache accompanied by chest pressure, sweating, or shortness of breath can be referred cardiac ischemia—seek emergency care!",
+      "relatedAcupoint": {
+        "code": "ST6",
+        "name": "颊车",
+        "url": "https://aicuc.github.io/3d-acupoint-atlas/?point=ST6"
+      },
+      "regionName": "头颈颌面",
+      "enRegionName": "Head, Neck & Jaw",
+      "regionColor": "#00e5ff",
+      "referralSpanCm": 7,
+      "isDistantReferral": false
+    },
+    {
+      "id": 6,
+      "code": "TP07",
+      "name": "颞肌",
+      "enName": "Temporalis",
+      "latin": "M. temporalis",
+      "region": "head-neck",
+      "pos": [
+        0.33,
+        7.62,
+        0.04
+      ],
+      "bilateral": true,
+      "referredZones": [
+        {
+          "label": "太阳穴至耳上扇形偏头痛",
+          "enLabel": "Temple & Temporal Band Headache",
+          "pos": [
+            0.32,
+            7.54,
+            0.12
+          ],
+          "radius": 0.26
+        },
+        {
+          "label": "上排门牙与犬齿冷热敏感痛",
+          "enLabel": "Upper Incisor & Maxillary Teeth",
+          "pos": [
+            0.1,
+            7.21,
+            0.33
+          ],
+          "radius": 0.2
+        }
+      ],
+      "symptoms": [
+        "太阳穴紧绷胀痛",
+        "上排门牙莫名发酸痛",
+        "戴眼镜夹头太阳穴痛",
+        "梳头耳上头皮压痛"
+      ],
+      "enSymptoms": [
+        "Temple band tension headache",
+        "Upper front tooth sensitivity/ache",
+        "Eyeglass temple pressure pain",
+        "Tender scalp above ear"
+      ],
+      "habitTrigger": "熬夜焦虑紧咬牙关、眼镜腿过紧卡压颞部、冷风吹头、头前伸伴下颌后缩。",
+      "enHabitTrigger": "Stress jaw clenching, tight eyeglass frames, cold drafts on temples, or forward head posture.",
+      "bonyRuler": {
+        "anchorA": {
+          "label": "眉梢太阳穴 Temple",
+          "enLabel": "Lateral Brow / Temple",
+          "pos": [
+            0.3,
+            7.51,
+            0.16
+          ]
+        },
+        "anchorB": {
+          "label": "耳尖上方 2 横指",
+          "enLabel": "2 Fingers Above Ear Apex",
+          "pos": [
+            0.34,
+            7.66,
+            -0.02
+          ]
+        },
+        "badge": "耳上扇形颞窝全区",
+        "enBadge": "Fan-Shaped Temporal Fossa",
+        "tip": "四指张开按在太阳穴至耳朵上方发际内，轻轻咬牙即可感到整片扇形肌肉同步跳动，前、中、后束常藏有多粒米粒状痛结。",
+        "enTip": "Spread four fingertips across the temple and scalp above the ear; clench lightly to feel the wide fan-shaped temporalis contract."
+      },
+      "selfRelease": "下巴自然微张放松，用双手四指指腹从太阳穴向耳上方发际呈扇形缓慢推揉 60 秒，边揉边缓慢微张闭口 8 次。",
+      "enSelfRelease": "Relax the jaw slightly open and glide four fingertips upward and backward across the temple fan for 60s while slowly opening/closing the mouth.",
+      "redFlag": "⚠️ 50 岁以上新发单侧太阳穴剧烈搏动痛、颞动脉增粗压痛、咀嚼下巴酸痛或视物模糊，须立即就医急查「巨细胞动脉炎（颞动脉炎）」以防失明！",
+      "enRedFlag": "⚠️ Over age 50: New unilateral temple headache with scalp tenderness, jaw claudication, or vision changes requires urgent evaluation for Giant Cell Arteritis!",
+      "relatedAcupoint": {
+        "code": "GB8",
+        "name": "率谷",
+        "url": "https://aicuc.github.io/3d-acupoint-atlas/?point=GB8"
+      },
+      "regionName": "头颈颌面",
+      "enRegionName": "Head, Neck & Jaw",
+      "regionColor": "#00e5ff",
+      "referralSpanCm": 12,
+      "isDistantReferral": false
+    },
+    {
+      "id": 7,
+      "code": "TP08",
+      "name": "头夹肌",
+      "enName": "Splenius Capitis",
+      "latin": "M. splenius capitis",
+      "region": "head-neck",
+      "pos": [
+        0.19,
+        6.89,
+        -0.21
+      ],
+      "bilateral": true,
+      "referredZones": [
+        {
+          "label": "头顶百会区闷痛压顶感",
+          "enLabel": "Vertex Crown-of-Head Ache",
+          "pos": [
+            0.06,
+            7.9,
+            -0.02
+          ],
+          "radius": 0.26
+        }
+      ],
+      "symptoms": [
+        "头顶正中央闷痛",
+        "头顶像压一块砖头",
+        "吹冷风后脑连头顶痛",
+        "转头颈后深层扯痛"
+      ],
+      "enSymptoms": [
+        "Crown-of-head (\"vertex\") ache",
+        "Heavy pressure on top of skull",
+        "Cold-draft neck-to-crown pain",
+        "Deep posterior neck pull"
+      ],
+      "habitTrigger": "湿发吹冷空调、长途开车头前伸抗颠簸、趴桌午睡扭转脖子压迫一侧颈后。",
+      "enHabitTrigger": "Cold AC blowing on wet hair/neck, long driving with head forward, or napping twisted on a desk.",
+      "bonyRuler": {
+        "anchorA": {
+          "label": "乳突后缘 Mastoid",
+          "enLabel": "Posterior Mastoid",
+          "pos": [
+            0.3,
+            7.14,
+            -0.08
+          ]
+        },
+        "anchorB": {
+          "label": "C7 大椎棘突",
+          "enLabel": "C7 Spinous Process",
+          "pos": [
+            0,
+            6.66,
+            -0.29
+          ]
+        },
+        "badge": "胸锁乳突肌与上斜方肌夹角三角窝",
+        "enBadge": "Triangle Between SCM & Upper Trap",
+        "tip": "在耳后乳突下方，摸到前侧胸锁乳突肌与后侧上斜方肌分叉形成的凹陷小三角，向对侧眼眶方向适度按压即中头夹肌。",
+        "enTip": "Find the small muscular triangle below the mastoid tucked between the SCM in front and Upper Trapezius behind."
+      },
+      "selfRelease": "坐姿用大拇指或单颗筋膜球斜向贴靠墙角，对准耳后下方颈后外侧凹陷缓慢点压 45 秒，配合收下巴向对侧前下方轻柔低头拉伸。",
+      "enSelfRelease": "Apply sustained thumb or corner-wall ball pressure into the upper posterolateral neck triangle for 45s, then gently nod chin down and toward the opposite collarbone.",
+      "redFlag": "⚠️ 若突发“一生中最剧烈的霹雳样头痛”、伴发热颈项强直或喷射性呕吐，绝非肌筋膜激痛点，请立即急诊排查蛛网膜下腔出血/脑膜炎！",
+      "enRedFlag": "⚠️ RED FLAG: Sudden \"thunderclap\" headache, fever with neck stiffness, or neurological deficits require immediate emergency evaluation.",
+      "relatedAcupoint": {
+        "code": "BL10",
+        "name": "天柱",
+        "url": "https://aicuc.github.io/3d-acupoint-atlas/?point=BL10"
+      },
+      "regionName": "头颈颌面",
+      "enRegionName": "Head, Neck & Jaw",
+      "regionColor": "#00e5ff",
+      "referralSpanCm": 23,
+      "isDistantReferral": true
+    },
+    {
+      "id": 8,
+      "code": "TP09",
+      "name": "冈上肌",
+      "enName": "Supraspinatus",
+      "latin": "M. supraspinatus",
+      "region": "shoulder-back",
+      "pos": [
+        0.62,
+        6.5,
+        -0.17
+      ],
+      "bilateral": true,
+      "referredZones": [
+        {
+          "label": "三角肌中束深层酸痛核心",
+          "enLabel": "Deep Mid-Deltoid Shoulder Ache",
+          "pos": [
+            0.98,
+            6.26,
+            0.04
+          ],
+          "radius": 0.26
+        },
+        {
+          "label": "肱骨外上髁肘外侧牵涉痛",
+          "enLabel": "Lateral Elbow Epicondyle Zone",
+          "pos": [
+            1.38,
+            5.48,
+            0.12
+          ],
+          "radius": 0.22
+        }
+      ],
+      "symptoms": [
+        "抬手臂梳头穿衣卡住痛",
+        "肩膀外侧深层酸痛",
+        "侧抬手60-120度剧痛弧",
+        "网球肘久治不愈源头在肩"
+      ],
+      "enSymptoms": [
+        "Pain lifting arm to comb hair",
+        "Deep mid-deltoid shoulder ache",
+        "Painful abduction arc (60°-120°)",
+        "Stubborn lateral elbow ache from shoulder"
+      ],
+      "habitTrigger": "手臂无支撑悬空用鼠标、手提重行李箱硬拽肩膀、推举动作耸肩引发肩峰下撞击。",
+      "enHabitTrigger": "Unsupported mousing arm, carrying heavy luggage at side, or overhead pressing with shrugged shoulders.",
+      "bonyRuler": {
+        "anchorA": {
+          "label": "肩胛冈内端 Spine Root",
+          "enLabel": "Medial Scapular Spine",
+          "pos": [
+            0.36,
+            6.36,
+            -0.32
+          ]
+        },
+        "anchorB": {
+          "label": "肩峰外后角 Acromion",
+          "enLabel": "Acromion Angle",
+          "pos": [
+            0.85,
+            6.46,
+            -0.16
+          ]
+        },
+        "badge": "肩胛冈横嵴正上方凹槽（冈上窝）",
+        "enBadge": "Fossa Directly Above Scapular Spine",
+        "tip": "反手摸后背上方一条明显的横向硬骨梁（肩胛冈），往骨梁正上方滑入深槽（冈上窝），透过斜方肌深按即可找到酸胀痛结。",
+        "enTip": "Feel the horizontal bony shelf across the upper shoulder blade (scapular spine); drop fingers into the deep trough directly ABOVE that shelf."
+      },
+      "selfRelease": "背靠墙将筋膜球放入「肩胛冈横骨梁正上方」的冈上窝，患侧手自然搭腹放松上斜方肌，身体微移缓慢深滚 60 秒（避开肩峰骨缝撞击处）。",
+      "enSelfRelease": "Rest the affected hand across your belly to relax upper trap, then lean your upper back into a wall ball nested in the trough just above the scapular spine for 60s.",
+      "redFlag": "⚠️ 若外伤后手臂完全无法主动侧平举（落臂试验阳性）或夜间剧痛无法入眠，需骨科超声/MRI 排查冈上肌腱全层撕裂或钙化性肌腱炎。",
+      "enRedFlag": "⚠️ Complete inability to hold the arm up at 90° (\"drop-arm sign\") after trauma or severe night pain warrants orthopedic imaging for rotator cuff tear.",
+      "relatedAcupoint": {
+        "code": "LI16",
+        "name": "巨骨",
+        "url": "https://aicuc.github.io/3d-acupoint-atlas/?point=LI16"
+      },
+      "regionName": "肩背胸廓",
+      "enRegionName": "Shoulder, Back & Thorax",
+      "regionColor": "#38bdf8",
+      "referralSpanCm": 29,
+      "isDistantReferral": true
+    },
+    {
+      "id": 9,
+      "code": "TP10",
+      "name": "冈下肌",
+      "enName": "Infraspinatus",
+      "latin": "M. infraspinatus",
+      "region": "shoulder-back",
+      "pos": [
+        0.51,
+        6.14,
+        -0.31
+      ],
+      "bilateral": true,
+      "referredZones": [
+        {
+          "label": "前肩关节囊深处剧痛（真凶在背！）",
+          "enLabel": "Deep Anterior Shoulder Pain (Culprit in Back!)",
+          "pos": [
+            0.88,
+            6.38,
+            0.22
+          ],
+          "radius": 0.27
+        },
+        {
+          "label": "上臂前外侧至虎口放射痛",
+          "enLabel": "Anterolateral Arm & Radial Hand",
+          "pos": [
+            1.14,
+            5.84,
+            0.16
+          ],
+          "radius": 0.24
+        }
+      ],
+      "symptoms": [
+        "肩膀前侧深层剧痛揉前面没用",
+        "反手摸不到后背/扣内衣痛",
+        "侧躺压肩膀痛醒",
+        "伸手去后排拿东西肩前刺痛"
+      ],
+      "enSymptoms": [
+        "Deep FRONT shoulder pain (rubbing front fails!)",
+        "Pain reaching behind back / bra clasp",
+        "Cannot sleep on affected shoulder",
+        "Reaching into back car seat hurts"
+      ],
+      "habitTrigger": "长时间双手前伸敲键盘开车（冈下肌长期被拉长离心锁死）、卧推不练外旋肌群。",
+      "enHabitTrigger": "Hours of arms-forward typing/driving without armrest, or heavy bench pressing with weak external rotators.",
+      "bonyRuler": {
+        "anchorA": {
+          "label": "肩胛冈中点 Scap. Spine",
+          "enLabel": "Mid Scapular Spine",
+          "pos": [
+            0.56,
+            6.36,
+            -0.28
+          ]
+        },
+        "anchorB": {
+          "label": "肩胛下角 Inf. Angle",
+          "enLabel": "Inferior Scapular Angle",
+          "pos": [
+            0.46,
+            5.86,
+            -0.32
+          ]
+        },
+        "badge": "肩胛骨背面三角形正中（天宗穴区）",
+        "enBadge": "Center of Infraspinous Triangle (SI11)",
+        "tip": "在肩胛冈横骨梁下方、肩胛骨正中央三角形骨面上（中医天宗穴区），一颗网球靠墙一压，前肩膀深处立刻出现“就是这个痛”的神奇呼应！",
+        "enTip": "Press a ball into the triangular flat of the shoulder blade BELOW the scapular spine—watch it reproduce your exact front-of-shoulder pain!"
+      },
+      "selfRelease": "站立背靠墙（或仰卧瑜伽垫），将网球/筋膜球精准顶在「肩胛冈下方肩胛骨面中央」，患侧手抱对侧肩把肩胛骨打开，缓慢画小圈滚压 60–90 秒。",
+      "enSelfRelease": "Hug your opposite shoulder to expose the scapula, lean against a wall with a tennis/lacrosse ball in the center of the shoulder blade below the spine, and roll slowly for 60–90s.",
+      "redFlag": "⚠️ 切勿盲目在痛感所在的「前肩肱二头肌长头腱」疯狂死抠发炎！松解后侧冈下肌往往立竿见影缓解前肩痛。",
+      "enRedFlag": "⚠️ Stop digging aggressively into the painful front shoulder tendon—the anterior tissues are merely the referred target of posterior Infraspinatus knots!",
+      "relatedAcupoint": {
+        "code": "SI11",
+        "name": "天宗",
+        "url": "https://aicuc.github.io/3d-acupoint-atlas/?point=SI11"
+      },
+      "regionName": "肩背胸廓",
+      "enRegionName": "Shoulder, Back & Thorax",
+      "regionColor": "#38bdf8",
+      "referralSpanCm": 19,
+      "isDistantReferral": true
+    },
+    {
+      "id": 10,
+      "code": "TP11",
+      "name": "小圆肌",
+      "enName": "Teres Minor",
+      "latin": "M. teres minor",
+      "region": "shoulder-back",
+      "pos": [
+        0.76,
+        6.2,
+        -0.25
+      ],
+      "bilateral": true,
+      "referredZones": [
+        {
+          "label": "后肩三角肌硬币大小尖锐痛斑",
+          "enLabel": "Sharp Silver-Dollar Posterior Deltoid Spot",
+          "pos": [
+            0.9,
+            6.32,
+            -0.19
+          ],
+          "radius": 0.21
+        },
+        {
+          "label": "无名指与小指麻木感",
+          "enLabel": "4th & 5th Finger Tingling",
+          "pos": [
+            1.84,
+            4.18,
+            -0.03
+          ],
+          "radius": 0.19
+        }
+      ],
+      "symptoms": [
+        "后肩窝一块硬币大小刺痛",
+        "投掷挥拍收拍后肩痛",
+        "无名指小指莫名发麻",
+        "方向盘打死时后肩痛"
+      ],
+      "enSymptoms": [
+        "Quarter-sized sharp pain on back of shoulder",
+        "Follow-through pain in racket/throwing sports",
+        "Ring & little finger tingling"
+      ],
+      "habitTrigger": "打羽毛球/网球杀球减速、鼠标放得太靠前外侧导致手臂持续前伸内旋。",
+      "enHabitTrigger": "Overhead racket/throwing deceleration or reaching far forward-and-out for a computer mouse.",
+      "bonyRuler": {
+        "anchorA": {
+          "label": "肩峰后角 Post. Acromion",
+          "enLabel": "Posterior Acromion",
+          "pos": [
+            0.85,
+            6.45,
+            -0.17
+          ]
+        },
+        "anchorB": {
+          "label": "腋后纹头肩贞区",
+          "enLabel": "Posterior Axillary Fold",
+          "pos": [
+            0.78,
+            6.08,
+            -0.22
+          ]
+        },
+        "badge": "肩胛骨外侧缘中上段",
+        "enBadge": "Upper Lateral Border of Scapula",
+        "tip": "摸到腋窝后方褶皱（腋后纹）往上约 2 横指、肩胛骨外侧边缘上紧贴的一条手指粗细圆索肌，按压有极强酸痛感。",
+        "enTip": "Slide 2 finger-breadths above the posterior armpit crease along the outer edge of the shoulder blade."
+      },
+      "selfRelease": "身体呈 45° 斜侧靠墙，将筋膜球卡在腋窝后上方「肩胛骨外侧缘」，缓慢做小幅手臂内外旋（雨刷动作）松解 60 秒。",
+      "enSelfRelease": "Stand turned 45° to a wall, place a ball on the upper-outer edge of the shoulder blade behind the armpit, and gently rotate your forearm in/out for 60s.",
+      "redFlag": "⚠️ 小圆肌下方紧邻「四边孔（腋神经与旋肱后动脉穿行处）」，若按压引发整片三角肌外侧麻木请调轻力度并上移半指。",
+      "enRedFlag": "⚠️ Borders the quadrangular space (axillary nerve)! Back off pressure immediately if numbness spreads over the outer shoulder cap.",
+      "relatedAcupoint": {
+        "code": "SI9",
+        "name": "肩贞",
+        "url": "https://aicuc.github.io/3d-acupoint-atlas/?point=SI9"
+      },
+      "regionName": "肩背胸廓",
+      "enRegionName": "Shoulder, Back & Thorax",
+      "regionColor": "#38bdf8",
+      "referralSpanCm": 51,
+      "isDistantReferral": true
+    },
+    {
+      "id": 11,
+      "code": "TP12",
+      "name": "肩胛下肌",
+      "enName": "Subscapularis",
+      "latin": "M. subscapularis",
+      "region": "shoulder-back",
+      "pos": [
+        0.72,
+        6.14,
+        -0.06
+      ],
+      "bilateral": true,
+      "referredZones": [
+        {
+          "label": "肩后侧深部顽固剧痛",
+          "enLabel": "Deep Posterior Shoulder Pain",
+          "pos": [
+            0.84,
+            6.34,
+            -0.2
+          ],
+          "radius": 0.26
+        },
+        {
+          "label": "手腕背侧「表带样」环状酸痛",
+          "enLabel": "Dorsal Wrist \"Watchband\" Pain",
+          "pos": [
+            1.67,
+            4.54,
+            -0.1
+          ],
+          "radius": 0.22
+        }
+      ],
+      "symptoms": [
+        "五十肩/冻结肩抬不起外旋卡死",
+        "手腕背侧像戴紧手表一样痛",
+        "既抬不高也摸不到后脑勺",
+        "半夜肩后侧剧痛痛醒"
+      ],
+      "enSymptoms": [
+        "\"Frozen shoulder\" loss of abduction & external rotation",
+        "Wrist-back \"watchband\" ache",
+        "Severe night posterior shoulder ache"
+      ],
+      "habitTrigger": "长期圆肩内扣抱胸、肩伤后长期吊三角巾制动、高频自由泳/扣球内旋发力。",
+      "enHabitTrigger": "Chronic internally rotated desk posture, prolonged sling immobilization, or heavy freestyle swimming.",
+      "bonyRuler": {
+        "anchorA": {
+          "label": "腋窝中央极泉 Axilla",
+          "enLabel": "Axillary Vault",
+          "pos": [
+            0.74,
+            6.19,
+            0.02
+          ]
+        },
+        "anchorB": {
+          "label": "背阔肌前缘 Lat Fold",
+          "enLabel": "Anterior Border of Lat",
+          "pos": [
+            0.68,
+            5.95,
+            -0.14
+          ]
+        },
+        "badge": "腋窝后壁·肩胛骨贴肋前面",
+        "enBadge": "Deep Anterior Face of Scapula via Axilla",
+        "tip": "患侧手搭在对侧大腿让肩胛骨外移，对侧四指并拢从腋窝后方（背阔肌前侧）贴着肋骨壁「向后背方向」探入肩胛骨前表面。",
+        "enTip": "Drape the affected arm forward so the scapula slides out; sink four flat fingers behind the armpit tendons backward onto theunderside of the shoulder blade."
+      },
+      "selfRelease": "仰卧屈肘，用对侧四指指腹紧贴腋窝后壁（绝不戳腋窝正中央！），向后背方向轻压肩胛骨前面，同时患侧手臂缓慢做小幅外旋打开 8–10 次。",
+      "enSelfRelease": "Supine, slide four flat fingertips along the posterior wall of the armpit pressing BACKWARD against the underside of the scapula while gently externally rotating the arm 8–10 times.",
+      "redFlag": "⚠️ 禁区警告：腋窝正中央（极泉区）密集分布腋动脉、腋静脉与臂丛神经束！手指必须紧贴后壁「向后背肩胛骨压」，严禁向内上方乱捅血管神经！",
+      "enRedFlag": "⚠️ AXILLARY BUNDLE WARNING: Never poke into the center or roof of the armpit (axillary artery & brachial plexus)! Press strictly backward onto the bony anterior scapular face.",
+      "relatedAcupoint": {
+        "code": "HT1",
+        "name": "极泉",
+        "url": "https://aicuc.github.io/3d-acupoint-atlas/?point=HT1"
+      },
+      "regionName": "肩背胸廓",
+      "enRegionName": "Shoulder, Back & Thorax",
+      "regionColor": "#38bdf8",
+      "referralSpanCm": 41,
+      "isDistantReferral": true
+    },
+    {
+      "id": 12,
+      "code": "TP13",
+      "name": "胸大肌",
+      "enName": "Pectoralis Major",
+      "latin": "M. pectoralis major",
+      "region": "shoulder-back",
+      "pos": [
+        0.46,
+        6.24,
+        0.35
+      ],
+      "bilateral": true,
+      "referredZones": [
+        {
+          "label": "前胸心前区闷痛（左胸伪心绞痛）",
+          "enLabel": "Precordial Chest Ache (Angina Mimic)",
+          "pos": [
+            0.28,
+            6.18,
+            0.4
+          ],
+          "radius": 0.27
+        },
+        {
+          "label": "肩前三角肌前束痛",
+          "enLabel": "Anterior Deltoid Zone",
+          "pos": [
+            0.84,
+            6.36,
+            0.24
+          ],
+          "radius": 0.23
+        },
+        {
+          "label": "肘内侧与前臂尺侧放射痛",
+          "enLabel": "Medial Elbow & Ulnar Forearm",
+          "pos": [
+            1.22,
+            5.42,
+            0.08
+          ],
+          "radius": 0.22
+        }
+      ],
+      "symptoms": [
+        "胸口发闷隐痛心电图正常",
+        "含胸圆肩扩胸拉扯痛",
+        "肩前内扣痛",
+        "俯卧撑卧推后胸前刺痛"
+      ],
+      "enSymptoms": [
+        "Chest wall ache with normal cardiac workup",
+        "Rounded-shoulder front shoulder pull",
+        "Medial elbow ache"
+      ],
+      "habitTrigger": "双肘内收抱手机玩游戏、长期含胸驼背伏案、大重量卧推/俯卧撑后不做拉伸。",
+      "enHabitTrigger": "Hunched smartphone gaming, slouched typing, or high-volume push-ups/bench press without pectoral stretching.",
+      "bonyRuler": {
+        "anchorA": {
+          "label": "胸骨体中线膻中",
+          "enLabel": "Mid-Sternum",
+          "pos": [
+            0,
+            6.21,
+            0.42
+          ]
+        },
+        "anchorB": {
+          "label": "腋前纹头 Ant. Axilla",
+          "enLabel": "Anterior Axillary Fold",
+          "pos": [
+            0.72,
+            6.22,
+            0.2
+          ]
+        },
+        "badge": "锁骨下胸肋束与腋前壁肌束",
+        "enBadge": "Clavicular/Sternal Belly & Axillary Fold",
+        "tip": "从锁骨下方 2 指至腋窝前侧厚实肌肉褶皱（腋前纹），可用拇食指钳捏起腋前胸大肌游离缘查找条索硬结。",
+        "enTip": "Pincer-grasp the thick muscular fold forming the front wall of the armpit, or palpate 2 fingers below the collarbone."
+      },
+      "selfRelease": "面对墙角或门框，将网球顶在锁骨下方胸大肌外侧滚压 60 秒；随后屈肘 90° 架门框做温和弓步扩胸拉伸 30 秒（勿过度顶腰）。",
+      "enSelfRelease": "Roll a ball against a doorframe wall below the outer collarbone for 60s, followed by a gentle 30s 90° doorway pectoral stretch.",
+      "redFlag": "⚠️ 生命红线：任何突发左胸压榨感、憋闷痛，若伴随出冷汗、呼吸困难、恶心或向左肩下颌放射，必须第一时间拨打 120 急诊排除心肌梗死，绝不可当肌肉痛自己揉！",
+      "enRedFlag": "⚠️ MEDICAL EMERGENCY RULE-OUT: Left chest pressure with sweating, dyspnea, nausea, or jaw/arm radiation requires immediate emergency cardiac evaluation BEFORE assuming myofascial pain!",
+      "relatedAcupoint": {
+        "code": "LU1",
+        "name": "中府",
+        "url": "https://aicuc.github.io/3d-acupoint-atlas/?point=LU1"
+      },
+      "regionName": "肩背胸廓",
+      "enRegionName": "Shoulder, Back & Thorax",
+      "regionColor": "#38bdf8",
+      "referralSpanCm": 25,
+      "isDistantReferral": true
+    },
+    {
+      "id": 13,
+      "code": "TP14",
+      "name": "胸小肌",
+      "enName": "Pectoralis Minor",
+      "latin": "M. pectoralis minor",
+      "region": "shoulder-back",
+      "pos": [
+        0.58,
+        6.38,
+        0.27
+      ],
+      "bilateral": true,
+      "referredZones": [
+        {
+          "label": "前肩喙突与胸外侧剧痛",
+          "enLabel": "Anterior Shoulder & Outer Chest",
+          "pos": [
+            0.74,
+            6.36,
+            0.25
+          ],
+          "radius": 0.25
+        },
+        {
+          "label": "前臂尺侧至无名指小指发麻",
+          "enLabel": "Ulnar Forearm & 4th/5th Finger Tingling",
+          "pos": [
+            1.8,
+            4.24,
+            0.02
+          ],
+          "radius": 0.25
+        }
+      ],
+      "symptoms": [
+        "圆肩驼背肩膀永远挺不直",
+        "无名指小指发麻手冰凉",
+        "举手过头顶手臂发麻无力",
+        "后背肩胛骨翘起（翼状肩）"
+      ],
+      "enSymptoms": [
+        "Rounded shoulders stuck forward",
+        "Ring & pinky finger numbness/coldness",
+        "Arm falls asleep overhead",
+        "Scapular tipping"
+      ],
+      "habitTrigger": "头号久坐体态杀手：双手放键盘双肩内扣前倾、趴睡手臂压在头下、双肩包过重勒紧前肩。",
+      "enHabitTrigger": "#1 desk-posture culprit: hunched keyboard work, sleeping with arms overhead, or heavy backpack straps.",
+      "bonyRuler": {
+        "anchorA": {
+          "label": "喙突骨尖 Coracoid",
+          "enLabel": "Coracoid Process",
+          "pos": [
+            0.68,
+            6.46,
+            0.23
+          ]
+        },
+        "anchorB": {
+          "label": "第3–5肋骨面 Ribs 3-5",
+          "enLabel": "3rd–5th Anterior Ribs",
+          "pos": [
+            0.48,
+            6.14,
+            0.34
+          ]
+        },
+        "badge": "锁骨外1/3下方喙突内下 2 横指",
+        "enBadge": "2 Fingers Inferior-Medial to Coracoid",
+        "tip": "摸到锁骨外侧下方窝里的圆钝骨突（肩胛骨喙突），向内下方（乳头方向）移 2 横指，透过表层胸大肌即可触及扇形紧绷的胸小肌！",
+        "enTip": "Find the bony knob beneath the outer collarbone (coracoid process); move 2 finger-breadths diagonally down and inward toward the ribs."
+      },
+      "selfRelease": "俯身贴近门框角，将网球放在「喙突内下方 2 横指处」（勿压骨突），缓慢做手臂贴墙上滑动作 8–10 次，瞬间感觉肩膀自动向后打开！",
+      "enSelfRelease": "Lean into a doorframe corner with a tennis ball 2 fingers below-and-inside the coracoid process; slowly slide your forearm up the wall 8–10 times.",
+      "redFlag": "⚠️ 胸小肌深面正是腋动脉与臂丛神经通过的「胸小肌下间隙」！若压球时手掌发白变凉或整条手臂触电麻木，立即将球向内下方移动并减轻力度！",
+      "enRedFlag": "⚠️ Neurovascular tunnel beneath Pec Minor: if your hand turns pale/tingly or shoots electric shocks while pressing, shift the ball slightly medial-inferior and lighten pressure!",
+      "relatedAcupoint": {
+        "code": "LU2",
+        "name": "云门",
+        "url": "https://aicuc.github.io/3d-acupoint-atlas/?point=LU2"
+      },
+      "regionName": "肩背胸廓",
+      "enRegionName": "Shoulder, Back & Thorax",
+      "regionColor": "#38bdf8",
+      "referralSpanCm": 54,
+      "isDistantReferral": true
+    },
+    {
+      "id": 14,
+      "code": "TP15",
+      "name": "大小菱形肌",
+      "enName": "Rhomboid Major & Minor",
+      "latin": "Mm. rhomboidei",
+      "region": "shoulder-back",
+      "pos": [
+        0.3,
+        6.22,
+        -0.34
+      ],
+      "bilateral": true,
+      "referredZones": [
+        {
+          "label": "肩胛骨内侧缘表浅酸胀带",
+          "enLabel": "Medial Scapular Border Superficial Ache",
+          "pos": [
+            0.31,
+            6.18,
+            -0.35
+          ],
+          "radius": 0.26
+        }
+      ],
+      "symptoms": [
+        "后背肩胛骨缝酸胀想找墙角蹭",
+        "转肩膀咔咔弹响",
+        "伏案一下午背心酸累"
+      ],
+      "enSymptoms": [
+        "Aching between shoulder blade and spine",
+        "Snapping/grinding scapula sound",
+        "Mid-back fatigue sitting upright"
+      ],
+      "habitTrigger": "胸肌短缩把肩胛骨长期往外拉（菱形肌属于「受害被拉长肌」！），盲目在后背死命拔罐重锤反而越锤越松弛无力。",
+      "enHabitTrigger": "Victim of tight chest muscles pulling scapulae apart—over-aggressive back pummeling weakens it further!",
+      "bonyRuler": {
+        "anchorA": {
+          "label": "T2–T5 胸椎棘突",
+          "enLabel": "T2–T5 Spinous Processes",
+          "pos": [
+            0,
+            6.28,
+            -0.36
+          ]
+        },
+        "anchorB": {
+          "label": "肩胛骨内侧缘 Medial Scap.",
+          "enLabel": "Medial Border of Scapula",
+          "pos": [
+            0.36,
+            6.16,
+            -0.34
+          ]
+        },
+        "badge": "脊柱棘突↔肩胛内缘之间肌带",
+        "enBadge": "Strip Between Spine & Medial Scapula",
+        "tip": "提醒：肩胛骨缝痛 70% 是颈部「斜角肌 TP05」牵涉过来的！只有动肩膀咔咔响且局部浅表压痛明显时才是菱形肌本身问题。",
+        "enTip": "Clinical pearl: 70% of inner-scapular pain is actually referred from neck Scalenes (TP05)! Check Scalenes & Pec Minor first."
+      },
+      "selfRelease": "先松前胸胸小肌（TP14）！若后背仍紧，仅用泡沫轴上下温和滚压胸椎 30 秒，随后立刻做「弹力带划船 / W 字夹背」唤醒菱形肌力量！",
+      "enSelfRelease": "Release Pec Minor (TP14) FIRST! Follow brief 30s foam rolling with band pull-aparts / W-squeezes to strengthen—not over-stretch—locked-long rhomboids.",
+      "redFlag": "⚠️ 严禁用尖锐按摩球长期暴力死顶肩胛缝（越揉越痛往往说明真凶在颈部斜角肌或胸椎小关节）；左后背剧烈撕裂痛伴血压异常须急诊排查主动脉夹层！",
+      "enRedFlag": "⚠️ Never bruise the interscapular area with sharp tools; sudden tearing upper-back pain with chest symptoms requires emergency vascular rule-out.",
+      "relatedAcupoint": {
+        "code": "BL13",
+        "name": "肺俞",
+        "url": "https://aicuc.github.io/3d-acupoint-atlas/?point=BL13"
+      },
+      "regionName": "肩背胸廓",
+      "enRegionName": "Shoulder, Back & Thorax",
+      "regionColor": "#38bdf8",
+      "referralSpanCm": 1,
+      "isDistantReferral": false
+    },
+    {
+      "id": 15,
+      "code": "TP16",
+      "name": "前锯肌",
+      "enName": "Serratus Anterior",
+      "latin": "M. serratus anterior",
+      "region": "shoulder-back",
+      "pos": [
+        0.66,
+        5.95,
+        0.06
+      ],
+      "bilateral": true,
+      "referredZones": [
+        {
+          "label": "侧胸肋骨「跑步岔气痛」区",
+          "enLabel": "Anterolateral Ribcage \"Side-Stitch\" Zone",
+          "pos": [
+            0.6,
+            5.9,
+            0.18
+          ],
+          "radius": 0.26
+        },
+        {
+          "label": "肩胛下角内侧隐痛点",
+          "enLabel": "Inferior Angle of Scapula",
+          "pos": [
+            0.42,
+            5.84,
+            -0.32
+          ],
+          "radius": 0.21
+        }
+      ],
+      "symptoms": [
+        "跑步快走肋骨侧面岔气痛",
+        "深吸一口气侧胸刺痛吸不满",
+        "俯卧撑翼状肩胛酸痛",
+        "内衣下围侧肋勒痛"
+      ],
+      "enSymptoms": [
+        "Running \"side stitch\" pain on lateral ribs",
+        "Hurts to take a deep full breath",
+        "Inferior tip of shoulder blade ache"
+      ],
+      "habitTrigger": "快跑喘气剧烈胸式呼吸、剧烈咳嗽感冒后、长期歪斜倚靠沙发扶手窝着肋骨办公。",
+      "enHabitTrigger": "Sprinting with shallow breathing, heavy coughing bouts, or slumping sideways over a desk/sofa armrest.",
+      "bonyRuler": {
+        "anchorA": {
+          "label": "腋窝中点 Mid-Axilla",
+          "enLabel": "Mid-Axillary Line",
+          "pos": [
+            0.7,
+            6.16,
+            0.04
+          ]
+        },
+        "anchorB": {
+          "label": "第5–7肋侧壁（大包区）",
+          "enLabel": "5th–7th Lateral Ribs",
+          "pos": [
+            0.63,
+            5.8,
+            0.09
+          ]
+        },
+        "badge": "腋中线第5–6肋锯齿肌腹",
+        "enBadge": "Mid-Axillary Line 5th–6th Rib",
+        "tip": "手扶头顶打开侧胸，沿腋窝正下方垂线往下摸到第 5–6 根肋骨表面锯齿状薄肌（女性运动内衣侧带位置），按压常瞬间还原“岔气感”。",
+        "enTip": "Place hand on head and palpate straight down the mid-armpit line onto the 5th–6th ribs—tender knots right on the rib surface."
+      },
+      "selfRelease": "因肋骨表面较薄，请勿用硬球猛压！用对侧四指指腹贴住肋面顺肋骨走向轻柔推揉 45 秒，配合深长腹式呼吸扩张侧肋笼。",
+      "enSelfRelease": "Ribs are superficial here—skip hard balls! Use warm flat fingertips gliding gently along the rib contours for 45s with slow lateral rib breathing.",
+      "redFlag": "⚠️ 若单侧肋间出现火烧样神经刺痛并在数日内冒出成簇小水泡，请立即皮肤科就诊（「带状疱疹」前驱痛常伪装成侧肋拉伤）；重压老年人肋骨有骨裂风险！",
+      "enRedFlag": "⚠️ Burning unilateral rib pain followed by rash/blisters is Shingles (Herpes Zoster); never press forcefully on osteoporotic ribs!",
+      "relatedAcupoint": {
+        "code": "SP21",
+        "name": "大包",
+        "url": "https://aicuc.github.io/3d-acupoint-atlas/?point=SP21"
+      },
+      "regionName": "肩背胸廓",
+      "enRegionName": "Shoulder, Back & Thorax",
+      "regionColor": "#38bdf8",
+      "referralSpanCm": 10,
+      "isDistantReferral": false
+    },
+    {
+      "id": 16,
+      "code": "TP17",
+      "name": "背阔肌",
+      "enName": "Latissimus Dorsi",
+      "latin": "M. latissimus dorsi",
+      "region": "shoulder-back",
+      "pos": [
+        0.64,
+        5.88,
+        -0.21
+      ],
+      "bilateral": true,
+      "referredZones": [
+        {
+          "label": "肩胛下角中背部顽固钝痛",
+          "enLabel": "Mid-Thoracic Inferior Scapular Ache",
+          "pos": [
+            0.36,
+            5.82,
+            -0.33
+          ],
+          "radius": 0.27
+        },
+        {
+          "label": "上臂内后侧至小指侧牵涉线",
+          "enLabel": "Ulnar Arm & Lateral Trunk Strip",
+          "pos": [
+            1.18,
+            5.56,
+            -0.1
+          ],
+          "radius": 0.22
+        }
+      ],
+      "symptoms": [
+        "肩胛骨下角一块死痛怎么动都不消",
+        "双手举高够高处橱柜腰背扯痛",
+        "引体向上/划船后腋下后侧酸痛"
+      ],
+      "enSymptoms": [
+        "Constant dull ache at bottom tip of shoulder blade",
+        "Tight pull reaching overhead",
+        "Posterior armpit fold soreness"
+      ],
+      "habitTrigger": "把键盘放远身体前探向下压肘发力、大量引体向上/自由泳划水、搬重物向身体下方拉拽。",
+      "enHabitTrigger": "Pressing elbows down on a distant desk, high-volume pull-ups/swimming, or pulling heavy loads downward.",
+      "bonyRuler": {
+        "anchorA": {
+          "label": "腋后壁肌束 Post. Fold",
+          "enLabel": "Posterior Axillary Fold",
+          "pos": [
+            0.74,
+            6.04,
+            -0.18
+          ]
+        },
+        "anchorB": {
+          "label": "髂嵴后侧 Iliac Crest",
+          "enLabel": "Posterior Iliac Crest",
+          "pos": [
+            0.46,
+            5.1,
+            -0.22
+          ]
+        },
+        "badge": "腋后下方厚实肌卷游离缘",
+        "enBadge": "Thick Roll Below Posterior Armpit",
+        "tip": "用对侧手从胸前伸过去捏住腋窝后下方那一大把厚肉卷（背阔肌与大圆肌合束），在肩胛下角外侧常可捏到筷子粗的酸麻痛索。",
+        "enTip": "Pincer-grasp the thick muscular fold forming the lower-back wall of the armpit just lateral to the bottom tip of the shoulder blade."
+      },
+      "selfRelease": "侧卧在泡沫轴上（轴垫在腋窝后下方背阔肌肉厚处，勿压肋骨正侧方），前后微倾身体慢滚 60 秒；随后双手抓住门框高处向后沉臀拉伸背阔肌 30 秒。",
+      "enSelfRelease": "Side-lie at a 45° backward tilt with a foam roller tucked under the meaty posterior armpit fold for 60s, then perform a doorway overhead lat sink stretch.",
+      "redFlag": "⚠️ 背阔肌中胸段钝痛极易与胸腔/胆囊内脏牵涉痛混淆（如右侧肩胛下角餐后油腻绞痛需排查胆囊炎胆结石）！",
+      "enRedFlag": "⚠️ Right inferior scapular pain worsening after fatty meals can be referred gallbladder pain—seek medical evaluation if systemic/digestive symptoms coexist!",
+      "relatedAcupoint": {
+        "code": "BL17",
+        "name": "膈俞",
+        "url": "https://aicuc.github.io/3d-acupoint-atlas/?point=BL17"
+      },
+      "regionName": "肩背胸廓",
+      "enRegionName": "Shoulder, Back & Thorax",
+      "regionColor": "#38bdf8",
+      "referralSpanCm": 14,
+      "isDistantReferral": true
+    },
+    {
+      "id": 17,
+      "code": "TP18",
+      "name": "中下斜方肌",
+      "enName": "Middle & Lower Trapezius",
+      "latin": "M. trapezius (pars transversa & ascendens)",
+      "region": "shoulder-back",
+      "pos": [
+        0.24,
+        5.94,
+        -0.35
+      ],
+      "bilateral": true,
+      "referredZones": [
+        {
+          "label": "肩胛间脊柱旁火辣灼痛",
+          "enLabel": "Burning Interscapular Ache",
+          "pos": [
+            0.22,
+            6.18,
+            -0.35
+          ],
+          "radius": 0.25
+        },
+        {
+          "label": "高颈枕下与肩峰顶酸压痛",
+          "enLabel": "High Posterior Neck & Acromion Top",
+          "pos": [
+            0.22,
+            6.88,
+            -0.22
+          ],
+          "radius": 0.22
+        }
+      ],
+      "symptoms": [
+        "两片肩胛骨中间火辣辣灼痛",
+        "双手悬空开车打字久了背心痛",
+        "肩峰顶上按着发酸痛"
+      ],
+      "enSymptoms": [
+        "Burning ache right between shoulder blades",
+        "Mid-back fatigue driving with arms extended",
+        "Tender top of acromion"
+      ],
+      "habitTrigger": "开车双手握方向盘上半圈悬空、无扶手打字、弯腰驼背刷手机导致下斜方肌长期无力拉长。",
+      "enHabitTrigger": "Driving with hands high on steering wheel, typing without elbow support, or chronic thoracic kyphosis.",
+      "bonyRuler": {
+        "anchorA": {
+          "label": "T4–T12 胸椎棘突",
+          "enLabel": "T4–T12 Spinous Processes",
+          "pos": [
+            0,
+            5.9,
+            -0.37
+          ]
+        },
+        "anchorB": {
+          "label": "肩胛冈内侧三角根",
+          "enLabel": "Root of Scapular Spine",
+          "pos": [
+            0.38,
+            6.32,
+            -0.32
+          ]
+        },
+        "badge": "肩胛下角内侧↔胸椎棘突斜向带",
+        "enBadge": "Diagonal Fiber Band Medial to Lower Scapula",
+        "tip": "在肩胛骨下角高度与脊柱正中线之间的斜向肌纤维上按压，下斜方肌激痛点最神奇的是会向上反跳引起「脖子根酸痛」！",
+        "enTip": "Palpate between the lower half of the shoulder blade and the T6–T10 spine; knots here surprisingly refer upward to the top of the neck!"
+      },
+      "selfRelease": "背靠墙用网球温和滚压下斜方肌 45 秒（勿压胸椎棘突正中骨尖），关键处方是立即做「俯卧 Y 字上举 12 次 × 2 组」把下斜方肌重新激活！",
+      "enSelfRelease": "Roll gently with a tennis ball between lower scapula and spine for 45s, then immediately perform 2×12 prone/wall Y-raises to wake up lower trap!",
+      "redFlag": "⚠️ 绝不可把花生球或单球直接硬压在脊柱正中央一排凸起的「棘突」骨头上，仅可滚压棘突两旁肌肉沟！",
+      "enRedFlag": "⚠️ Never roll a hard single ball directly over the bony midline spinous processes—stay strictly on the muscular groove beside the spine!",
+      "relatedAcupoint": {
+        "code": "BL15",
+        "name": "心俞",
+        "url": "https://aicuc.github.io/3d-acupoint-atlas/?point=BL15"
+      },
+      "regionName": "肩背胸廓",
+      "enRegionName": "Shoulder, Back & Thorax",
+      "regionColor": "#38bdf8",
+      "referralSpanCm": 21,
+      "isDistantReferral": true
+    },
+    {
+      "id": 18,
+      "code": "TP19",
+      "name": "三角肌",
+      "enName": "Deltoid",
+      "latin": "M. deltoideus",
+      "region": "shoulder-back",
+      "pos": [
+        0.98,
+        6.28,
+        0.04
+      ],
+      "bilateral": true,
+      "referredZones": [
+        {
+          "label": "肩头前中后帽状局限深痛",
+          "enLabel": "Local Shoulder Cap Pain",
+          "pos": [
+            0.96,
+            6.3,
+            0.06
+          ],
+          "radius": 0.25
+        }
+      ],
+      "symptoms": [
+        "肩头局部酸胀举手无力",
+        "疫苗注射/撞击后肩膀抬不高",
+        "侧平举推举肩外侧酸软"
+      ],
+      "enSymptoms": [
+        "Local shoulder cap ache on lifting arm",
+        "Post-injection or impact deltoid soreness",
+        "Fatigue holding arm out"
+      ],
+      "habitTrigger": "突然大量搬箱子侧举、哑铃飞鸟力竭代偿、肩袖（冈上肌/冈下肌）牵涉激活卫星激痛点、肌肉注射后结节。",
+      "enHabitTrigger": "Sudden heavy lifting/moving boxes, high-rep lateral raises, or secondary satellite knots from rotator cuff trigger points.",
+      "bonyRuler": {
+        "anchorA": {
+          "label": "肩峰外缘 Acromion",
+          "enLabel": "Lateral Acromion",
+          "pos": [
+            0.9,
+            6.45,
+            0.02
+          ]
+        },
+        "anchorB": {
+          "label": "三角肌粗隆止点（臂臑）",
+          "enLabel": "Deltoid Tuberosity (LI14)",
+          "pos": [
+            1.06,
+            6.03,
+            0.06
+          ]
+        },
+        "badge": "肩峰下 3 横指肩头肌腹",
+        "enBadge": "3 Fingers Below Acromion Tip",
+        "tip": "三角肌是极少见的「不跨远端投射、哪有结节痛在哪」的耿直肌肉；但若揉三角肌无效，90% 是背部冈上肌/冈下肌牵涉过来的假象！",
+        "enTip": "Unlike most muscles, Deltoid refers locally right over the shoulder cap—if rubbing it fails, check Supraspinatus (TP09) and Infraspinatus (TP10)!"
+      },
+      "selfRelease": "侧身靠墙将网球置于肩峰下方前、中、后三束肌腹分别慢滚 45 秒，配合水平跨胸温和拉伸后束 20 秒。",
+      "enSelfRelease": "Lean your outer shoulder into a wall tennis ball across anterior, middle, and posterior fibers for 45s, followed by a gentle cross-body stretch.",
+      "redFlag": "⚠️ 若肩膀局部红肿发热伴高烧，或摔倒手撑地后锁骨/肩峰畸形剧痛，严禁揉搓，须就医排除化脓性关节炎或骨折脱位。",
+      "enRedFlag": "⚠️ Redness, heat, fever, or post-fall deformity over the shoulder joint requires medical evaluation—never massage an acute fracture or infection.",
+      "relatedAcupoint": {
+        "code": "LI15",
+        "name": "肩髃",
+        "url": "https://aicuc.github.io/3d-acupoint-atlas/?point=LI15"
+      },
+      "regionName": "肩背胸廓",
+      "enRegionName": "Shoulder, Back & Thorax",
+      "regionColor": "#38bdf8",
+      "referralSpanCm": 1,
+      "isDistantReferral": false
+    },
+    {
+      "id": 19,
+      "code": "TP20",
+      "name": "肱二头肌",
+      "enName": "Biceps Brachii",
+      "latin": "M. biceps brachii",
+      "region": "upper-limb",
+      "pos": [
+        1.1,
+        5.86,
+        0.18
+      ],
+      "bilateral": true,
+      "referredZones": [
+        {
+          "label": "前肩浅表结节间沟牵扯痛",
+          "enLabel": "Superficial Anterior Shoulder Tendon",
+          "pos": [
+            0.9,
+            6.38,
+            0.22
+          ],
+          "radius": 0.23
+        },
+        {
+          "label": "肘窝横纹正中酸痛",
+          "enLabel": "Antecubital Elbow Crease Ache",
+          "pos": [
+            1.23,
+            5.54,
+            0.19
+          ],
+          "radius": 0.21
+        }
+      ],
+      "symptoms": [
+        "肩前浅表扯痛常被误诊肌腱炎",
+        "手肘窝伸不直发酸",
+        "端重锅抱娃上臂前侧痛"
+      ],
+      "enSymptoms": [
+        "Superficial front-shoulder ache (\"bicipital tendinitis mimic\")",
+        "Aching inner elbow crease",
+        "Pain carrying groceries/toddler"
+      ],
+      "habitTrigger": "屈肘端重物/长时间单手抱娃、弯举训练离心不放到底、弹吉拉小提琴屈肘锁死。",
+      "enHabitTrigger": "Carrying toddlers or heavy grocery bags with bent elbow, or heavy biceps curls without full extension.",
+      "bonyRuler": {
+        "anchorA": {
+          "label": "肩前肩髃下肌沟",
+          "enLabel": "Anterior Shoulder Groove",
+          "pos": [
+            0.94,
+            6.36,
+            0.18
+          ]
+        },
+        "anchorB": {
+          "label": "肘窝尺泽/曲泽连线",
+          "enLabel": "Elbow Crease Tendon",
+          "pos": [
+            1.23,
+            5.54,
+            0.18
+          ]
+        },
+        "badge": "上臂前侧肌腹中下 1/3 交界",
+        "enBadge": "Distal-Mid Belly of Anterior Arm",
+        "tip": "屈肘握拳亮出肱二头肌鼓包，放松后在肌腹中下段用四指横向「弹拨或钳捏」肌腹，痛感会往上直窜前肩头！",
+        "enTip": "Relax the arm on a desk and pincer-squeeze the lower-middle belly of the biceps—knots here shoot straight up to the front of the shoulder!"
+      },
+      "selfRelease": "前臂搁桌面放松，用对侧拇食指钳捏肱二头肌肌腹中下段缓慢揉捏 60 秒；随后拇指朝下手扶身后墙面缓慢转体做温和肱二头肌拉伸 25 秒。",
+      "enSelfRelease": "Rest forearm on a table, pincer-massage the mid-to-lower biceps belly for 60s, then gently extend the arm behind you against a doorframe for 25s.",
+      "redFlag": "⚠️ 上臂内侧深沟紧贴「肱动脉与正中神经」，捏提时只抓前侧肌腹本身，切勿抠上臂正内侧血管神经沟！若用力后二头肌突然缩成圆球（大力水手征）提示肌腱断裂需就医。",
+      "enRedFlag": "⚠️ Avoid pressing into the medial brachial groove (brachial artery & median nerve); a sudden \"Popeye bulge\" bruise indicates tendon rupture.",
+      "relatedAcupoint": {
+        "code": "LU3",
+        "name": "天府",
+        "url": "https://aicuc.github.io/3d-acupoint-atlas/?point=LU3"
+      },
+      "regionName": "上肢手腕",
+      "enRegionName": "Arm, Forearm & Hand",
+      "regionColor": "#22d3ee",
+      "referralSpanCm": 12,
+      "isDistantReferral": false
+    },
+    {
+      "id": 20,
+      "code": "TP21",
+      "name": "肱三头肌",
+      "enName": "Triceps Brachii",
+      "latin": "M. triceps brachii",
+      "region": "upper-limb",
+      "pos": [
+        1.13,
+        5.86,
+        -0.16
+      ],
+      "bilateral": true,
+      "referredZones": [
+        {
+          "label": "手肘尖鹰嘴后侧剧痛",
+          "enLabel": "Posterior Olecranon Elbow Tip",
+          "pos": [
+            1.26,
+            5.6,
+            -0.17
+          ],
+          "radius": 0.22
+        },
+        {
+          "label": "后肩与上臂背侧酸胀",
+          "enLabel": "Posterior Shoulder & Back of Arm",
+          "pos": [
+            0.92,
+            6.24,
+            -0.2
+          ],
+          "radius": 0.23
+        }
+      ],
+      "symptoms": [
+        "手肘尖撑桌子刺痛",
+        "高尔夫肘/网球肘治不好真凶在上臂后侧",
+        "推门撑床起身手肘后痛"
+      ],
+      "enSymptoms": [
+        "Sharp pain at bony back tip of elbow",
+        "Stubborn tennis/golfer elbow mimic",
+        "Pain pushing up from chair armrests"
+      ],
+      "habitTrigger": "长时间把肘部硬撑在办公桌面上、拄拐杖、俯卧撑/双杠臂屈伸过载、长途双手推婴儿车。",
+      "enHabitTrigger": "Leaning body weight onto desk elbows, pushing strollers/shopping carts with locked arms, or heavy dips/push-ups.",
+      "bonyRuler": {
+        "anchorA": {
+          "label": "腋后肩贞下缘",
+          "enLabel": "Below Posterior Axilla",
+          "pos": [
+            0.86,
+            6.18,
+            -0.22
+          ]
+        },
+        "anchorB": {
+          "label": "尺骨鹰嘴肘尖 Olecranon",
+          "enLabel": "Olecranon Elbow Tip",
+          "pos": [
+            1.26,
+            5.56,
+            -0.16
+          ]
+        },
+        "badge": "上臂后侧中段及内外上髁上方",
+        "enBadge": "Mid-Posterior Arm & Above Epicondyles",
+        "tip": "上臂后侧共有长头、外侧头、内侧头 5 个常见激痛点，最常见于肘尖往肩膀方向 4 横指处的厚肌腹内。",
+        "enTip": "Check 4 finger-breadths above the back tip of the elbow (olecranon) and mid-belly on the back of the upper arm."
+      },
+      "selfRelease": "将上臂后侧搁在桌面网球或泡沫轴上，通过屈伸手肘完成「压球滑动（Pin & Stretch）」12 次；随后屈肘举过头顶对侧手轻拉肘尖拉伸 25 秒。",
+      "enSelfRelease": "Rest the back of your upper arm onto a ball on a high desk/counter and slowly bend and straighten the elbow 12 times, followed by an overhead triceps stretch.",
+      "redFlag": "⚠️ 肘后内侧「尺神经沟（麻筋）」尺神经极其表浅，严禁用球碾压肘内后侧骨缝，否则立即引发小指触电发麻！",
+      "enRedFlag": "⚠️ Stay completely clear of the ulnar nerve groove (\"funny bone\") on the inner-back elbow!",
+      "relatedAcupoint": {
+        "code": "TE10",
+        "name": "天井",
+        "url": "https://aicuc.github.io/3d-acupoint-atlas/?point=TE10"
+      },
+      "regionName": "上肢手腕",
+      "enRegionName": "Arm, Forearm & Hand",
+      "regionColor": "#22d3ee",
+      "referralSpanCm": 10,
+      "isDistantReferral": false
+    },
+    {
+      "id": 21,
+      "code": "TP22",
+      "name": "肱桡肌",
+      "enName": "Brachioradialis",
+      "latin": "M. brachioradialis",
+      "region": "upper-limb",
+      "pos": [
+        1.47,
+        5.22,
+        0.21
+      ],
+      "bilateral": true,
+      "referredZones": [
+        {
+          "label": "大拇指根部虎口深酸痛",
+          "enLabel": "Thumb Web & Snuffbox Ache",
+          "pos": [
+            1.73,
+            4.34,
+            0.1
+          ],
+          "radius": 0.22
+        },
+        {
+          "label": "肱骨外上髁肘外侧痛",
+          "enLabel": "Lateral Epicondyle Elbow Pain",
+          "pos": [
+            1.39,
+            5.48,
+            0.16
+          ],
+          "radius": 0.2
+        }
+      ],
+      "symptoms": [
+        "虎口和大拇指根酸痛握不住杯子",
+        "拧毛巾拧瓶盖前臂外侧痛",
+        "写字打字手腕大拇指侧痛"
+      ],
+      "enSymptoms": [
+        "Aching thumb web (\"texting/mug-holding pain\")",
+        "Weakness twisting jar lids or towels",
+        "Lateral elbow ache"
+      ],
+      "habitTrigger": "长时间端水杯拿手机、握鼠标手腕悬空侧偏、拧螺丝用锤子、抱宠物/婴儿。",
+      "enHabitTrigger": "Holding a heavy phone or coffee mug, typing with pronated wrists, or repetitive screwdriver/wrench work.",
+      "bonyRuler": {
+        "anchorA": {
+          "label": "肘横纹外端曲池 LI11",
+          "enLabel": "Lateral Elbow Crease (LI11)",
+          "pos": [
+            1.39,
+            5.48,
+            0.17
+          ]
+        },
+        "anchorB": {
+          "label": "桡骨茎突手腕拇指侧",
+          "enLabel": "Radial Styloid at Wrist",
+          "pos": [
+            1.63,
+            4.55,
+            0.08
+          ]
+        },
+        "badge": "肘横纹外侧往下 2–3 横指（手三里）",
+        "enBadge": "2–3 Fingers Distal to Lateral Elbow Crease",
+        "tip": "大拇指朝上做“半握手端啤酒杯”屈肘抗阻，前臂最上方鼓起最高的一条肌肉棱，在肘窝外侧下 2 指捏住一揉直酸到虎口！",
+        "enTip": "Bend elbow at 90° with thumb pointing up (\"handshake position\"); pinch the prominent muscle ridge 2 fingers below the outer elbow crease."
+      },
+      "selfRelease": "对侧拇指与食中指「钳式捏住」手三里处肱桡肌肌腹，边捏住结节边缓慢旋转手腕（旋前旋后）15 次，立解虎口酸痛。",
+      "enSelfRelease": "Pincer-grasp the thick brachioradialis belly 2 fingers below the elbow crease while slowly rotating your forearm palm-up / palm-down 15 times.",
+      "redFlag": "⚠️ 前臂桡侧浅层有桡神经浅支穿出，若按压出现虎口背侧针刺样麻电感（非酸胀感），请减轻指压改为宽面揉动。",
+      "enRedFlag": "⚠️ Ease off sharp pinpoint pressure if superficial radial nerve tingling/pins-and-needles shoots over the back of the thumb.",
+      "relatedAcupoint": {
+        "code": "LI10",
+        "name": "手三里",
+        "url": "https://aicuc.github.io/3d-acupoint-atlas/?point=LI10"
+      },
+      "regionName": "上肢手腕",
+      "enRegionName": "Arm, Forearm & Hand",
+      "regionColor": "#22d3ee",
+      "referralSpanCm": 20,
+      "isDistantReferral": true
+    },
+    {
+      "id": 22,
+      "code": "TP23",
+      "name": "腕伸肌群（桡侧腕短长伸肌/指伸肌）",
+      "enName": "Wrist & Finger Extensors (Tennis Elbow)",
+      "latin": "Mm. extensores carpi radialis & digitorum",
+      "region": "upper-limb",
+      "pos": [
+        1.45,
+        5.32,
+        0.09
+      ],
+      "bilateral": true,
+      "referredZones": [
+        {
+          "label": "网球肘外上髁尖锐痛点",
+          "enLabel": "Lateral Epicondyle \"Tennis Elbow\"",
+          "pos": [
+            1.38,
+            5.49,
+            0.14
+          ],
+          "radius": 0.21
+        },
+        {
+          "label": "手腕背侧与中指指节痛",
+          "enLabel": "Dorsal Wrist & Middle Knuckle",
+          "pos": [
+            1.69,
+            4.46,
+            -0.09
+          ],
+          "radius": 0.23
+        }
+      ],
+      "symptoms": [
+        "网球肘端水壶提菜痛到掉手",
+        "用鼠标手腕背侧酸痛",
+        "中指食指背侧关节僵痛",
+        "握手时手肘外侧钻心痛"
+      ],
+      "enSymptoms": [
+        "Classic \"Tennis Elbow\" lifting kettle/pan",
+        "Dorsal wrist pain from mouse clicking",
+        "Stiff aching middle finger knuckle",
+        "Painful handshake"
+      ],
+      "habitTrigger": "手腕向上翘着点鼠标敲机械键盘（腕背伸悬空）、打网球羽毛球反手翻腕、长时间切菜刷锅。",
+      "enHabitTrigger": "Cocking the wrist upward on a tall keyboard/mouse, backhand racket strokes, or repetitive chopping.",
+      "bonyRuler": {
+        "anchorA": {
+          "label": "肱骨外上髁骨尖",
+          "enLabel": "Lateral Epicondyle",
+          "pos": [
+            1.37,
+            5.5,
+            0.13
+          ]
+        },
+        "anchorB": {
+          "label": "腕背横纹中央阳池",
+          "enLabel": "Mid Dorsal Wrist Crease",
+          "pos": [
+            1.67,
+            4.54,
+            -0.11
+          ]
+        },
+        "badge": "外上髁往手腕方向 2–3 横指前臂背侧",
+        "enBadge": "2–3 Fingers Distal to Outer Elbow Bone",
+        "tip": "别再死抠痛到碰不得的「肘外侧尖骨头（外上髁）」了！往手腕方向移 2–3 横指，弹琴般拨动手指，动得最欢的前臂背侧肌腹才是真凶！",
+        "enTip": "Stop rubbing the tender elbow bone itself! Move 2–3 finger-breadths toward the wrist on the hairy side of the forearm and wiggle your fingers to feel the extensor bellies."
+      },
+      "selfRelease": "对侧大拇指按住外上髁远端 3 指处的伸肌结节，患侧手缓慢做「握拳并向掌侧低垂屈腕」动作 12 次（压住滑动法），并用垫高腕托消除鼠标翘腕。",
+      "enSelfRelease": "Pin the extensor belly 3 fingers below the elbow bone with your opposite thumb while slowly curling fingers and flexing the wrist downward 12 times.",
+      "redFlag": "⚠️ 急性红肿热痛期切勿直接暴力刮痧骨膜附着点（外上髁骨尖），只松解远端肌腹即可给肌腱止点减压！",
+      "enRedFlag": "⚠️ Never scrape or hammer directly onto the inflamed bony lateral epicondyle tendon insertion—treat only the muscular belly downstream!",
+      "relatedAcupoint": {
+        "code": "LI11",
+        "name": "曲池",
+        "url": "https://aicuc.github.io/3d-acupoint-atlas/?point=LI11"
+      },
+      "regionName": "上肢手腕",
+      "enRegionName": "Arm, Forearm & Hand",
+      "regionColor": "#22d3ee",
+      "referralSpanCm": 20,
+      "isDistantReferral": true
+    },
+    {
+      "id": 23,
+      "code": "TP24",
+      "name": "旋前圆肌",
+      "enName": "Pronator Teres",
+      "latin": "M. pronator teres",
+      "region": "upper-limb",
+      "pos": [
+        1.3,
+        5.38,
+        0.16
+      ],
+      "bilateral": true,
+      "referredZones": [
+        {
+          "label": "手腕掌侧桡侧与大鱼际麻痛（伪腕管！）",
+          "enLabel": "Volar Wrist & Thenar (\"Carpal Tunnel Mimic\")",
+          "pos": [
+            1.65,
+            4.44,
+            0.12
+          ],
+          "radius": 0.24
+        }
+      ],
+      "symptoms": [
+        "手腕掌侧深痛误以为腕管综合征",
+        "掌心朝下打字久了大拇指食指麻",
+        "拧螺丝转动门把手小臂内侧痛"
+      ],
+      "enSymptoms": [
+        "Palm-side wrist & thumb pain mimicking carpal tunnel",
+        "Thumb/index tingling when typing palm-down",
+        "Inner forearm ache turning doorknobs"
+      ],
+      "habitTrigger": "普通扁平鼠标迫使前臂全天 100% 旋前（掌心朝下内拧）、抱娃喂奶托头、电竞高频甩鼠。",
+      "enHabitTrigger": "Flat horizontal mice forcing all-day forearm pronation (palm-down twist), gaming, or cradling an infant.",
+      "bonyRuler": {
+        "anchorA": {
+          "label": "肱骨内上髁少海 HT3",
+          "enLabel": "Medial Epicondyle (HT3)",
+          "pos": [
+            1.14,
+            5.51,
+            0.05
+          ]
+        },
+        "anchorB": {
+          "label": "前臂中段桡骨外缘",
+          "enLabel": "Mid-Shaft Radius",
+          "pos": [
+            1.46,
+            5.06,
+            0.18
+          ]
+        },
+        "badge": "肘窝内下斜跨前臂 2 横指处",
+        "enBadge": "2 Fingers Below Inner Elbow Crease (Diagonal)",
+        "tip": "从手肘内侧骨突（内上髁）斜向外下方滑向肘窝下 2 横指处，掌心翻转朝下发力时指下鼓起的斜行肌束即为旋前圆肌。",
+        "enTip": "Locate the inner elbow knob (medial epicondyle) and slide 2 fingers diagonally down toward the center-outer forearm."
+      },
+      "selfRelease": "掌心朝下时用对侧大拇指轻按住肘窝内下方旋前圆肌结节，随后缓慢将患侧手翻转至「掌心朝天（旋后）」12 次，并建议更换人体工学垂直鼠标！",
+      "enSelfRelease": "Start palm-down, apply moderate thumb pressure to the pronator belly below the inner elbow, and slowly turn your palm face-up 12 times; switch to a vertical mouse.",
+      "redFlag": "⚠️ 「正中神经」直接从旋前圆肌两头之间穿过！若按压瞬间引发拇指、食指、中指闪电样麻电感，必须立刻减轻压力，切忌硬怼神经干！",
+      "enRedFlag": "⚠️ The MEDIAN NERVE pierces directly between the two heads of Pronator Teres! Back off immediately if electric tingling shoots into your thumb/index/middle fingers.",
+      "relatedAcupoint": {
+        "code": "PC3",
+        "name": "曲泽",
+        "url": "https://aicuc.github.io/3d-acupoint-atlas/?point=PC3"
+      },
+      "regionName": "上肢手腕",
+      "enRegionName": "Arm, Forearm & Hand",
+      "regionColor": "#22d3ee",
+      "referralSpanCm": 22,
+      "isDistantReferral": true
+    },
+    {
+      "id": 24,
+      "code": "TP25",
+      "name": "拇收肌与大鱼际",
+      "enName": "Adductor Pollicis & Thenar",
+      "latin": "M. adductor pollicis",
+      "region": "upper-limb",
+      "pos": [
+        1.72,
+        4.31,
+        0.12
+      ],
+      "bilateral": true,
+      "referredZones": [
+        {
+          "label": "大拇指根部掌指关节刺痛",
+          "enLabel": "Thumb Base CMC/MCP Joint Ache",
+          "pos": [
+            1.61,
+            4.28,
+            0.12
+          ],
+          "radius": 0.19
+        }
+      ],
+      "symptoms": [
+        "刷手机大拇指根部酸痛弹响",
+        "用筷子写字捏不住发抖",
+        "误以为大拇指关节炎"
+      ],
+      "enSymptoms": [
+        "\"Smartphone thumb\" base ache",
+        "Cramping holding pen or chopsticks",
+        "Thumb-base arthritis mimic"
+      ],
+      "habitTrigger": "单手大屏手机大拇指跨屏狂刷短视频、长时间握笔写字画图、美甲剪发手工捏持。",
+      "enHabitTrigger": "Single-handed scrolling across wide smartphones, tight pen grip, knitting, or precision hand tools.",
+      "bonyRuler": {
+        "anchorA": {
+          "label": "第1掌骨拇指骨干",
+          "enLabel": "1st Metacarpal (Thumb)",
+          "pos": [
+            1.62,
+            4.3,
+            0.12
+          ]
+        },
+        "anchorB": {
+          "label": "第2掌骨食指骨干",
+          "enLabel": "2nd Metacarpal (Index)",
+          "pos": [
+            1.75,
+            4.26,
+            0.04
+          ]
+        },
+        "badge": "虎口蹼深层合谷内侧肉垫",
+        "enBadge": "Deep Thumb-Index Web Space (LI4)",
+        "tip": "张开虎口，用对侧大拇指与食指像夹子一样「前后对夹」第一、二掌骨之间的厚肉蹼（合谷穴深层），痛结立现。",
+        "enTip": "Pinch the fleshy web between thumb and index finger from front-and-back (right at classic acupoint LI4 Hegu)."
+      },
+      "selfRelease": "对侧拇食指对捏虎口拇收肌腹保持温和按压 30 秒，边压边缓慢张大五指伸展虎口 10 次；温水泡手效果倍增。",
+      "enSelfRelease": "Gently pincer-compress the thumb web for 30s while slowly spreading your thumb wide open 10 times; warm water soak helps.",
+      "redFlag": "⚠️ 若大鱼际肌肉出现肉眼可见的「塌陷萎缩」伴夜间手麻痛醒（甩手才缓），提示真性重度腕管综合征压迫正中神经，需尽快手外科肌电图检查！",
+      "enRedFlag": "⚠️ Visible wasting/flattening of the thumb pad (thenar atrophy) with night numbness indicates true Carpal Tunnel Syndrome—see a hand specialist promptly!",
+      "relatedAcupoint": {
+        "code": "LI4",
+        "name": "合谷",
+        "url": "https://aicuc.github.io/3d-acupoint-atlas/?point=LI4"
+      },
+      "regionName": "上肢手腕",
+      "enRegionName": "Arm, Forearm & Hand",
+      "regionColor": "#22d3ee",
+      "referralSpanCm": 3,
+      "isDistantReferral": false
+    },
+    {
+      "id": 25,
+      "code": "TP26",
+      "name": "胸腰段竖脊肌（髂肋肌/最长肌）",
+      "enName": "Thoracolumbar Erector Spinae",
+      "latin": "Mm. iliocostalis lumborum & longissimus thoracis",
+      "region": "lumbar-pelvis",
+      "pos": [
+        0.26,
+        5.36,
+        -0.3
+      ],
+      "bilateral": true,
+      "referredZones": [
+        {
+          "label": "臀部下缘与骶髂关节深酸痛",
+          "enLabel": "Lower Buttock & Sacroiliac Ache",
+          "pos": [
+            0.28,
+            4.52,
+            -0.34
+          ],
+          "radius": 0.28
+        },
+        {
+          "label": "腰带高度竖柱僵板痛",
+          "enLabel": "Lumbar Paraspinal Stiff Band",
+          "pos": [
+            0.24,
+            5.04,
+            -0.32
+          ],
+          "radius": 0.25
+        }
+      ],
+      "symptoms": [
+        "胸腰交界硬结却向下串到屁股痛",
+        "弯腰刷牙洗脸直不起腰",
+        "久坐后背两条大筋硬如铁棍"
+      ],
+      "enSymptoms": [
+        "Mid-back knot referring DOWN into the buttock",
+        "Pain bending over sink to brush teeth",
+        "Iron-rod paraspinal stiffness"
+      ],
+      "habitTrigger": "半躺瘫坐沙发（葛优瘫腰椎悬空后凸）、弯腰直接拧身搬快递箱、椅子无腰托。",
+      "enHabitTrigger": "Slumped C-curve sofa sitting without lumbar support, or bending and twisting simultaneously to lift boxes.",
+      "bonyRuler": {
+        "anchorA": {
+          "label": "T12–L2 棘突正中线",
+          "enLabel": "T12–L2 Spinous Midline",
+          "pos": [
+            0,
+            5.36,
+            -0.33
+          ]
+        },
+        "anchorB": {
+          "label": "第12浮肋下缘 12th Rib",
+          "enLabel": "12th Rib Margin",
+          "pos": [
+            0.45,
+            5.42,
+            -0.18
+          ]
+        },
+        "badge": "脊柱正中棘突旁开 2–3 横指隆起肌柱",
+        "enBadge": "2–3 Fingers Lateral to Midline Spine",
+        "tip": "顺后腰正中脊骨往外摸 2 横指，那两条粗壮竖行的肌肉柱在胸腰交界处（T11–L2，脾俞至肾俞段）最易结块并把痛感投射到屁股！",
+        "enTip": "Palpate the thick vertical muscle columns 2–3 fingers lateral to the T12–L2 spine—knots here famously refer pain straight down into the buttock!"
+      },
+      "selfRelease": "使用「双联花生球」跨过脊柱棘突（让棘突卡在两球凹槽中不受压），靠墙缓慢上下滚压胸腰段两侧竖脊肌 60 秒，接猫牛式脊柱逐节唤醒 8 次。",
+      "enSelfRelease": "Use a double peanut ball straddling the spine against a wall (keeping bony spinous processes untouched in the groove) for 60s, followed by gentle cat-cow mobility.",
+      "redFlag": "⚠️ 严禁用硬质泡沫轴在下腰椎（L3–L5）悬空顶腰过伸猛滚！若伴夜间静息剧痛、不明消瘦发热或外伤史，必须拍片排查椎体压缩骨折或强直性脊柱炎。",
+      "enRedFlag": "⚠️ Never arch backward hard over a rigid foam roller on the bare lumbar spine! Unexplained night pain, fever, or weight loss requires medical imaging.",
+      "relatedAcupoint": {
+        "code": "BL23",
+        "name": "肾俞",
+        "url": "https://aicuc.github.io/3d-acupoint-atlas/?point=BL23"
+      },
+      "regionName": "腰腹骨盆",
+      "enRegionName": "Lumbar, Abdomen & Pelvis",
+      "regionColor": "#a3e635",
+      "referralSpanCm": 19,
+      "isDistantReferral": true
+    },
+    {
+      "id": 26,
+      "code": "TP27",
+      "name": "腰方肌",
+      "enName": "Quadratus Lumborum (QL — \"Joker of Low Back Pain\")",
+      "latin": "M. quadratus lumborum",
+      "region": "lumbar-pelvis",
+      "pos": [
+        0.42,
+        5.16,
+        -0.19
+      ],
+      "bilateral": true,
+      "referredZones": [
+        {
+          "label": "骶髂关节（腰窝眼）刀割样剧痛",
+          "enLabel": "Sacroiliac Joint (SIJ) Knife-Like Pain",
+          "pos": [
+            0.22,
+            4.68,
+            -0.34
+          ],
+          "radius": 0.27
+        },
+        {
+          "label": "股骨大转子髋外侧卧压痛",
+          "enLabel": "Greater Trochanter Lateral Hip Pain",
+          "pos": [
+            0.58,
+            4.54,
+            -0.06
+          ],
+          "radius": 0.25
+        },
+        {
+          "label": "下腹腹股沟牵扯痛",
+          "enLabel": "Lower Groin & Iliac Crest Referral",
+          "pos": [
+            0.34,
+            4.86,
+            0.28
+          ],
+          "radius": 0.21
+        }
+      ],
+      "symptoms": [
+        "床上翻身瞬间腰剧痛动弹不得",
+        "咳嗽打喷嚏震得后腰撕裂痛",
+        "侧胯骨大转子痛无法侧睡",
+        "长短腿骨盆一高一低腰痛"
+      ],
+      "enSymptoms": [
+        "Agonizing pain rolling over in bed",
+        "Coughing or sneezing jolts lower back",
+        "Sharp SI-joint & outer hip pain"
+      ],
+      "habitTrigger": "歪着身子单侧倚扶手办公、站立永远重心压一条腿（稍息站）、侧睡床垫过软塌腰、弯腰斜向捞重物。",
+      "enHabitTrigger": "Leaning onto one armrest all day, standing with weight shifted onto one hip, or sagging mattresses.",
+      "bonyRuler": {
+        "anchorA": {
+          "label": "第12肋下缘 12th Rib",
+          "enLabel": "12th Floating Rib",
+          "pos": [
+            0.46,
+            5.38,
+            -0.16
+          ]
+        },
+        "anchorB": {
+          "label": "髂嵴最高点 Iliac Crest",
+          "enLabel": "Top of Iliac Crest",
+          "pos": [
+            0.48,
+            5.02,
+            -0.16
+          ]
+        },
+        "badge": "竖脊肌外缘·最下肋与胯骨顶之间软窗",
+        "enBadge": "Lateral to Erectors Between 12th Rib & Pelvis",
+        "tip": "Travell 誉为「腰痛之王」！双手叉腰摸到胯骨上缘（髂嵴）与最下面一根肋骨之间，从竖脊肌外侧斜向脊柱横突方向按入，瞬间复现骶髂与侧胯痛！",
+        "enTip": "Place hands on hips: find the small window between the top of your pelvis and the 12th rib, just outside the thick erector muscle column; angle pressure inward at 45°."
+      },
+      "selfRelease": "仰卧屈膝或侧斜 45° 靠墙，将较软的「充气弹力球/网球」垫在髂嵴上方、竖脊肌外侧软窗处静压深呼吸 60 秒；接坐姿对侧侧屈画彩虹拉伸腰方肌 30 秒。",
+      "enSelfRelease": "Lie tilted 45° onto a soft tennis ball placed strictly between iliac crest and 12th rib lateral to the erectors for 60s, then perform a gentle seated side-bend stretch.",
+      "redFlag": "⚠️ 禁区红线：第 12 肋正内方紧贴「肾脏」！严禁用硬球暴力猛砸肋弓区；若腰痛伴血尿、排尿灼痛、发烧或肾区叩击剧痛，属泌尿结石/肾盂肾炎急症，立即就医！",
+      "enRedFlag": "⚠️ KIDNEY & FLOATING RIB WARNING: Never slam hard tools into the 12th rib (kidney sits just deep)! Flank pain with hematuria, fever, or dysuria is a medical emergency.",
+      "relatedAcupoint": {
+        "code": "GB26",
+        "name": "带脉",
+        "url": "https://aicuc.github.io/3d-acupoint-atlas/?point=GB26"
+      },
+      "regionName": "腰腹骨盆",
+      "enRegionName": "Lumbar, Abdomen & Pelvis",
+      "regionColor": "#a3e635",
+      "referralSpanCm": 14,
+      "isDistantReferral": true
+    },
+    {
+      "id": 27,
+      "code": "TP28",
+      "name": "髂腰肌（腰大肌/髂肌）",
+      "enName": "Iliopsoas (\"Hidden Anterior Low-Back Culprit\")",
+      "latin": "M. iliopsoas (psoas major & iliacus)",
+      "region": "lumbar-pelvis",
+      "pos": [
+        0.3,
+        5.02,
+        0.32
+      ],
+      "bilateral": true,
+      "referredZones": [
+        {
+          "label": "同侧后腰脊柱旁「竖条状」腰痛（揉腰无效！）",
+          "enLabel": "Vertical Ipsilateral Lumbar Spine Pain",
+          "pos": [
+            0.2,
+            5.14,
+            -0.33
+          ],
+          "radius": 0.29
+        },
+        {
+          "label": "腹股沟与大腿前上侧牵扯痛",
+          "enLabel": "Anterior Groin & Upper Thigh Pain",
+          "pos": [
+            0.34,
+            4.62,
+            0.29
+          ],
+          "radius": 0.24
+        }
+      ],
+      "symptoms": [
+        "久坐站起来前几步直不起腰",
+        "后腰竖着一条痛怎么揉后背都没用",
+        "平躺伸直腿腰悬空酸痛屈膝才舒服"
+      ],
+      "enSymptoms": [
+        "Cannot stand up straight after prolonged sitting",
+        "Vertical low-back band pain (rubbing back fails!)",
+        "Lying flat hurts until knees are bent"
+      ],
+      "habitTrigger": "每天久坐写代码开会超过 6 小时、蜷缩虾米睡姿、狂做仰卧起坐卷腹只练屈髋不练腹。",
+      "enHabitTrigger": "Sitting 6–10 hours daily, fetal-curled sleeping, or high-rep straight-leg sit-ups.",
+      "bonyRuler": {
+        "anchorA": {
+          "label": "脐中央神阙 Navel",
+          "enLabel": "Umbilicus (Navel)",
+          "pos": [
+            0,
+            5.24,
+            0.36
+          ]
+        },
+        "anchorB": {
+          "label": "髂前上棘骨尖 ASIS",
+          "enLabel": "Anterior Superior Iliac Spine (ASIS)",
+          "pos": [
+            0.46,
+            4.92,
+            0.25
+          ]
+        },
+        "badge": "髂前上棘内侧窝（髂肌安全触诊窗）",
+        "enBadge": "Just Inside Bony ASIS Pelvic Rim (Iliacus)",
+        "tip": "最安全自查位：仰卧屈双膝放松肚皮，摸到裤腰前外侧凸起的硬骨尖（髂前上棘 ASIS），手指滑入骨尖「内侧壁」贴着骨盆内碗面轻抚即是髂肌！",
+        "enTip": "Safest self-access: lie supine with knees bent; find the bony front hip point (ASIS) and curl fingertips just INSIDE the inner lip of the pelvic bowl to feel Iliacus."
+      },
+      "selfRelease": "推荐首选「单膝跪姿收腹后倾骨盆弓步拉伸」每侧 40 秒 × 2 组（前顶髋时必须收紧臀大肌防止折腰）！指压仅限在髂前上棘内侧缘贴骨盆壁轻柔呼气沉入。",
+      "enSelfRelease": "Prioritize the half-kneeling posterior-pelvic-tilt lunge stretch (squeezing back glute!) for 2×40s; limit manual pressure to gentle fingertip release along the inner rim of ASIS.",
+      "redFlag": "⚠️ 腹部高危禁区：严禁在肚脐旁盲目拿硬球/壶铃把压肚皮深处！腹腔内有腹主动脉、髂动脉、输尿管及阑尾（若触及血管搏动或突发右下腹剧痛发热须立即停手就医）！",
+      "enRedFlag": "⚠️ ABDOMINAL AORTA & VISCERA WARNING: NEVER place heavy weights or balls deep into the abdomen! Stop immediately if you feel an arterial pulse or acute abdominal tenderness.",
+      "relatedAcupoint": {
+        "code": "ST25",
+        "name": "天枢",
+        "url": "https://aicuc.github.io/3d-acupoint-atlas/?point=ST25"
+      },
+      "regionName": "腰腹骨盆",
+      "enRegionName": "Lumbar, Abdomen & Pelvis",
+      "regionColor": "#a3e635",
+      "referralSpanCm": 15,
+      "isDistantReferral": true
+    },
+    {
+      "id": 28,
+      "code": "TP29",
+      "name": "腹直肌",
+      "enName": "Rectus Abdominis",
+      "latin": "M. rectus abdominis",
+      "region": "lumbar-pelvis",
+      "pos": [
+        0.15,
+        5.42,
+        0.36
+      ],
+      "bilateral": true,
+      "referredZones": [
+        {
+          "label": "后腰胸腰段或骶部「水平横带痛」",
+          "enLabel": "Horizontal Bilateral Low-Back Belt Pain",
+          "pos": [
+            0,
+            5.14,
+            -0.34
+          ],
+          "radius": 0.3
+        },
+        {
+          "label": "上腹胃脘胀痛 / 下腹伪痛经感",
+          "enLabel": "Epigastric Heartburn / Dysmenorrhea Mimic",
+          "pos": [
+            0.12,
+            5.02,
+            0.37
+          ],
+          "radius": 0.24
+        }
+      ],
+      "symptoms": [
+        "后腰横着一条像系皮带一样痛",
+        "胃镜B超全正常的腹胀隐痛",
+        "顽固小腹坠痛酷似痛经"
+      ],
+      "enSymptoms": [
+        "Horizontal belt-like pain across lower back",
+        "Pseudo-heartburn/bloating with clear GI workup",
+        "Lower abdominal cramp mimicking dysmenorrhea"
+      ],
+      "habitTrigger": "长期含胸缩腹塌坐压迫上腹、过紧牛仔裤腰带勒腹、卷腹力竭拉伤、剧烈咳嗽术后护腹。",
+      "enHabitTrigger": "Slumped sitting folding the ribcage into the belly, tight waistbands, or overzealous crunches.",
+      "bonyRuler": {
+        "anchorA": {
+          "label": "胸骨剑突下中脘",
+          "enLabel": "Below Xiphoid (CV12)",
+          "pos": [
+            0,
+            5.64,
+            0.37
+          ]
+        },
+        "anchorB": {
+          "label": "耻骨联合上缘 Pubis",
+          "enLabel": "Pubic Symphysis",
+          "pos": [
+            0,
+            4.66,
+            0.39
+          ]
+        },
+        "badge": "肚脐上下腹直肌外缘与肋弓交角",
+        "enBadge": "Lateral Edge of Six-Pack Near Costal Margin & Navel",
+        "tip": "鉴别神技（Carnett 征）：仰卧按住肚子痛点，微抬头让腹肌收紧——若抬头后压痛更明显说明痛在腹壁腹直肌，而非内脏！",
+        "enTip": "Classic Carnett’s check: if gentle surface tenderness stays sharp when tensing the abs (slight head lift), the culprit is in the abdominal wall—and its referral wraps horizontally across your back!"
+      },
+      "selfRelease": "餐后 2 小时外操作：仰卧微垫高胸口做温和眼镜蛇/球上腹壁呼吸伸展 45 秒，或用温热手掌指腹横向轻捏腹直肌表浅肌鞘（绝不深压内脏）。",
+      "enSelfRelease": "At least 2h after meals: perform gentle prone Sphinx abdominal breathing extension for 45s or superficial skin-and-sheath pincer rolling.",
+      "redFlag": "⚠️ 急腹症红线：任何突发腹痛伴发热、呕吐、反跳痛（手松开瞬间剧痛）、板状腹、黑便或停经阴道流血，必须立即去急诊排查阑尾炎/消化道穿孔/宫外孕！",
+      "enRedFlag": "⚠️ ACUTE ABDOMEN RED FLAG: Abdominal pain with fever, vomiting, rebound tenderness, rigid belly, or GI/gynecologic bleeding requires immediate ER evaluation!",
+      "relatedAcupoint": {
+        "code": "CV12",
+        "name": "中脘",
+        "url": "https://aicuc.github.io/3d-acupoint-atlas/?point=CV12"
+      },
+      "regionName": "腰腹骨盆",
+      "enRegionName": "Lumbar, Abdomen & Pelvis",
+      "regionColor": "#a3e635",
+      "referralSpanCm": 17,
+      "isDistantReferral": true
+    },
+    {
+      "id": 29,
+      "code": "TP30",
+      "name": "臀大肌",
+      "enName": "Gluteus Maximus",
+      "latin": "M. gluteus maximus",
+      "region": "lumbar-pelvis",
+      "pos": [
+        0.31,
+        4.48,
+        -0.34
+      ],
+      "bilateral": true,
+      "referredZones": [
+        {
+          "label": "尾椎骨坐痛与骶髂下缘酸痛",
+          "enLabel": "Coccyx Tailbone & Lower Sacral Ache",
+          "pos": [
+            0.08,
+            4.46,
+            -0.36
+          ],
+          "radius": 0.26
+        },
+        {
+          "label": "臀下褶皱烦躁酸胀无法久坐",
+          "enLabel": "Gluteal Fold Restless Sitting Ache",
+          "pos": [
+            0.34,
+            4.22,
+            -0.31
+          ],
+          "radius": 0.24
+        }
+      ],
+      "symptoms": [
+        "坐硬椅子尾椎骨刺痛像长刺",
+        "开会坐不住屁股不停扭动换姿势",
+        "弯腰爬坡上楼屁股酸痛发软"
+      ],
+      "enSymptoms": [
+        "Tailbone (coccyx) pain sitting on hard chairs",
+        "Restless squirming in meetings",
+        "Buttock ache swimming kick or walking uphill"
+      ],
+      "habitTrigger": "全天瘫坐压扁臀大肌造成局部缺血（久坐臀肌失忆）、摔跤一屁股墩地上后遗结节、自由泳打腿过猛。",
+      "enHabitTrigger": "Hours of ischemic compression sitting on hard chairs, past tailbone falls, or uphill hiking.",
+      "bonyRuler": {
+        "anchorA": {
+          "label": "骶骨侧缘次髎 Sacrum",
+          "enLabel": "Lateral Border of Sacrum",
+          "pos": [
+            0.16,
+            4.65,
+            -0.35
+          ]
+        },
+        "anchorB": {
+          "label": "坐骨结节坐骨尖 Ischium",
+          "enLabel": "Ischial Tuberosity",
+          "pos": [
+            0.32,
+            4.2,
+            -0.3
+          ]
+        },
+        "badge": "骶尾骨外侧缘与坐骨结节内上方",
+        "enBadge": "Adjacent to Sacrum/Coccyx & Above Sit-Bone",
+        "tip": "尾椎骨痛 80% 骨头没坏，而是紧贴骶尾骨边缘的「臀大肌内下束激痛点」向尾骨尖投射痛感！",
+        "enTip": "Many \"coccyx pains\" actually come from medial Gluteus Maximus trigger points right beside the lower sacrum referring straight into the tailbone!"
+      },
+      "selfRelease": "靠墙或坐在泡沫轴上滚压臀大肌厚肉垫（避开尾椎尖与坐骨尖硬骨头）60 秒，随后仰卧双手抱单膝贴胸拉伸 30 秒，每天站起做 15 次夹臀唤醒。",
+      "enSelfRelease": "Roll the meaty glute belly against a wall with a tennis ball (staying off the bony tailbone itself!) for 60s, followed by a supine knee-to-chest stretch.",
+      "redFlag": "⚠️ 若臀股沟中央与会阴部（骑车坐垫接触区）出现「麻木没知觉（马鞍区感觉减退）」或大小便控制异常，属「马尾综合征」外科急症，必须数小时内急诊手术减压！",
+      "enRedFlag": "⚠️ CAUDA EQUINA EMERGENCY: Numbness in the \"saddle/perineal area\" or bowel/bladder dysfunction is a neurosurgical emergency—go to the ER immediately!",
+      "relatedAcupoint": {
+        "code": "BL32",
+        "name": "次髎",
+        "url": "https://aicuc.github.io/3d-acupoint-atlas/?point=BL32"
+      },
+      "regionName": "腰腹骨盆",
+      "enRegionName": "Lumbar, Abdomen & Pelvis",
+      "regionColor": "#a3e635",
+      "referralSpanCm": 6,
+      "isDistantReferral": false
+    },
+    {
+      "id": 30,
+      "code": "TP31",
+      "name": "臀中肌",
+      "enName": "Gluteus Medius (\"Lumbago Beltline Culprit\")",
+      "latin": "M. gluteus medius",
+      "region": "lumbar-pelvis",
+      "pos": [
+        0.44,
+        4.78,
+        -0.24
+      ],
+      "bilateral": true,
+      "referredZones": [
+        {
+          "label": "裤腰带高度「腰眼痛」与骶骨痛",
+          "enLabel": "Posterior Iliac Crest Beltline & Sacrum",
+          "pos": [
+            0.28,
+            4.86,
+            -0.33
+          ],
+          "radius": 0.28
+        },
+        {
+          "label": "臀部后上部弥漫酸痛",
+          "enLabel": "Upper Posterior Buttock Zone",
+          "pos": [
+            0.38,
+            4.62,
+            -0.33
+          ],
+          "radius": 0.24
+        }
+      ],
+      "symptoms": [
+        "腰带正下方两个腰窝眼酸痛",
+        "逛街走路久了后腰越来越痛",
+        "单腿穿裤子骨盆摇晃站不稳"
+      ],
+      "enSymptoms": [
+        "Beltline \"lumbago\" lower-back ache",
+        "Low-back pain worsening on long walks",
+        "Hip drop / wobble putting on pants"
+      ],
+      "habitTrigger": "久坐导致臀中肌无力、单肩挎重包/单侧抱孩子顶胯站立、跑步骨盆左右摇摆下沉。",
+      "enHabitTrigger": "Standing cocked on one hip holding a child/bag, glute weakness from sitting, or high-mileage running.",
+      "bonyRuler": {
+        "anchorA": {
+          "label": "髂后上棘腰窝 PSIS",
+          "enLabel": "PSIS (\"Back Dimple\")",
+          "pos": [
+            0.22,
+            4.8,
+            -0.33
+          ]
+        },
+        "anchorB": {
+          "label": "髂嵴外侧缘 Iliac Crest",
+          "enLabel": "Lateral Iliac Crest",
+          "pos": [
+            0.52,
+            4.92,
+            -0.06
+          ]
+        },
+        "badge": "裤腰胯骨上缘下方 2–3 横指扇形区",
+        "enBadge": "2–3 Fingers Below Iliac Crest Rim",
+        "tip": "摸到后腰两个小酒窝（髂后上棘 PSIS），顺着胯骨上弧线往外走并下移 2 横指，这里藏着让无数人以为自己“腰肌劳损”的真凶！",
+        "enTip": "Find the bony ridge at your beltline (iliac crest) from the back dimple outward; drop 2 finger-breadths onto the upper outer buttock."
+      },
+      "selfRelease": "身体斜后 45° 靠墙，把网球放在「胯骨上缘下方 2 横指臀外上方」，缓慢屈伸膝盖滚压 60 秒；配合侧卧蚌式开合 15 次强化臀中肌稳定骨盆。",
+      "enSelfRelease": "Lean at a 45° angle against a wall with a ball 2 fingers below the back-outer pelvic rim for 60s, then add 2×15 side-lying clamshells for pelvic stability.",
+      "redFlag": "⚠️ 切勿把球直接碾压在髂后上棘骨尖（PSIS）上；若髋关节深部腹股沟旋转剧痛伴晨僵跛行，需骨科 X 光排查股骨头缺血性坏死或髋骨关节炎。",
+      "enRedFlag": "⚠️ Stay below the bony iliac crest rim itself; deep groin-locking hip pain or limping warrants orthopedic X-ray evaluation.",
+      "relatedAcupoint": {
+        "code": "BL28",
+        "name": "膀胱俞",
+        "url": "https://aicuc.github.io/3d-acupoint-atlas/?point=BL28"
+      },
+      "regionName": "腰腹骨盆",
+      "enRegionName": "Lumbar, Abdomen & Pelvis",
+      "regionColor": "#a3e635",
+      "referralSpanCm": 4,
+      "isDistantReferral": false
+    },
+    {
+      "id": 31,
+      "code": "TP32",
+      "name": "臀小肌",
+      "enName": "Gluteus Minimus (\"#1 Pseudo-Sciatica Culprit!\")",
+      "latin": "M. gluteus minimus",
+      "region": "lumbar-pelvis",
+      "pos": [
+        0.55,
+        4.63,
+        -0.08
+      ],
+      "bilateral": true,
+      "referredZones": [
+        {
+          "label": "臀外下至大腿外后侧闪电牵涉带",
+          "enLabel": "Posterolateral Thigh Sciatica-Like Strip",
+          "pos": [
+            0.6,
+            3.74,
+            -0.1
+          ],
+          "radius": 0.3
+        },
+        {
+          "label": "小腿外侧至外脚踝串痛区",
+          "enLabel": "Lateral Calf & Ankle Referral",
+          "pos": [
+            0.61,
+            1.68,
+            -0.04
+          ],
+          "radius": 0.28
+        },
+        {
+          "label": "膝外侧与臀下剧痛区",
+          "enLabel": "Lower Buttock & Lateral Knee",
+          "pos": [
+            0.56,
+            3.02,
+            -0.04
+          ],
+          "radius": 0.23
+        }
+      ],
+      "symptoms": [
+        "假性坐骨神经痛（屁股串腿麻）",
+        "大腿外侧小腿一路串痛（假腰突！）",
+        "夜里侧卧压着痛腿醒来",
+        "久坐站起腿疼瘸几步才缓过来"
+      ],
+      "enSymptoms": [
+        "Pain shooting from hip down outer thigh & calf to ankle (\"Pseudo-Sciatica!\")",
+        "Painful limp standing up from car/desk",
+        "Cannot sleep on painful hip side"
+      ],
+      "habitTrigger": "久坐办公椅翘二郎腿、开车右脚长期外旋踩油门、单腿站立顶胯、突发长距离徒步。",
+      "enHabitTrigger": "Cross-legged desk sitting, long highway driving gas-pedal posture, or sudden long hikes.",
+      "bonyRuler": {
+        "anchorA": {
+          "label": "髂嵴外侧最高点 Crest",
+          "enLabel": "Mid-Lateral Iliac Crest",
+          "pos": [
+            0.53,
+            4.94,
+            0.02
+          ]
+        },
+        "anchorB": {
+          "label": "股骨大转子骨突 Trochanter",
+          "enLabel": "Greater Trochanter",
+          "pos": [
+            0.59,
+            4.44,
+            -0.04
+          ]
+        },
+        "badge": "裤缝正侧方·胯骨顶↔大转子连线中点深层",
+        "enBadge": "Midway Between Side Hip Crest & Greater Trochanter",
+        "tip": "把手插在裤子正侧面口袋高度：摸到大腿根外侧大骨包（大转子）与上方腰胯骨边缘正中间深层——按下去瞬间酸麻串到小腿肚，破案了！",
+        "enTip": "On the direct side of your hip (seam of your pants), press deeply halfway between the top pelvic rim and the bony greater trochanter—feel it echo down your calf!"
+      },
+      "selfRelease": "侧身正对墙壁（勿直接躺硬地板硬砸），将网球卡在「大转子正上方髋正外侧肌肉凹陷」，微屈患腿缓慢前后滚压 60–90 秒，再做站立交叉腿侧顶胯温和拉伸。",
+      "enSelfRelease": "Stand sideways against a wall (gentler than floor!) with a tennis ball halfway between greater trochanter and lateral pelvic crest for 60–90s.",
+      "redFlag": "⚠️ 真假坐骨神经痛鉴别红线：臀小肌属于「纯痛感投射、肌力与反射正常」；若出现脚尖勾不起来（足下垂）、踮脚无力、直腿抬高 30° 即电击剧痛或会阴麻木，为真性椎间盘突出压迫神经根，请立即脊柱外科就诊！",
+      "enRedFlag": "⚠️ TRUE RADICULOPATHY CHECK: Gluteus Minimus causes referred PAIN without motor loss. If you have foot drop (weakness lifting toes/heel), numb skin dermatomes, or saddle numbness, see a spine physician immediately!",
+      "relatedAcupoint": {
+        "code": "GB30",
+        "name": "环跳",
+        "url": "https://aicuc.github.io/3d-acupoint-atlas/?point=GB30"
+      },
+      "regionName": "腰腹骨盆",
+      "enRegionName": "Lumbar, Abdomen & Pelvis",
+      "regionColor": "#a3e635",
+      "referralSpanCm": 65,
+      "isDistantReferral": true
+    },
+    {
+      "id": 32,
+      "code": "TP33",
+      "name": "梨状肌",
+      "enName": "Piriformis",
+      "latin": "M. piriformis",
+      "region": "lumbar-pelvis",
+      "pos": [
+        0.41,
+        4.5,
+        -0.28
+      ],
+      "bilateral": true,
+      "referredZones": [
+        {
+          "label": "臀窝深处环跳区灼痛",
+          "enLabel": "Deep Mid-Buttock Sciatic Notch Ache",
+          "pos": [
+            0.44,
+            4.46,
+            -0.27
+          ],
+          "radius": 0.26
+        },
+        {
+          "label": "大腿正后侧麻木牵扯带",
+          "enLabel": "Posterior Thigh Tingling Band",
+          "pos": [
+            0.41,
+            3.68,
+            -0.26
+          ],
+          "radius": 0.27
+        }
+      ],
+      "symptoms": [
+        "坐硬板凳15分钟屁股深处麻痛",
+        "翘二郎腿或开车大腿后侧发麻",
+        "后裤兜揣钱包坐出腿麻（钱包综合征）"
+      ],
+      "enSymptoms": [
+        "Deep buttock ache & tingling sitting >15 min",
+        "\"Fat-wallet sciatica\" down back of thigh",
+        "Pain sitting cross-legged"
+      ],
+      "habitTrigger": "后裤兜塞厚钱包/手机久坐压迫、习惯性八字脚外旋走路、久坐翘二郎腿、深蹲外旋过载。",
+      "enHabitTrigger": "Sitting on a back-pocket wallet/phone, chronic cross-legged sitting, or duck-footed walking.",
+      "bonyRuler": {
+        "anchorA": {
+          "label": "骶骨中下侧缘 Sacrum",
+          "enLabel": "Mid-Lateral Sacrum",
+          "pos": [
+            0.16,
+            4.6,
+            -0.35
+          ]
+        },
+        "anchorB": {
+          "label": "股骨大转子尖 Trochanter",
+          "enLabel": "Greater Trochanter",
+          "pos": [
+            0.58,
+            4.44,
+            -0.08
+          ]
+        },
+        "badge": "尾骨旁↔大转子连线正中央深层（环跳区）",
+        "enBadge": "Midpoint Line Between Sacrum & Greater Trochanter",
+        "tip": "从尾骨上方骶骨侧缘向髋外侧大转子画一条斜线，正中央臀窝深处那条横跨的扁圆肌即是梨状肌（坐骨神经就在它正下方穿过！）。",
+        "enTip": "Draw a line from the lower sacrum to the outer hip bone (greater trochanter); Piriformis spans right across the deep center of the buttock."
+      },
+      "selfRelease": "首选「仰卧 4 字抱膝温和拉伸」每侧 45 秒 × 2 组！若用球松解，仅靠墙用软网球在外侧近大转子端温和滚压，绝不可坐在硬棒球上把坐骨神经往死里压！",
+      "enSelfRelease": "Prioritize the supine Figure-4 piriformis stretch (2×45s)! If using a ball, lean gently against a wall near the outer third—NEVER sit full bodyweight onto a hard ball over the sciatic nerve!",
+      "redFlag": "⚠️ 高危警告：约 15% 人群「坐骨神经干直接穿破梨状肌肌腹」！坐在硬筋膜球/按摩枪上暴力锤击臀窝中央会直接砸伤坐骨神经导致腿麻加重数周！",
+      "enRedFlag": "⚠️ SCIATIC NERVE HAZARD: The sciatic nerve runs directly beneath (or pierces through!) Piriformis—never sit full bodyweight on a hard lacrosse ball or hammer the mid-buttock with a massage gun!",
+      "relatedAcupoint": {
+        "code": "GB30",
+        "name": "环跳",
+        "url": "https://aicuc.github.io/3d-acupoint-atlas/?point=GB30"
+      },
+      "regionName": "腰腹骨盆",
+      "enRegionName": "Lumbar, Abdomen & Pelvis",
+      "regionColor": "#a3e635",
+      "referralSpanCm": 18,
+      "isDistantReferral": true
+    },
+    {
+      "id": 33,
+      "code": "TP34",
+      "name": "阔筋膜张肌",
+      "enName": "Tensor Fasciae Latae (TFL)",
+      "latin": "M. tensor fasciae latae",
+      "region": "lower-limb",
+      "pos": [
+        0.55,
+        4.72,
+        0.14
+      ],
+      "bilateral": true,
+      "referredZones": [
+        {
+          "label": "髋大转子痛（伪大转子滑囊炎）",
+          "enLabel": "Greater Trochanter Hip Pain (\"Bursitis Mimic\")",
+          "pos": [
+            0.59,
+            4.42,
+            -0.02
+          ],
+          "radius": 0.25
+        },
+        {
+          "label": "髂胫束大腿外侧延伸至膝外侧痛",
+          "enLabel": "Anterolateral Thigh & IT-Band Strip",
+          "pos": [
+            0.63,
+            3.56,
+            0.08
+          ],
+          "radius": 0.27
+        }
+      ],
+      "symptoms": [
+        "胯骨外侧大骨头疼（误诊滑囊炎）",
+        "快走下坡大腿外侧髂胫束紧绷",
+        "无法向患侧翻身侧睡",
+        "盘腿坐髋前外侧卡住痛"
+      ],
+      "enSymptoms": [
+        "Outer hip bone pain (\"trochanteric bursitis mimic\")",
+        "Tight IT band pulling outer thigh/knee",
+        "Pain walking fast or downhill"
+      ],
+      "habitTrigger": "久坐屈髋缩短前外侧髋囊、臀中肌无力导致跑步走路靠阔筋膜张肌代偿内旋锁髋。",
+      "enHabitTrigger": "Prolonged sitting in hip flexion combined with weak glutes forcing TFL to over-stabilize every step.",
+      "bonyRuler": {
+        "anchorA": {
+          "label": "髂前上棘前尖 ASIS",
+          "enLabel": "ASIS Front Hip Point",
+          "pos": [
+            0.47,
+            4.92,
+            0.24
+          ]
+        },
+        "anchorB": {
+          "label": "股骨大转子外突 Trochanter",
+          "enLabel": "Greater Trochanter",
+          "pos": [
+            0.59,
+            4.44,
+            -0.02
+          ]
+        },
+        "badge": "前裤兜口·髂前上棘外下方 2 横指肌腹",
+        "enBadge": "Front Jeans Pocket — Below & Lateral to ASIS",
+        "tip": "别再拿泡沫轴把大腿外侧薄薄一条「髂胫束肌腱」滚到淤青了！手插进牛仔裤前口袋位置，内旋脚尖时鼓起的鸡蛋大肌肉（阔筋膜张肌）才是拉紧髂胫束的发动机！",
+        "enTip": "Stop bruising your IT band tendon! Place fingers over your front jeans pocket just below-and-outside ASIS and rotate toes inward—that egg-sized muscle belly is TFL, the true tension engine!"
+      },
+      "selfRelease": "俯卧偏侧 45° 将网球精准垫在「前裤兜口阔筋膜张肌肌腹」（避开下方大转子硬骨突），缓慢屈膝摆动小腿 45 秒，接站立后撤步伸髋外旋拉伸 30 秒。",
+      "enSelfRelease": "Roll ONLY the fleshy pocket-area TFL belly (staying off the bony greater trochanter and fibrous IT band!) for 45s while slowly bending your knee.",
+      "redFlag": "⚠️ 绝不可在股骨大转子骨突正表面来回硬碾泡沫轴，否则会真正磨出创伤性大转子滑囊炎！",
+      "enRedFlag": "⚠️ Never grind a hard foam roller directly over the bony greater trochanter prominence—that causes true friction bursitis!",
+      "relatedAcupoint": {
+        "code": "GB31",
+        "name": "风市",
+        "url": "https://aicuc.github.io/3d-acupoint-atlas/?point=GB31"
+      },
+      "regionName": "下肢足踝",
+      "enRegionName": "Thigh, Knee, Calf & Foot",
+      "regionColor": "#fb923c",
+      "referralSpanCm": 26,
+      "isDistantReferral": true
+    },
+    {
+      "id": 34,
+      "code": "TP35",
+      "name": "股直肌",
+      "enName": "Rectus Femoris (\"Kneecap Pain From Upper Thigh!\")",
+      "latin": "M. rectus femoris",
+      "region": "lower-limb",
+      "pos": [
+        0.44,
+        4.08,
+        0.28
+      ],
+      "bilateral": true,
+      "referredZones": [
+        {
+          "label": "髌骨膝盖正前方与深部酸痛",
+          "enLabel": "Kneecap & Deep Suprapatellar Pain",
+          "pos": [
+            0.46,
+            3.04,
+            0.28
+          ],
+          "radius": 0.26
+        },
+        {
+          "label": "大腿中下段前侧沉重酸痛",
+          "enLabel": "Lower Anterior Thigh Ache",
+          "pos": [
+            0.45,
+            3.46,
+            0.27
+          ],
+          "radius": 0.23
+        }
+      ],
+      "symptoms": [
+        "下楼梯下山膝盖正前面刺痛",
+        "半夜膝盖深处莫名酸痛醒",
+        "久坐电影院起身膝盖僵硬痛（剧场征）"
+      ],
+      "enSymptoms": [
+        "Sharp front-of-kneecap pain walking DOWN stairs",
+        "Deep night ache in/above kneecap",
+        "\"Movie-theater knee\" stiffness after sitting"
+      ],
+      "habitTrigger": "久坐屈髋+屈膝双重缩短、穿高跟鞋走路、爬山后一路冲下山（股四头肌剧烈离心制动）、踢球抽射。",
+      "enHabitTrigger": "Prolonged sitting, downhill hiking/stair descent eccentric braking, cycling with low saddle, or soccer kicking.",
+      "bonyRuler": {
+        "anchorA": {
+          "label": "髂前下棘髋前褶 AIIS",
+          "enLabel": "Anterior Hip Fold (AIIS)",
+          "pos": [
+            0.45,
+            4.68,
+            0.26
+          ]
+        },
+        "anchorB": {
+          "label": "髌骨上缘 Patella Base",
+          "enLabel": "Top of Kneecap",
+          "pos": [
+            0.46,
+            3.14,
+            0.28
+          ]
+        },
+        "badge": "大腿正前上方距髋褶约 4 横指高处！",
+        "enBadge": "High Upper-Anterior Thigh (~4 Fingers Below Hip Crease)",
+        "tip": "临床最颠覆认知的一点：膝盖正前方痛，真正的「✕ 激痛点」居然高高藏在靠近大腿根的前侧上 1/3 处（伏兔穴上方）！",
+        "enTip": "Mind-blowing Travell classic: the trigger point causing kneecap pain sits way up near the TOP third of the front thigh, just below the hip crease!"
+      },
+      "selfRelease": "俯卧将泡沫轴垫在「大腿前侧上中段」，分段停留在最酸结节处缓慢屈伸小腿 10 次（压住折腿松解法），接侧卧手抓脚踝后拉股四头肌拉伸（收腹勿塌腰）30 秒。",
+      "enSelfRelease": "Prone on a foam roller placed under the UPPER-to-mid front thigh: pause on tender knots and slowly bend/straighten your knee 10 times, followed by a pelvic-neutral quad stretch.",
+      "redFlag": "⚠️ 若膝关节明显肿胀积液（浮髌试验阳性）、卡锁交锁弹不出或外伤听到“啪”响声，须骨科 MRI 排查半月板撕裂或交叉韧带损伤。",
+      "enRedFlag": "⚠️ Visible knee effusion/swelling, mechanical locking, or an audible pop during injury requires orthopedic evaluation for meniscus or ligament tear.",
+      "relatedAcupoint": {
+        "code": "ST32",
+        "name": "伏兔",
+        "url": "https://aicuc.github.io/3d-acupoint-atlas/?point=ST32"
+      },
+      "regionName": "下肢足踝",
+      "enRegionName": "Thigh, Knee, Calf & Foot",
+      "regionColor": "#fb923c",
+      "referralSpanCm": 23,
+      "isDistantReferral": true
+    },
+    {
+      "id": 35,
+      "code": "TP36",
+      "name": "股外侧肌",
+      "enName": "Vastus Lateralis (\"Runner’s Outer Knee Culprit\")",
+      "latin": "M. vastus lateralis",
+      "region": "lower-limb",
+      "pos": [
+        0.61,
+        3.66,
+        0.1
+      ],
+      "bilateral": true,
+      "referredZones": [
+        {
+          "label": "膝盖外侧缝剧痛（跑者膝核心）",
+          "enLabel": "Lateral Knee Joint Pain (\"Runner’s Knee\")",
+          "pos": [
+            0.56,
+            3,
+            0.16
+          ],
+          "radius": 0.25
+        },
+        {
+          "label": "大腿外侧整条紧绷带至髋侧",
+          "enLabel": "Full Lateral Thigh Strip",
+          "pos": [
+            0.64,
+            4.02,
+            0.04
+          ],
+          "radius": 0.27
+        }
+      ],
+      "symptoms": [
+        "跑步3公里后膝盖外侧像针扎痛",
+        "膝盖弯曲伸直时髌骨往外偏摩擦响",
+        "侧躺压着大腿外侧痛到睡不着"
+      ],
+      "enSymptoms": [
+        "Sharp outer-knee pain mid-run",
+        "Kneecap grinding/tracking laterally",
+        "Thigh hurts too much to lie on side"
+      ],
+      "habitTrigger": "深蹲膝盖内扣、跑步步幅过大跨步落地、骑单车踏板锁片角度不良、股内侧肌无力失衡。",
+      "enHabitTrigger": "High-volume running/cycling, knee valgus during squats, or lateral quad dominance pulling the patella off-track.",
+      "bonyRuler": {
+        "anchorA": {
+          "label": "大转子下缘 Trochanter",
+          "enLabel": "Below Greater Trochanter",
+          "pos": [
+            0.6,
+            4.3,
+            0.02
+          ]
+        },
+        "anchorB": {
+          "label": "髌骨外上角（梁丘 ST34）",
+          "enLabel": "Superolateral Patella (ST34)",
+          "pos": [
+            0.54,
+            3.24,
+            0.22
+          ]
+        },
+        "badge": "大腿前外侧 45° 丰厚肌腹全段（非正侧方肌腱！）",
+        "enBadge": "45° Anterolateral Thigh Belly (Anterior to IT Band)",
+        "tip": "关键技巧：不要90°纯侧躺碾压正外侧像钢缆一样的髂胫束！身体朝地面转成 45° 斜俯卧，滚压髂胫束「前侧」饱满的股外侧肌肌腹（尤其膝外上梁丘区）！",
+        "enTip": "Pro biomechanics tip: tilt 45° forward onto the meaty anterolateral quad belly just IN FRONT OF the IT band, especially 3–4 fingers above the outer kneecap!"
+      },
+      "selfRelease": "45° 斜俯卧在泡沫轴上，从膝盖外上方 3 横指（梁丘穴）缓慢向上分段滚压股外侧肌 60 秒，遇到痛点停住做小幅屈膝 8 次。",
+      "enSelfRelease": "At a 45° forward angle on a foam roller, work slowly from 3 fingers above the outer kneecap up the anterolateral quad for 60s with slow knee bends.",
+      "redFlag": "⚠️ 绝不可滚压到膝关节外侧骨缝或腓骨小头（紧贴腓总神经）！",
+      "enRedFlag": "⚠️ Stop above the knee joint—never roll onto the bony lateral knee or fibular head below the knee!",
+      "relatedAcupoint": {
+        "code": "ST34",
+        "name": "梁丘",
+        "url": "https://aicuc.github.io/3d-acupoint-atlas/?point=ST34"
+      },
+      "regionName": "下肢足踝",
+      "enRegionName": "Thigh, Knee, Calf & Foot",
+      "regionColor": "#fb923c",
+      "referralSpanCm": 15,
+      "isDistantReferral": true
+    },
+    {
+      "id": 36,
+      "code": "TP37",
+      "name": "股内侧肌（斜头 VMO）",
+      "enName": "Vastus Medialis (\"Buckling Knee Toothache\")",
+      "latin": "M. vastus medialis (obliquus)",
+      "region": "lower-limb",
+      "pos": [
+        0.28,
+        3.36,
+        0.2
+      ],
+      "bilateral": true,
+      "referredZones": [
+        {
+          "label": "膝盖内侧深部牙痛样酸痛",
+          "enLabel": "Deep Toothache-Like Medial Knee Pain",
+          "pos": [
+            0.29,
+            2.98,
+            0.15
+          ],
+          "radius": 0.25
+        }
+      ],
+      "symptoms": [
+        "走路下楼膝盖突然发软“打软腿”差点跪倒",
+        "膝盖内侧深处像牙痛一样钻心酸痛",
+        "常被误当成内侧半月板或鹅足炎"
+      ],
+      "enSymptoms": [
+        "Sudden knee buckling / \"giving way\" without warning!",
+        "Deep toothache-like inner knee pain",
+        "Medial meniscus/arthritis mimic"
+      ],
+      "habitTrigger": "膝关节轻微扭伤后反射性抑制、长期扁平足足弓塌陷导致膝内扣、下山深蹲超负荷。",
+      "enHabitTrigger": "Foot pronation / flat arches driving knee valgus, post-sprain inhibition, or steep downhill hiking.",
+      "bonyRuler": {
+        "anchorA": {
+          "label": "髌骨内上角 Med. Patella",
+          "enLabel": "Superomedial Patella",
+          "pos": [
+            0.34,
+            3.12,
+            0.24
+          ]
+        },
+        "anchorB": {
+          "label": "大腿内侧中段收肌沟",
+          "enLabel": "Mid-Medial Thigh",
+          "pos": [
+            0.26,
+            3.74,
+            0.14
+          ]
+        },
+        "badge": "膝盖内上方 3 横指水滴状隆起（血海 SP10）",
+        "enBadge": "Teardrop Bulge 3 Fingers Above Inner Kneecap (SP10)",
+        "tip": "伸直腿绷紧大腿，膝盖骨内上方鼓起的漂亮「水滴状肌肉块」（血海穴区）就是股内侧肌斜头——它的激痛点会直接触发神经反射让腿突然软一下！",
+        "enTip": "Straighten your knee hard to see the \"teardrop\" VMO bulge 3 fingers above the inner kneecap—its trigger points neurologically inhibit quad firing, causing sudden buckling!"
+      },
+      "selfRelease": "坐姿屈膝放松，用双手大拇指或前臂尺骨温和揉压膝盖内上方水滴肌腹（血海区）60 秒，随后必须配合「靠墙静蹲夹球 30s × 3 组」恢复内侧稳定张力！",
+      "enSelfRelease": "Seated with knee relaxed, gently knead the teardrop belly 3 fingers above the inner kneecap for 60s, then immediately perform 3×30s ball-squeeze mini wall sits to restore patellar tracking.",
+      "redFlag": "⚠️ 大腿正内侧中下段深层为「收肌管（股动静脉穿行处）」，切勿向大腿内后侧深处暴力猛踩或重顶！",
+      "enRedFlag": "⚠️ Avoid heavy deep compression into the mid-inner thigh adductor canal (femoral vessels)!",
+      "relatedAcupoint": {
+        "code": "SP10",
+        "name": "血海",
+        "url": "https://aicuc.github.io/3d-acupoint-atlas/?point=SP10"
+      },
+      "regionName": "下肢足踝",
+      "enRegionName": "Thigh, Knee, Calf & Foot",
+      "regionColor": "#fb923c",
+      "referralSpanCm": 8,
+      "isDistantReferral": false
+    },
+    {
+      "id": 37,
+      "code": "TP38",
+      "name": "腘绳肌（股二头肌/半腱半膜肌）",
+      "enName": "Hamstrings (Biceps Femoris & Semitendinosus)",
+      "latin": "Mm. biceps femoris, semitendinosus & semimembranosus",
+      "region": "lower-limb",
+      "pos": [
+        0.42,
+        3.68,
+        -0.26
+      ],
+      "bilateral": true,
+      "referredZones": [
+        {
+          "label": "膝盖正后方腘窝紧痛",
+          "enLabel": "Back-of-Knee Popliteal Crease Pain",
+          "pos": [
+            0.45,
+            3.02,
+            -0.24
+          ],
+          "radius": 0.26
+        },
+        {
+          "label": "坐骨结节臀下横纹痛",
+          "enLabel": "Gluteal Fold & Sit-Bone Ache",
+          "pos": [
+            0.36,
+            4.16,
+            -0.29
+          ],
+          "radius": 0.24
+        }
+      ],
+      "symptoms": [
+        "膝盖后腿弯窝扯着痛伸不直",
+        "办公椅前沿卡着大腿后侧又酸又痛",
+        "久坐起身迈步大腿后侧紧绷",
+        "体前屈指尖永远够不到小腿"
+      ],
+      "enSymptoms": [
+        "Back-of-knee ache when straightening leg",
+        "Soreness where chair edge presses under thigh",
+        "Sitting-bone ache"
+      ],
+      "habitTrigger": "办公椅坐垫过高/过深导致前沿死死顶压大腿后侧！长期屈膝久坐缩短腘绳肌、冲刺跑急停。",
+      "enHabitTrigger": "High chair seats digging into the underside of the thighs all day, prolonged sitting, or sprinting.",
+      "bonyRuler": {
+        "anchorA": {
+          "label": "坐骨结节承扶 BL36",
+          "enLabel": "Ischial Tuberosity (BL36)",
+          "pos": [
+            0.35,
+            4.16,
+            -0.29
+          ]
+        },
+        "anchorB": {
+          "label": "膝后横纹委中 BL40",
+          "enLabel": "Popliteal Crease (BL40)",
+          "pos": [
+            0.45,
+            3.02,
+            -0.24
+          ]
+        },
+        "badge": "臀下纹↔膝后纹连线中段肌腹（殷门 BL37）",
+        "enBadge": "Mid-Belly Posterior Thigh (BL37)",
+        "tip": "坐在硬桌面边缘，把一颗网球或筋膜球垫在大腿后侧正中段（椅子边压着的地方），一边压住痛结一边像踢正步一样缓慢伸直小腿！",
+        "enTip": "Sit on a firm chair edge with a lacrosse ball tucked right under the mid-posterior thigh; slowly kick your lower leg straight and back down!"
+      },
+      "selfRelease": "坐姿大腿后侧压网球做「动态踢腿松解」每点 10 次（调低椅子或加脚踏垫消除椅沿压迫！），接仰卧毛巾套脚底直背温和抬腿拉伸 30 秒（保持腰椎微曲勿弓背）。",
+      "enSelfRelease": "Perform seated ball-pin-and-extend leg swings (10 reps per spot), lower your desk chair / add a footrest, and follow with a spine-neutral supine strap hamstring stretch.",
+      "redFlag": "⚠️ 禁区红线：绝对禁止把球或筋膜枪直接怼进「膝盖正后方软窝（腘窝委中深处）」！腘动脉、腘静脉与胫神经就在皮下，重压可损伤血管诱发血栓！",
+      "enRedFlag": "⚠️ POPLITEAL FOSSA DANGER ZONE: NEVER roll a ball or use a massage gun directly behind the knee crease (popliteal artery, vein & tibial nerve)! Stay strictly on the muscular thigh above.",
+      "relatedAcupoint": {
+        "code": "BL37",
+        "name": "殷门",
+        "url": "https://aicuc.github.io/3d-acupoint-atlas/?point=BL37"
+      },
+      "regionName": "下肢足踝",
+      "enRegionName": "Thigh, Knee, Calf & Foot",
+      "regionColor": "#fb923c",
+      "referralSpanCm": 15,
+      "isDistantReferral": true
+    },
+    {
+      "id": 38,
+      "code": "TP39",
+      "name": "胫骨前肌",
+      "enName": "Tibialis Anterior",
+      "latin": "M. tibialis anterior",
+      "region": "lower-limb",
+      "pos": [
+        0.53,
+        2.62,
+        0.29
+      ],
+      "bilateral": true,
+      "referredZones": [
+        {
+          "label": "踝关节正前侧酸痛卡压感",
+          "enLabel": "Anterior Ankle Joint Pain",
+          "pos": [
+            0.47,
+            0.74,
+            0.27
+          ],
+          "radius": 0.23
+        },
+        {
+          "label": "大脚趾背侧刺痛（伪痛风！）",
+          "enLabel": "Dorsal Big Toe Pain (\"Gout Mimic\")",
+          "pos": [
+            0.39,
+            0.37,
+            0.63
+          ],
+          "radius": 0.2
+        }
+      ],
+      "symptoms": [
+        "脚脖子前侧痛蹲不下去",
+        "大脚趾背莫名痛查尿酸却正常",
+        "走路累了脚尖抬不高老踢台阶绊脚",
+        "新跑者迎面骨外侧酸胀痛"
+      ],
+      "enSymptoms": [
+        "Front-of-ankle pain on squatting/walking",
+        "Big-toe top ache with normal uric acid",
+        "Tripping / catching toes on curbs",
+        "Anterior shin splints"
+      ],
+      "habitTrigger": "快走暴走一万五千步、下坡跑不停勾脚尖制动、长途开车右脚反复悬空松油门踩刹车、穿厚重硬底靴。",
+      "enHabitTrigger": "Fast fitness walking, downhill running, heavy boots, or hovering foot over car gas/brake pedals in traffic.",
+      "bonyRuler": {
+        "anchorA": {
+          "label": "胫骨粗隆外下足三里 ST36",
+          "enLabel": "Below Lateral Knee (ST36)",
+          "pos": [
+            0.55,
+            2.72,
+            0.3
+          ]
+        },
+        "anchorB": {
+          "label": "胫骨前嵴迎面骨棱",
+          "enLabel": "Sharp Anterior Shin Bone Crest",
+          "pos": [
+            0.45,
+            2.1,
+            0.31
+          ]
+        },
+        "badge": "迎面骨棱外侧 1 横指丰厚肌沟上 1/3",
+        "enBadge": "1 Finger Lateral to Shin Bone (Upper Third)",
+        "tip": "摸到小腿正前方最硬的迎面骨刀刃棱（胫骨前嵴），往外侧滑开 1 横指落入软肉槽（足三里至上巨虚段），往上勾一下脚背立刻鼓起的就是胫骨前肌！",
+        "enTip": "Find the sharp front shin bone; slide 1 finger-breadth to the OUTSIDE onto the fleshy muscle belly and pull your toes up to feel it pop."
+      },
+      "selfRelease": "坐姿翘腿用双拇指或按摩棒顺胫骨外侧肉槽（切勿刮骨棱！）由膝下缓慢推揉 60 秒；接脚背轻贴软垫做温和跖屈拉伸小腿前侧 25 秒。",
+      "enSelfRelease": "Use thumbs or a massage stick along the fleshy trough just lateral to the shin bone (stay off the sharp bone!) for 60s, then gently point toes into a soft pillow for 25s.",
+      "redFlag": "⚠️ 若剧烈跑跳后小腿前外侧出现剧烈胀痛、皮肤绷紧发亮、脚背麻木无力（急性骨筋膜室综合征），严禁热敷按压，须立即急诊！大脚趾突发红肿热痛仍需先验尿酸排除真痛风。",
+      "enRedFlag": "⚠️ Severe tight swollen shin pain with numbness after intense exertion can be acute Compartment Syndrome (ER emergency!); red hot swollen big toe requires gout workup.",
+      "relatedAcupoint": {
+        "code": "ST36",
+        "name": "足三里",
+        "url": "https://aicuc.github.io/3d-acupoint-atlas/?point=ST36"
+      },
+      "regionName": "下肢足踝",
+      "enRegionName": "Thigh, Knee, Calf & Foot",
+      "regionColor": "#fb923c",
+      "referralSpanCm": 50,
+      "isDistantReferral": true
+    },
+    {
+      "id": 39,
+      "code": "TP40",
+      "name": "腓骨长肌与腓骨短肌",
+      "enName": "Peroneus Longus & Brevis (\"Chronic Ankle Sprain Mimic\")",
+      "latin": "Mm. fibularis (peroneus) longus & brevis",
+      "region": "lower-limb",
+      "pos": [
+        0.64,
+        2.34,
+        0.03
+      ],
+      "bilateral": true,
+      "referredZones": [
+        {
+          "label": "外脚踝（外踝尖前后下方）顽固酸痛",
+          "enLabel": "Lateral Malleolus Outer Ankle Pain",
+          "pos": [
+            0.6,
+            0.7,
+            0.06
+          ],
+          "radius": 0.24
+        }
+      ],
+      "symptoms": [
+        "崴脚早好了但外脚踝一直隐隐作痛",
+        "走路动不动习惯性崴脚发软",
+        "穿高跟鞋或走鹅卵石路外踝痛"
+      ],
+      "enSymptoms": [
+        "Lingering outer-ankle pain months after a sprain",
+        "Weak ankles that keep rolling (\"chronic instability\")",
+        "Outer foot border ache"
+      ],
+      "habitTrigger": "曾经崴过脚未做康复（崴脚瞬间剧烈拉拽腓骨肌留下隐形激痛点！）、鞋底外侧严重偏磨、翘腿压迫小腿外侧。",
+      "enHabitTrigger": "Previous inversion ankle sprain (leaves latent trigger points!), worn-down outer shoe heels, or crossing legs.",
+      "bonyRuler": {
+        "anchorA": {
+          "label": "腓骨小头阳陵泉 GB34",
+          "enLabel": "Fibular Head Below Outer Knee",
+          "pos": [
+            0.65,
+            2.79,
+            0.04
+          ]
+        },
+        "anchorB": {
+          "label": "外踝尖昆仑/丘墟",
+          "enLabel": "Lateral Malleolus Ankle Bone",
+          "pos": [
+            0.6,
+            0.72,
+            -0.02
+          ]
+        },
+        "badge": "腓骨小头下方 3–6 横指小腿正外侧缝",
+        "enBadge": "3–6 Fingers Below Fibular Head on Direct Outer Calf",
+        "tip": "崴脚后一直觉得韧带没长好？其实韧带早长好了，是小腿正外侧上中段「腓骨长肌」和下段「腓骨短肌」的结节一直在往外脚踝发射假警报！",
+        "enTip": "Still nursing a \"weak painful ankle\" months after a sprain? Check the direct outer side of your shin 3–6 fingers below the fibular head—Peroneus Longus refers straight over the outer ankle bone!"
+      },
+      "selfRelease": "侧坐将小腿外侧中段放在泡沫轴上（必须避开膝外下腓骨小头最高骨突！），缓慢勾绷脚尖滚压 60 秒，配合弹力带足外翻训练恢复防崴脚能力。",
+      "enSelfRelease": "Roll the mid-lateral lower leg gently (staying strictly at least 3 fingers BELOW the bony fibular head!) for 60s, then strengthen ankle eversion with a light band.",
+      "redFlag": "⚠️ 神经高危禁区：膝外侧下方圆骨头（腓骨小头颈部）表面紧贴「腓总神经」！严禁用硬球、泡沫轴或翘二郎腿死压此处，否则会导致脚背抬不起来的「足下垂」！",
+      "enRedFlag": "⚠️ COMMON PERONEAL NERVE HAZARD: NEVER press a ball or roller directly onto the bony fibular head/neck below the outer knee—crushing this superficial nerve causes foot drop!",
+      "relatedAcupoint": {
+        "code": "GB34",
+        "name": "阳陵泉",
+        "url": "https://aicuc.github.io/3d-acupoint-atlas/?point=GB34"
+      },
+      "regionName": "下肢足踝",
+      "enRegionName": "Thigh, Knee, Calf & Foot",
+      "regionColor": "#fb923c",
+      "referralSpanCm": 36,
+      "isDistantReferral": true
+    },
+    {
+      "id": 40,
+      "code": "TP41",
+      "name": "腓肠肌",
+      "enName": "Gastrocnemius (\"Night Calf Cramps & Arch Pain\")",
+      "latin": "M. gastrocnemius",
+      "region": "lower-limb",
+      "pos": [
+        0.46,
+        2.28,
+        -0.29
+      ],
+      "bilateral": true,
+      "referredZones": [
+        {
+          "label": "足底内侧足弓深酸痛",
+          "enLabel": "Medial Plantar Foot Arch Pain",
+          "pos": [
+            0.35,
+            0.24,
+            0.25
+          ],
+          "radius": 0.24
+        },
+        {
+          "label": "小腿肚内侧抽筋核心与膝后窝痛",
+          "enLabel": "Medial Calf Belly & Lower Popliteal Ache",
+          "pos": [
+            0.42,
+            2.52,
+            -0.27
+          ],
+          "radius": 0.26
+        }
+      ],
+      "symptoms": [
+        "半夜睡觉伸懒腰小腿肚剧烈抽筋",
+        "走远路足弓酸痛以为扁平足",
+        "爬陡坡膝盖后下方扯着痛"
+      ],
+      "enSymptoms": [
+        "Nocturnal calf charley-horse cramps!",
+        "Instep / medial arch foot pain",
+        "Back-of-calf ache climbing steep hills"
+      ],
+      "habitTrigger": "睡觉重棉被压着脚尖绷直一整晚、全天穿高跟鞋缩短小腿三头肌、脱水出汗、久坐脚尖踮在椅脚上。",
+      "enHabitTrigger": "Sleeping with heavy blankets pointing toes down, wearing high heels, dehydration, or hooking toes under desk chair.",
+      "bonyRuler": {
+        "anchorA": {
+          "label": "腘窝横纹委中 BL40",
+          "enLabel": "Popliteal Crease (BL40)",
+          "pos": [
+            0.45,
+            3.02,
+            -0.24
+          ]
+        },
+        "anchorB": {
+          "label": "小腿肚人字交界承山 BL57",
+          "enLabel": "Gastroc Musculotendinous Junction (BL57)",
+          "pos": [
+            0.46,
+            2.04,
+            -0.29
+          ]
+        },
+        "badge": "小腿肚上方内外侧两个饱满鱼腹鼓包",
+        "enBadge": "Upper Medial & Lateral Calf Bellies",
+        "tip": "踮起脚尖看到小腿肚上方鼓起的两个心形肌肉包（内侧头尤其高发），放松后在鱼腹内上缘捏按即可摸到诱发夜里抽筋的元凶条索！",
+        "enTip": "Rise on tiptoes to spot the upper diamond-shaped calf bellies; relax and palpate the upper-medial head—the #1 trigger of night calf cramps and arch pain!"
+      },
+      "selfRelease": "坐地将小腿肚上方架在泡沫轴上，另一条腿轻搭其上缓慢左右旋腿+勾脚尖松解 60 秒；接「后腿伸直脚跟踩地」扶墙弓步拉伸腓肠肌 30 秒，睡前松开被角勿压脚背。",
+      "enSelfRelease": "Roll the upper calf bellies slowly on a foam roller with ankle circles for 60s, followed by a STRAIGHT-knee wall calf stretch for 30s.",
+      "redFlag": "⚠️ 致命血栓红线（DVT）：若单侧小腿突发肿胀变粗、皮肤发红发热、勾脚背深部剧痛（尤其长途飞机卧床术后），严禁任何按摩揉捏！按摩会震落深静脉血栓引发致命肺栓塞，必须立即急诊血管超声！",
+      "enRedFlag": "⚠️ LIFE-THREATENING DVT WARNING: Unilateral calf swelling, warmth, redness, or sudden throbbing pain (especially post-flight/surgery) could be Deep Vein Thrombosis—NEVER MASSAGE IT! Go straight to the ER!",
+      "relatedAcupoint": {
+        "code": "BL57",
+        "name": "承山",
+        "url": "https://aicuc.github.io/3d-acupoint-atlas/?point=BL57"
+      },
+      "regionName": "下肢足踝",
+      "enRegionName": "Thigh, Knee, Calf & Foot",
+      "regionColor": "#fb923c",
+      "referralSpanCm": 46,
+      "isDistantReferral": true
+    },
+    {
+      "id": 41,
+      "code": "TP42",
+      "name": "比目鱼肌",
+      "enName": "Soleus (\"#1 Plantar Heel Pain Culprit!\")",
+      "latin": "M. soleus",
+      "region": "lower-limb",
+      "pos": [
+        0.44,
+        1.62,
+        -0.22
+      ],
+      "bilateral": true,
+      "referredZones": [
+        {
+          "label": "脚后跟底正中央刺痛（假足底筋膜炎！）",
+          "enLabel": "Plantar Heel Pad Pain (\"Plantar Fasciitis Mimic!\")",
+          "pos": [
+            0.43,
+            0.14,
+            -0.11
+          ],
+          "radius": 0.25
+        },
+        {
+          "label": "跟腱远端痛与小腿下段胀痛",
+          "enLabel": "Distal Achilles Tendon & Lower Calf",
+          "pos": [
+            0.44,
+            0.96,
+            -0.17
+          ],
+          "radius": 0.23
+        }
+      ],
+      "symptoms": [
+        "早晨下床第一步脚后跟像踩钉子刺痛",
+        "跟腱酸痛不消揉脚底没用",
+        "久站逛展馆脚后跟痛到不敢着地",
+        "极罕见可跨关节引起同侧骶髂腰痛"
+      ],
+      "enSymptoms": [
+        "Sharp morning heel pain (\"stepping on a pebble/nail\")",
+        "Stubborn Achilles ache",
+        "Standing heel pain unresponsive to insoles"
+      ],
+      "habitTrigger": "穿完全平底硬底帆布鞋/拖鞋暴走、滑腻地板抓地、慢跑耐力超负荷、深蹲踝背屈受限硬蹲。",
+      "enHabitTrigger": "Walking miles in flat unsupportive shoes/slippers, distance jogging, or stiff-ankle squatting.",
+      "bonyRuler": {
+        "anchorA": {
+          "label": "小腿人字纹承山 BL57",
+          "enLabel": "Below Gastroc Belly (BL57)",
+          "pos": [
+            0.46,
+            2.04,
+            -0.29
+          ]
+        },
+        "anchorB": {
+          "label": "内踝与跟腱间太溪 KI3",
+          "enLabel": "Medial Ankle / Achilles (KI3)",
+          "pos": [
+            0.34,
+            0.78,
+            -0.08
+          ]
+        },
+        "badge": "小腿中下 1/3 承山下方深层比目鱼肌",
+        "enBadge": "Lower-Mid Calf Below Gastrocnemius Heads",
+        "tip": "为什么换了十双鞋垫「足底筋膜炎」还是不好？因为脚后跟痛的头号真凶藏在「小腿肚下方中下段（承山至复溜之间）」的比目鱼肌里！屈膝放松腓肠肌才能摸到它！",
+        "enTip": "Why do heel cushions fail? Because Soleus knots in the LOWER half of your calf project piercing pain straight into the bottom of your heel! Bend your knee to slacken gastrocnemius and reach Soleus."
+      },
+      "selfRelease": "坐姿屈膝（4字盘腿），用双手大拇指从内侧胫骨后缘与外侧向小腿中下段比目鱼肌深按 60 秒；随后做关键的「后腿微屈膝脚跟不离地」扶墙深蹲拉伸比目鱼肌 35 秒！",
+      "enSelfRelease": "Sit in Figure-4 (knee bent!) and thumb-press the lower-mid calf Soleus belly for 60s, followed by a BENT-knee wall ankle stretch (straight knee misses Soleus!).",
+      "redFlag": "⚠️ 同腓肠肌：单侧小腿突发红肿热胀痛严禁按摩（排查深静脉血栓 DVT）！跟腱若突发“被人踢了一脚”感伴无法踮脚，为跟腱断裂须急诊骨科。",
+      "enRedFlag": "⚠️ Same DVT red flag: never massage a swollen, warm, red unilateral calf! A sudden \"gunshot/kick\" snap at the Achilles requires urgent orthopedic care.",
+      "relatedAcupoint": {
+        "code": "KI7",
+        "name": "复溜",
+        "url": "https://aicuc.github.io/3d-acupoint-atlas/?point=KI7"
+      },
+      "regionName": "下肢足踝",
+      "enRegionName": "Thigh, Knee, Calf & Foot",
+      "regionColor": "#fb923c",
+      "referralSpanCm": 33,
+      "isDistantReferral": true
+    },
+    {
+      "id": 42,
+      "code": "TP43",
+      "name": "胫骨后肌",
+      "enName": "Tibialis Posterior (\"Flat-Foot Achilles & Arch Culprit\")",
+      "latin": "M. tibialis posterior",
+      "region": "lower-limb",
+      "pos": [
+        0.34,
+        1.92,
+        -0.06
+      ],
+      "bilateral": true,
+      "referredZones": [
+        {
+          "label": "跟腱深层顽固酸痛",
+          "enLabel": "Deep Achilles Tendon Pain",
+          "pos": [
+            0.42,
+            0.92,
+            -0.16
+          ],
+          "radius": 0.23
+        },
+        {
+          "label": "足底中部足弓至脚趾底灼痛",
+          "enLabel": "Plantar Midfoot Arch & Sole",
+          "pos": [
+            0.38,
+            0.16,
+            0.28
+          ],
+          "radius": 0.24
+        }
+      ],
+      "symptoms": [
+        "跟腱痛捏跟腱本身却不痛",
+        "跑步扁平足外翻内侧小腿深痛（内侧胫骨痛）",
+        "足底心连着脚后跟火辣酸痛"
+      ],
+      "enSymptoms": [
+        "Achilles tendon pain when tendon itself feels normal",
+        "Medial tibial stress (\"posterior shin splints\")",
+        "Burning plantar arch pain"
+      ],
+      "habitTrigger": "足弓塌陷（扁平足/过度旋前）跑水泥硬地、穿支撑过软旧跑鞋长跑。",
+      "enHabitTrigger": "Running on concrete with overpronation / fallen arches or worn-out unsupportive running shoes.",
+      "bonyRuler": {
+        "anchorA": {
+          "label": "胫骨内侧髁下阴陵泉 SP9",
+          "enLabel": "Medial Tibia Below Knee (SP9)",
+          "pos": [
+            0.27,
+            2.78,
+            0.05
+          ]
+        },
+        "anchorB": {
+          "label": "内踝尖上方三阴交 SP6",
+          "enLabel": "Above Medial Ankle (SP6)",
+          "pos": [
+            0.34,
+            1.2,
+            0.01
+          ]
+        },
+        "badge": "小腿内侧胫骨后缘骨缝深处中上段",
+        "enBadge": "Deep Groove Just Behind Inner Shin Bone Edge",
+        "tip": "坐姿盘腿露出小腿内侧面，摸到内侧宽骨面后边缘，大拇指贴着骨头后缘「往小腿正中央深处」探入，足弓塌陷人群此处十按九痛！",
+        "enTip": "Cross leg into Figure-4; find the inner edge of your shin bone and sink thumbs right BEHIND that bone edge deep between tibia and calf muscles."
+      },
+      "selfRelease": "4 字坐姿用双拇指紧贴胫骨内后缘骨缝分段按压并缓慢做勾脚内翻/外翻动作 12 次，日常配合「短足运动（抓拱足弓）」重建足弓支撑。",
+      "enSelfRelease": "Thumb-pin deep behind the medial tibial border while slowly inverting/everting your foot 12 times, paired with \"short-foot\" arch-doming drills.",
+      "redFlag": "⚠️ 若胫骨内侧骨头表面某一点（长度 <5cm）出现敲击剧痛、单脚跳剧痛甚至局部轻微骨膜水肿，须拍核磁排除「胫骨应力性疲劳骨折」，切忌继续带痛硬跑！",
+      "enRedFlag": "⚠️ Focal pinpoint tenderness (<5cm) directly on the tibia bone itself that hurts to hop on indicates a Tibial Stress Fracture—stop running and get imaged!",
+      "relatedAcupoint": {
+        "code": "SP6",
+        "name": "三阴交",
+        "url": "https://aicuc.github.io/3d-acupoint-atlas/?point=SP6"
+      },
+      "regionName": "下肢足踝",
+      "enRegionName": "Thigh, Knee, Calf & Foot",
+      "regionColor": "#fb923c",
+      "referralSpanCm": 39,
+      "isDistantReferral": true
+    },
+    {
+      "id": 43,
+      "code": "TP44",
+      "name": "足底方肌与展𧿹肌（足底固有肌）",
+      "enName": "Quadratus Plantae & Plantar Intrinsic Muscles",
+      "latin": "Mm. quadratus plantae & abductor hallucis",
+      "region": "lower-limb",
+      "pos": [
+        0.41,
+        0.16,
+        0.18
+      ],
+      "bilateral": true,
+      "referredZones": [
+        {
+          "label": "脚后跟底垫尖锐刺痛区",
+          "enLabel": "Sharp Plantar Heel Pad Bullseye",
+          "pos": [
+            0.43,
+            0.12,
+            -0.09
+          ],
+          "radius": 0.22
+        },
+        {
+          "label": "前脚掌跖骨头火辣压痛",
+          "enLabel": "Forefoot Metatarsal Head Ache",
+          "pos": [
+            0.45,
+            0.16,
+            0.48
+          ],
+          "radius": 0.22
+        }
+      ],
+      "symptoms": [
+        "赤脚踩瓷砖脚底心刺痛",
+        "久站一天脚底板像火烧",
+        "大脚趾外翻足内侧缘酸胀痛"
+      ],
+      "enSymptoms": [
+        "Sharp heel/arch pain walking barefoot on tile",
+        "Burning sore feet after standing all day",
+        "Medial arch fatigue"
+      ],
+      "habitTrigger": "在家赤脚踩冰凉坚硬瓷砖地板、鞋头过尖挤压脚趾、比目鱼肌紧绷导致足底代偿抓地。",
+      "enHabitTrigger": "Walking barefoot on hard tile floors, narrow toe-box dress shoes, or tight calves overloading the plantar arch.",
+      "bonyRuler": {
+        "anchorA": {
+          "label": "跟骨内侧结节 Heel Pad",
+          "enLabel": "Medial Calcaneal Tubercle",
+          "pos": [
+            0.4,
+            0.14,
+            -0.08
+          ]
+        },
+        "anchorB": {
+          "label": "前掌涌泉凹陷 KI1",
+          "enLabel": "Forefoot Sole Hollow (KI1)",
+          "pos": [
+            0.45,
+            0.2,
+            0.42
+          ]
+        },
+        "badge": "足跟前缘与足心凹陷交界深层",
+        "enBadge": "Just Anterior to Heel Pad in Deep Central Arch",
+        "tip": "先松小腿比目鱼肌（TP42）！再用球轻踩「脚后跟肉垫往前 2 横指的足弓软心」（绝不要直接死踩痛得要命的脚后跟骨头尖！）。",
+        "enTip": "Always release Soleus (TP42) FIRST! Then roll the soft arch 2 fingers IN FRONT OF the heel pad—never grind hard balls directly onto a bruised heel bone!"
+      },
+      "selfRelease": "坐姿控制力度，用软网球或冰冻水瓶在「足弓中部（避开足跟骨突与前掌骨头）」缓慢前后滚压 60 秒，接手扳大脚趾温和拉伸足底筋膜 25 秒。",
+      "enSelfRelease": "Seated (controlling weight!), gently roll a tennis ball or chilled water bottle along the central arch between heel and ball-of-foot for 60s, followed by gentle big-toe extension.",
+      "redFlag": "⚠️ 绝不可在急性足跟痛时赤脚狂踩尖锐鹅卵石指压板（会直接撕裂发炎的足底筋膜止点）！糖尿病患者足底感觉迟钝，严禁用尖锐硬物滚脚以防破损溃疡感染！",
+      "enRedFlag": "⚠️ NEVER stomp barefoot on spiky acupressure mats during acute heel pain! Patients with diabetic neuropathy must avoid hard foot rollers to prevent plantar ulcers.",
+      "relatedAcupoint": {
+        "code": "KI1",
+        "name": "涌泉",
+        "url": "https://aicuc.github.io/3d-acupoint-atlas/?point=KI1"
+      },
+      "regionName": "下肢足踝",
+      "enRegionName": "Thigh, Knee, Calf & Foot",
+      "regionColor": "#fb923c",
+      "referralSpanCm": 7,
+      "isDistantReferral": false
+    }
+  ]
+}

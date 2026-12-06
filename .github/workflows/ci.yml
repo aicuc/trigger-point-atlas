@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Verify deterministic JSON dataset build
+        run: |
+          npm run build:data
+          git diff --exit-code data/trigger-point-atlas.json
+
+      - name: Run static HTML & ESM integrity checks
+        run: npm run check
+
+      - name: Run unit & 3D spatial tests
+        run: npm test
+
+      - name: Dry-run npm package bundle
+        run: npm pack --dry-run

@@ -1,0 +1,19 @@
+name: "🐛 Bug Report / 问题反馈"
+description: "Report a 3D rendering, coordinate accuracy, or UI layout issue"
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: input
+    id: env
+    attributes:
+      label: "Browser, OS & Device"
+      placeholder: "e.g. Chrome 131 on macOS / iOS Safari"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Steps to Reproduce & Expected Behavior"
+      placeholder: "1. Select TP05...\n2. Switch shader to..."
+    validations:
+      required: true

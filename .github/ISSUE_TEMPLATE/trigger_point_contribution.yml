@@ -1,0 +1,29 @@
+name: "➕ Contribute a Trigger Point / 贡献新激痛点或代偿链"
+description: "Submit a new myofascial trigger point, referred pain zone, or localization translation (Good First Issue!)"
+title: "[Trigger Point] "
+labels: ["enhancement", "good first issue"]
+body:
+  - type: input
+    id: muscle
+    attributes:
+      label: "Muscle Name (Chinese & English / Latin)"
+      placeholder: "e.g. 喙肱肌 / Coracobrachialis (M. coracobrachialis)"
+    validations:
+      required: true
+  - type: textarea
+    id: referral
+    attributes:
+      label: "Referred Pain Zones & Chief Complaints (哪里痛反查词)"
+      placeholder: "e.g. Anterior deltoid & posterior arm/back of hand ache when reaching behind back"
+    validations:
+      required: true
+  - type: textarea
+    id: json
+    attributes:
+      label: "Generated JSON from In-App Contributor Wizard (Optional)"
+      render: json
+  - type: textarea
+    id: safety
+    attributes:
+      label: "Safe Self-Release & Neurovascular Warning"
+      placeholder: "Avoid musculocutaneous nerve & axillary vessels..."
