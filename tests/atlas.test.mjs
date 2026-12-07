@@ -18,6 +18,8 @@ import {
   localizePoint,
   localizeChain,
   createAtlasDataset,
+  ANATOMICAL_DANGER_ZONES,
+  detectDangerZone,
 } from '../src/data/index.js';
 import { SHADER_MODES, CAMERA_VIEWS } from '../src/lib/index.js';
 
@@ -130,10 +132,37 @@ test('6 posture compensation chains and bilingual localization work cleanly', ()
   assert.ok(CAMERA_VIEWS.includes('front') && CAMERA_VIEWS.includes('back'));
 });
 
+test('v1.2.0 scannable quick badges and 3D neurovascular danger zones work accurately', () => {
+  assert.ok(ANATOMICAL_DANGER_ZONES.length >= 7);
+
+  // Every trigger point exposes concise bilingual micro-badges
+  for (const p of triggerPoints) {
+    const zh = localizePoint(p, 'zh');
+    const en = localizePoint(p, 'en');
+    assert.ok(zh.painChip.length >= 2 && zh.painChip.length <= 16, `${p.code} zh painChip should be concise`);
+    assert.ok(en.painChip.length >= 3 && en.painChip.length <= 28, `${p.code} en painChip should be concise`);
+    assert.ok(zh.rulerChip.length >= 3 && en.rulerChip.length >= 3, `${p.code} missing rulerChip`);
+    assert.ok(zh.releaseChip.length >= 3 && en.releaseChip.length >= 3, `${p.code} missing releaseChip`);
+    assert.ok(zh.warnChip.length >= 3 && en.warnChip.length >= 3, `${p.code} missing warnChip`);
+  }
+
+  // Rolling over carotid sinus (either side) triggers hazard alert
+  const carotidLeft = detectDangerZone([-0.16, 6.84, 0.14]);
+  assert.equal(carotidLeft?.zone.id, 'carotid-sinus');
+
+  // Rolling over popliteal fossa behind knee triggers hazard alert
+  const popliteal = detectDangerZone([0.45, 3.02, -0.24]);
+  assert.equal(popliteal?.zone.id, 'popliteal-fossa');
+
+  // Safe mid-deltoid / upper-trapezius ridge does NOT trigger false danger alert
+  assert.equal(detectDangerZone([0.52, 6.56, -0.09]), null);
+});
+
 test('built data/trigger-point-atlas.json matches createAtlasDataset() deterministically', () => {
   const jsonPath = path.join(ROOT_DIR, 'data', 'trigger-point-atlas.json');
   assert.ok(fs.existsSync(jsonPath), 'data/trigger-point-atlas.json must exist');
   const onDisk = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
   const fresh = createAtlasDataset();
+  assert.equal(fresh.version, '1.2.0');
   assert.deepEqual(onDisk, fresh);
 });

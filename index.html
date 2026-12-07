@@ -4,24 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>观痛 GuanTong · 3D 肌筋膜激痛点与「牵涉痛」反查图谱</title>
-  <meta name="description" content="观痛 (GuanTong) — 零外部依赖开源 Three.js 3D 肌筋膜激痛点、牵涉痛红外热像反查与久坐体态代偿链图谱。点击哪里痛，三维脉冲追踪远端真凶结节、摸骨标尺与筋膜球安全自救处方。" />
+  <meta name="description" content="观痛 (GuanTong) — 零外部依赖开源 Three.js 3D 肌筋膜激痛点、牵涉痛红外热像反查、3D 筋膜球松解实操与久坐负荷模拟器。" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="观痛 GuanTong · 3D 肌筋膜激痛点与「牵涉痛」反查图谱" />
-  <meta property="og:description" content="Interactive 3D Myofascial Trigger Point, Referred Pain Infrared Thermography & Posture Chain Reverse-Lookup Atlas. Click where it hurts to trace back to the hidden culprit." />
+  <meta property="og:description" content="Interactive 3D Myofascial Trigger Point, Referred Pain Thermography, Tactile 3D Fascia Ball Release & Sitting Overload Simulator." />
   <meta property="og:url" content="https://aicuc.github.io/trigger-point-atlas/" />
   <meta property="og:image" content="https://aicuc.github.io/trigger-point-atlas/assets/preview.png" />
   <meta property="og:image:width" content="2880" />
   <meta property="og:image:height" content="1800" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="GuanTong (观痛) · 3D Myofascial Trigger Point & Referred Pain Atlas" />
-  <meta name="twitter:description" content="Zero-dependency Three.js 3D myofascial trigger-point & referred-pain reverse-lookup studio + <trigger-point-atlas> Web Component." />
+  <meta name="twitter:title" content="GuanTong (观痛) · 3D Myofascial Trigger Point & Tactile Release Lab" />
+  <meta name="twitter:description" content="Zero-dependency Three.js 3D myofascial trigger-point reverse-lookup, 3D fascia-ball release simulator & <trigger-point-atlas> Web Component." />
   <meta name="twitter:image" content="https://aicuc.github.io/trigger-point-atlas/assets/preview.png" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d13'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23ff4d4f' stroke-width='3' stroke-dasharray='6 4'/%3E%3Cpath d='M21 21L43 43M43 21L21 43' stroke='%2300e5ff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
   <script type="importmap">{"imports":{"three":"./src/vendor/three.module.js"}}</script>
   <link rel="stylesheet" href="./src/styles/main.css" />
 </head>
 <body>
-  <div class="app-shell">
+  <div id="appShell" class="app-shell">
     <!-- Top Clinical Biomechanics Telemetry Header -->
     <header class="top-bar">
       <div class="brand-block">
@@ -30,47 +30,48 @@
           <span class="logo-x">✕</span>
         </div>
         <div class="brand-titles">
-          <h1 id="brandTitle">观痛 · 3D 肌筋膜激痛点与「牵涉痛」反查图谱</h1>
-          <p id="brandSub">GuanTong — Interactive 3D Myofascial Trigger Point, Referred Pain &amp; Posture Chain Atlas</p>
+          <h1 id="brandTitle">观痛 · 3D 激痛点与牵涉痛反查</h1>
+          <p id="brandSub">GuanTong 3D Trigger Point, Referred Pain &amp; Tactile Release Lab</p>
         </div>
       </div>
 
       <div class="header-actions">
+        <button id="wideToggleBtn" class="hdr-btn hdr-wide" type="button">⇄ 宽屏人体</button>
         <button id="langToggleBtn" class="hdr-btn hdr-lang" type="button" title="Switch Language">🌐 EN</button>
-        <button id="quizToggleBtn" class="hdr-btn hdr-quiz" type="button">🎯 揪出真凶盲测</button>
-        <button id="tourToggleBtn" class="hdr-btn" type="button">▶ 代偿漫游</button>
-        <button id="exportCardBtn" class="hdr-btn hdr-accent" type="button">🪪 导出自救处方卡</button>
+        <button id="quizToggleBtn" class="hdr-btn hdr-quiz" type="button">🎯 揪出真凶</button>
+        <button id="tourToggleBtn" class="hdr-btn" type="button">▶ 漫游</button>
+        <button id="exportCardBtn" class="hdr-btn hdr-accent" type="button">🪪 处方卡</button>
         <a id="starLinkBtn" class="hdr-btn hdr-gh" href="https://github.com/aicuc/trigger-point-atlas" target="_blank" rel="noopener noreferrer">⭐ Star</a>
-        <button id="contribOpenBtn" class="hdr-btn hdr-fork" type="button">➕ 贡献痛点 / Fork</button>
+        <button id="contribOpenBtn" class="hdr-btn hdr-fork" type="button">➕ 贡献 / Fork</button>
       </div>
     </header>
 
     <!-- Main 3-Column 100dvh Studio Grid -->
-    <main class="workspace-grid">
-      <!-- Left Column: Pain Reverse-Lookup, 6 Posture Chains & 44 Muscle Directory -->
+    <main id="workspaceGrid" class="workspace-grid">
+      <!-- Left Column: Compact Pain Shortcuts, 6 Posture Chains & 44 Points -->
       <aside class="panel left-panel" aria-label="Pain Reverse Lookup and Directory">
         <div class="search-box">
           <span class="search-icon" aria-hidden="true">⌕</span>
-          <input id="searchInput" type="search" autocomplete="off" placeholder="输入哪里痛反查真凶：太阳穴、膏肓痛、直不起腰、脚后跟刺痛…" />
+          <input id="searchInput" type="search" autocomplete="off" placeholder="搜痛处：太阳穴、膏肓、坐骨、脚后跟…" />
           <button id="clearSearchBtn" class="clear-btn" type="button" hidden aria-label="Clear">✕</button>
         </div>
 
         <section class="panel-section compact-sec">
-          <div id="hotLabel" class="sec-title">🔥 热搜痛处一键反查（点击即看「痛在这里 → 真凶在那」）：</div>
+          <div id="hotLabel" class="sec-title">🔥 痛处速查</div>
           <div id="hotShortcuts" class="hot-pills"></div>
         </section>
 
         <section class="panel-section compact-sec">
           <div class="sec-head-row">
-            <span id="chainsLabel" class="sec-title">⛓️ 6 大久坐/运动体态代偿链</span>
-            <button id="clearChainBtn" class="mini-link-btn" type="button" hidden>显示单点</button>
+            <span id="chainsLabel" class="sec-title">⛓️ 6 大体态代偿链</span>
+            <button id="clearChainBtn" class="mini-link-btn" type="button" hidden>单点</button>
           </div>
           <div id="chainsList" class="chains-grid"></div>
         </section>
 
         <section class="panel-section directory-sec">
           <div class="sec-head-row">
-            <span id="directoryLabel" class="sec-title">📍 激痛点与牵涉痛名录</span>
+            <span id="directoryLabel" class="sec-title">📍 激痛点名录</span>
             <span id="directoryCount" class="mono-badge">44</span>
           </div>
           <div id="regionTabs" class="region-tabs" role="tablist"></div>
@@ -78,36 +79,62 @@
         </section>
       </aside>
 
-      <!-- Center Column: 3D Infrared Thermography & Biomechanical Stage -->
+      <!-- Center Column: 3D Infrared Thermography & Tactile Biomechanical Stage -->
       <section class="stage-panel" aria-label="3D Human Trigger Point Viewport">
-        <!-- Top Telemetry HUD -->
+        <!-- Top Telemetry & Tactile Simulator HUD -->
         <div class="stage-top-hud">
           <div class="telemetry-strip">
             <div class="tele-cell">
-              <span id="teleCulpritLabel" class="tele-k">真凶编码</span>
-              <strong id="teleCulpritVal" class="tele-v cyan">TP03</strong>
+              <span id="teleCulpritLabel" class="tele-k">真凶 ✕</span>
+              <strong id="teleCulpritVal" class="tele-v cyan">TP03 · 上斜方肌</strong>
             </div>
             <div class="tele-cell">
-              <span id="teleSpanLabel" class="tele-k">声东击西跨度</span>
-              <strong id="teleSpanVal" class="tele-v coral">≈ 23 cm</strong>
+              <span id="teleSpanLabel" class="tele-k">牵涉跨度</span>
+              <strong id="teleSpanVal" class="tele-v coral">≈ 22 cm</strong>
             </div>
             <div class="tele-cell">
-              <span id="teleZonesLabel" class="tele-k">牵涉投射区</span>
-              <strong id="teleZonesVal" class="tele-v lime">3 ZONES</strong>
+              <div class="tele-row-inline">
+                <span id="teleTensionLabel" class="tele-k">筋膜张力</span>
+                <strong id="teleTensionVal" class="tele-v coral">62%</strong>
+              </div>
+              <div class="tele-mini-meter"><div id="teleTensionFill" class="tele-mini-fill"></div></div>
             </div>
             <div class="tele-cell">
-              <span id="teleModeLabel" class="tele-k">生物力学视图</span>
+              <span id="teleModeLabel" class="tele-k">渲染模式</span>
               <strong id="teleModeVal" class="tele-v">THERMAL IR</strong>
             </div>
           </div>
 
-          <div id="bodyClickBanner" class="body-click-banner">
-            <span id="clickBodyHint">💡 交互秘籍：直接点击 3D 人体「任何疼痛部位」即可反向锁定远端真凶 ✕；滚轮缩放，拖拽旋转</span>
+          <!-- Hands-On Tactile Simulators Bar: 3D Fascia Ball + Sitting Duration Slider -->
+          <div class="tactile-sim-bar">
+            <button id="ballModeToggleBtn" class="tactile-ball-btn" type="button">🎾 筋膜球松解实操</button>
+
+            <div class="sitting-sim-pill">
+              <label for="sittingSlider" id="sittingLabel" class="sit-lbl">🪑 久坐负荷</label>
+              <input id="sittingSlider" class="sit-slider" type="range" min="0" max="12" step="1" value="6" />
+              <span id="sittingStageBadge" class="sit-badge warn">6h 僵硬</span>
+            </div>
           </div>
+
+          <!-- Active 3D Fascia Ball Release Progress HUD -->
+          <div id="ballStatusHud" class="ball-status-hud" hidden>
+            <div class="ball-ring-wrap" aria-hidden="true">
+              <svg viewBox="0 0 36 36" class="ball-ring-svg">
+                <circle class="ring-bg" cx="18" cy="18" r="15"></circle>
+                <circle id="ballRingArc" class="ring-fg" cx="18" cy="18" r="15" stroke-dasharray="94.25" stroke-dashoffset="94.25"></circle>
+              </svg>
+              <span id="ballPctText" class="ball-pct">0%</span>
+            </div>
+            <span id="ballHintText" class="ball-hint">🎾 在 3D 人体拖动筋膜球，对准电光青「✕ 真凶」来回按压滚揉！</span>
+            <button id="resetKnotBtn" class="mini-reset-btn" type="button">↺ 复原结节</button>
+          </div>
+
+          <!-- Forbidden Neurovascular Zone Hazard Flash -->
+          <div id="dangerAlertHud" class="danger-alert-hud" hidden></div>
 
           <!-- Dynamic 3D Skin-Click Reverse-Lookup Candidate Switcher -->
           <div id="reverseMatchBar" class="reverse-match-bar" hidden>
-            <span id="reverseMatchLabel" class="rev-tag">🔍 体表痛处点选反查命中</span>
+            <span id="reverseMatchLabel" class="rev-tag">🔍 痛处点选命中</span>
             <div id="reverseMatchPills" class="rev-pills"></div>
             <button id="closeReverseBarBtn" class="rev-close" type="button" aria-label="Dismiss">✕</button>
           </div>
@@ -116,7 +143,7 @@
         <!-- Blind Culprit 3D Quiz Overlay Card -->
         <div id="quizHudCard" class="quiz-hud-card" hidden>
           <div class="quiz-top-row">
-            <span id="quizBadge" class="quiz-badge">🎯 揪出真凶 · 3D 临床牵涉痛盲测</span>
+            <span id="quizBadge" class="quiz-badge">🎯 揪出真凶 · 3D 盲测</span>
             <div class="quiz-stats">
               <span><em id="quizScoreLabel">得分</em> <strong id="quizScoreVal">0</strong></span>
               <span><em id="quizStreakLabel">连胜</em> <strong id="quizStreakVal">0</strong>🔥</span>
@@ -126,8 +153,8 @@
           <p id="quizInstruction" class="quiz-inst"></p>
           <div id="quizFeedbackBox" class="quiz-feedback" hidden></div>
           <div class="quiz-actions">
-            <button id="quizRevealBtn" class="hud-pill-btn" type="button">揭晓真凶</button>
-            <button id="quizNextBtn" class="hud-pill-btn primary" type="button">下一病例 →</button>
+            <button id="quizRevealBtn" class="hud-pill-btn" type="button">揭晓</button>
+            <button id="quizNextBtn" class="hud-pill-btn primary" type="button">下一题 →</button>
           </div>
         </div>
 
@@ -141,11 +168,11 @@
           <div id="hoverTip" class="hover-tip" hidden></div>
         </div>
 
-        <!-- Legend Overlay (Bottom-Left) -->
+        <!-- Compact Legend Overlay (Bottom-Left) -->
         <div class="stage-legend" aria-hidden="true">
-          <div class="leg-item"><span class="leg-swatch pain"></span><span id="legPain">红外热斑 = 患者感觉痛的「牵涉痛假现场」</span></div>
-          <div class="leg-item"><span class="leg-swatch culprit">✕</span><span id="legCulprit">电光青 ✕ = 真正藏着硬结的「激痛点真凶」</span></div>
-          <div class="leg-item"><span class="leg-swatch arc"></span><span id="legArc">脉冲弧线 = 跨区域声东击西传导路径</span></div>
+          <div class="leg-item"><span class="leg-swatch pain"></span><span id="legPain">红外热斑 · 感觉痛处</span></div>
+          <div class="leg-item"><span class="leg-swatch culprit">✕</span><span id="legCulprit">电光青 ✕ · 幕后真凶</span></div>
+          <div class="leg-item"><span class="leg-swatch arc"></span><span id="legArc">脉冲弧 · 牵涉传导</span></div>
         </div>
 
         <!-- Bottom Controls Dock -->
@@ -165,101 +192,130 @@
             <button class="dock-btn" data-view="hand" type="button">上肢</button>
             <button class="dock-btn" data-view="lumbar" type="button">腰臀</button>
             <button class="dock-btn" data-view="legs" type="button">下肢</button>
-            <button class="dock-btn accent" id="focusCulpritBtn" type="button">聚焦真凶</button>
+            <button class="dock-btn accent" id="focusCulpritBtn" type="button">聚焦 ✕</button>
           </div>
 
           <div class="dock-group" id="layerGroup" role="group" aria-label="Visual Toggles">
-            <button class="dock-btn active" id="toggleReferralBtn" type="button">牵涉热区与弧线</button>
-            <button class="dock-btn active" id="toggleRulerBtn" type="button">3D 摸骨标尺</button>
-            <button class="dock-btn active" id="toggleLabelsBtn" type="button">悬浮标签</button>
-            <button class="dock-btn" id="toggleBilateralBtn" type="button">双侧镜像</button>
-            <button class="dock-btn" id="toggleRotateBtn" type="button">自动旋转</button>
+            <button class="dock-btn active" id="toggleReferralBtn" type="button">热区弧线</button>
+            <button class="dock-btn active" id="toggleRulerBtn" type="button">摸骨尺</button>
+            <button class="dock-btn active" id="toggleLabelsBtn" type="button">标签</button>
+            <button class="dock-btn" id="toggleBilateralBtn" type="button">双侧</button>
+            <button class="dock-btn" id="toggleRotateBtn" type="button">自转</button>
           </div>
         </div>
       </section>
 
-      <!-- Right Column: Trigger-Point Culprit Dossier & Self-Release Prescription -->
-      <aside class="panel right-panel" aria-label="Trigger Point Culprit Dossier and Self-Release Guide">
-        <!-- Active Posture Chain Box -->
+      <!-- Right Column: Visual Micro-Badges, Interactive Chain Stepper & Collapsible Details -->
+      <aside class="panel right-panel" aria-label="Trigger Point Quick Rx">
+        <!-- Interactive Chain Node Stepper Card (Zero Prose Essay!) -->
         <section id="activeChainCard" class="chain-dossier-card" hidden>
           <div class="chain-card-head">
-            <span id="chainBoxTitle" class="chain-kicker">⛓️ 当前激活体态代偿链处方</span>
+            <span id="chainBoxTitle" class="chain-kicker">⛓️ 代偿链节点</span>
             <span id="chainHotTag" class="chain-hot-tag"></span>
           </div>
           <h3 id="chainCardName"></h3>
-          <p id="chainCardMechanism" class="chain-mech"></p>
-          <div id="chainStepPills" class="chain-step-pills"></div>
-          <div class="chain-order-box">
-            <strong id="chainOrderLabel">推荐松解先后顺序：</strong>
-            <p id="chainCardOrder"></p>
-          </div>
+          <div id="chainStepPills" class="chain-stepper-flow"></div>
         </section>
 
-        <!-- Primary Culprit Dossier -->
+        <!-- Primary Culprit Compact Header -->
         <section class="dossier-header-card">
           <div class="dossier-kicker-row">
-            <span id="dossierCulpritTag" class="culprit-kicker">✕ 激痛点真凶档案 · CULPRIT DOSSIER</span>
+            <span id="dossierCulpritTag" class="culprit-kicker">✕ 真凶速览</span>
             <span id="dossierRegionBadge" class="region-badge"></span>
           </div>
           <div class="dossier-title-row">
             <span id="dossierCode" class="dossier-code">TP03</span>
-            <div>
+            <div class="dossier-name-col">
               <h2 id="dossierName">上斜方肌</h2>
-              <p id="dossierLatin" class="dossier-latin">Upper Trapezius · M. trapezius</p>
+              <p id="dossierLatin" class="dossier-latin">Upper Trapezius</p>
             </div>
+            <button id="dossierTryBallBtn" class="try-ball-chip" type="button">🎾 上球实操</button>
           </div>
           <div class="span-meter-bar">
-            <span id="dossierSpanText">远端声东击西传导跨度 ≈ 23 cm</span>
+            <span id="dossierSpanText">Δ 22 cm</span>
             <div class="span-track"><div id="dossierSpanFill" class="span-fill"></div></div>
           </div>
         </section>
 
+        <!-- 3 Crisp Icon Action Badges (Replaces Multi-Paragraph Prose!) -->
+        <section class="rx-badges-stack" aria-label="Quick Action Badges">
+          <div class="rx-badge-row loc">
+            <span class="rx-icon">📐</span>
+            <div class="rx-body">
+              <small id="badgeLocLbl">定位</small>
+              <strong id="badgeLocVal">C7大椎↔肩峰正中点</strong>
+            </div>
+            <button id="replayRulerBtn" class="mini-action-btn" type="button">↺ 标尺</button>
+          </div>
+
+          <div class="rx-badge-row rel">
+            <span class="rx-icon">🎾</span>
+            <div class="rx-body">
+              <small id="badgeRelLbl">松解</small>
+              <strong id="badgeRelVal">虎口捏提 / 门框压球 60s</strong>
+            </div>
+          </div>
+
+          <div class="rx-badge-row warn">
+            <span class="rx-icon">⚠️</span>
+            <div class="rx-body">
+              <small id="badgeWarnLbl">禁区</small>
+              <strong id="badgeWarnVal">锁骨下沉型勿暴力猛拉</strong>
+            </div>
+          </div>
+        </section>
+
+        <!-- Compact Referred Pain & Chief Complaint Chips -->
         <section class="dossier-block pain-block">
-          <h3 id="referredTitle">🔴 牵涉痛投射区（哪里感觉痛）</h3>
-          <ul id="dossierZonesList" class="zones-list"></ul>
+          <h3 id="referredTitle">🔴 牵涉痛区</h3>
+          <div id="dossierZonesChips" class="zones-chips"></div>
         </section>
 
         <section class="dossier-block">
-          <h3 id="symptomsTitle">🗣️ 典型主诉与反查热词</h3>
+          <h3 id="symptomsTitle">🗣️ 主诉标签</h3>
           <div id="dossierSymptoms" class="symptom-chips"></div>
         </section>
 
-        <section class="dossier-block">
-          <h3 id="habitTitle">💻 诱发坏习惯与代偿机制</h3>
-          <p id="dossierHabit" class="dossier-prose"></p>
-        </section>
-
-        <section class="dossier-block ruler-block">
-          <div class="block-head-inline">
-            <h3 id="rulerTitle">📐 3D 体表摸骨找结节定位尺</h3>
-            <button id="replayRulerBtn" class="mini-action-btn" type="button">↺ 重演标尺</button>
-          </div>
-          <div id="dossierRulerFormula" class="ruler-formula-pill"></div>
-          <p id="dossierRulerTip" class="dossier-prose"></p>
-        </section>
-
-        <section class="dossier-block release-block">
-          <h3 id="releaseTitle">🎾 安全自我松解与拉伸处方</h3>
-          <p id="dossierRelease" class="dossier-prose highlight-rx"></p>
-        </section>
-
-        <section class="dossier-block redflag-block">
-          <h3 id="redFlagTitle">⚠️ 解剖禁区与就医红旗征警示</h3>
-          <p id="dossierRedFlag" class="dossier-prose redflag-text"></p>
-        </section>
-
+        <!-- Compact Cross-Atlas Acupoint Pill -->
         <section id="acupointCrossSection" class="dossier-block acupoint-block">
-          <h3 id="acupointTitle">🏺 传统经穴空间同构交叉参考</h3>
           <div class="acupoint-row">
-            <span id="dossierAcupointCode" class="acu-pill">GB21 · 肩井</span>
+            <span id="dossierAcupointCode" class="acu-pill">🏺 GB21 · 肩井</span>
             <a id="dossierAcupointLink" class="acu-jump-link" href="https://aicuc.github.io/3d-acupoint-atlas/?point=GB21" target="_blank" rel="noopener noreferrer">
-              <span id="acupointJumpText">在「观穴 3D 图谱」打开</span> ↗
+              <span id="acupointJumpText">观穴 3D</span> ↗
             </a>
           </div>
         </section>
 
+        <!-- Collapsible Full Clinical Prose Drawer (Closed by Default!) -->
+        <details id="clinicalDetails" class="clinical-details">
+          <summary id="detailsSummary">📖 解剖机理与完整手法详解</summary>
+          <div class="details-inner">
+            <div id="detailsChainWrap" class="detail-item" hidden>
+              <strong id="detailsChainOrderLbl">⛓️ 链式机理</strong>
+              <p id="chainCardMechanism"></p>
+              <p id="chainCardOrder" class="detail-sub-highlight"></p>
+            </div>
+            <div class="detail-item">
+              <strong id="habitTitle">诱发姿态</strong>
+              <p id="dossierHabit"></p>
+            </div>
+            <div class="detail-item">
+              <strong id="rulerTitle">摸骨定位</strong>
+              <p id="dossierRulerTip"></p>
+            </div>
+            <div class="detail-item">
+              <strong id="releaseTitle">松解拉伸</strong>
+              <p id="dossierRelease"></p>
+            </div>
+            <div class="detail-item warn">
+              <strong id="redFlagTitle">红旗警示</strong>
+              <p id="dossierRedFlag"></p>
+            </div>
+          </div>
+        </details>
+
         <footer id="disclaimerShort" class="panel-disclaimer">
-          运动解剖与激痛点科普示意 · 不可替代骨科/康复科临床诊疗
+          运动解剖科普 · 不替代临床诊疗
         </footer>
       </aside>
     </main>
@@ -270,8 +326,8 @@
     <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="contribModalTitle">
       <div class="modal-head">
         <div>
-          <h2 id="contribModalTitle">➕ 零代码贡献激痛点 / 一键 Fork 与提交 PR 向导</h2>
-          <p id="contribModalSub">只需填写下方临床/科普字段，实时生成符合 src/data/ 规范的 JSON 条目，支持一键复制或跳转 GitHub 提交！</p>
+          <h2 id="contribModalTitle">➕ 零代码贡献激痛点 / Fork 向导</h2>
+          <p id="contribModalSub">填写字段实时生成 src/data/ 标准 JSON，一键复制或提交 GitHub！</p>
         </div>
         <button id="contribCloseBtn" class="modal-close" type="button" aria-label="Close">✕</button>
       </div>
@@ -288,7 +344,7 @@
           </label>
           <div class="form-row-2">
             <label>
-              <span id="lblRegion">所属解剖区域</span>
+              <span id="lblRegion">所属区域</span>
               <select id="inRegion">
                 <option value="head-neck">head-neck (头颈颌面)</option>
                 <option value="shoulder-back">shoulder-back (肩背胸廓)</option>
@@ -304,7 +360,7 @@
           </div>
           <div class="form-row-2">
             <label>
-              <span id="lblPainLabel">牵涉痛投射区描述</span>
+              <span id="lblPainLabel">牵涉痛区描述</span>
               <input id="inPainLabel" type="text" value="前肩与上臂背侧至手背酸痛" />
             </label>
             <label>
@@ -313,31 +369,31 @@
             </label>
           </div>
           <label>
-            <span id="lblSymptoms">口语化反查症状词（逗号分隔）</span>
+            <span id="lblSymptoms">反查症状词（逗号分隔）</span>
             <input id="inSymptoms" type="text" value="背手到身后剧痛, 前肩拉扯痛, 中指背侧酸麻" />
           </label>
           <label>
-            <span id="lblRelease">安全自我松解方案</span>
+            <span id="lblRelease">安全松解方案</span>
             <textarea id="inRelease" rows="2">手臂外展外旋放松胸大肌后，用对侧指腹紧贴肱骨内侧轻柔滑按喙肱肌 45 秒。</textarea>
           </label>
           <label>
-            <span id="lblRedFlag">⚠️ 神经血管禁区或就医红旗警示</span>
+            <span id="lblRedFlag">⚠️ 神经血管禁区警示</span>
             <textarea id="inRedFlag" rows="2">⚠️ 肌皮神经穿行于喙肱肌且紧邻臂丛血管束，严禁重压导致前臂麻电感！</textarea>
           </label>
         </div>
 
         <div class="contrib-preview-col">
           <div class="json-head">
-            <span>Generated Schema JSON (`src/data/`)</span>
-            <button id="copyContribJsonBtn" class="mini-action-btn" type="button">📋 复制标准 JSON 条目</button>
+            <span>Schema JSON (`src/data/`)</span>
+            <button id="copyContribJsonBtn" class="mini-action-btn" type="button">📋 复制 JSON</button>
           </div>
           <pre id="contribJsonPreview" class="json-code"></pre>
           <div class="contrib-cta-row">
             <a id="forkEditLink" class="cta-btn fork" href="https://github.com/aicuc/trigger-point-atlas/edit/main/src/data/trigger-points-upper.js" target="_blank" rel="noopener noreferrer">
-              🍴 一键 Fork 并编辑数据集
+              🍴 一键 Fork 编辑
             </a>
             <a id="openIssueLink" class="cta-btn issue" href="https://github.com/aicuc/trigger-point-atlas/issues/new" target="_blank" rel="noopener noreferrer">
-              🚀 一键提交预填 GitHub Issue
+              🚀 提交预填 Issue
             </a>
           </div>
         </div>

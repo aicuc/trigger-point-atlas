@@ -97,6 +97,20 @@ export declare function reverseLookupBy3DPoint(
   options?: { maxRadius?: number; limit?: number }
 ): ReverseLookupMatch[];
 
+export interface DangerZoneEntry {
+  id: string;
+  name: string;
+  enName: string;
+  pos: [number, number, number];
+  bilateral: boolean;
+  radius: number;
+}
+
+export declare const ANATOMICAL_DANGER_ZONES: DangerZoneEntry[];
+export declare function detectDangerZone(
+  pos: [number, number, number] | { x: number; y: number; z: number }
+): { zone: DangerZoneEntry; distance: number } | null;
+
 export declare function mountTriggerPointAtlas(
   container: HTMLElement,
   options?: {
@@ -110,8 +124,12 @@ export declare function mountTriggerPointAtlas(
     showLabels?: boolean;
     bilateral?: boolean;
     autoRotate?: boolean;
+    ballMode?: boolean;
+    sittingHours?: number;
     onSelect?: (point: TriggerPointEntry) => void;
     onReverseLookup?: (payload: { clickedPos: [number, number, number]; matches: ReverseLookupMatch[] }) => void;
+    onBallProgress?: (payload: { progress: number; releasing: boolean; justCompleted: boolean; point: TriggerPointEntry }) => void;
+    onDangerZone?: (danger: { zone: DangerZoneEntry; distance: number } | null) => void;
   }
 ): {
   selectPoint: (code: string, opts?: { focus?: boolean }) => TriggerPointEntry | null;
@@ -121,6 +139,9 @@ export declare function mountTriggerPointAtlas(
   setLanguage: (lang: AtlasLanguage) => void;
   focusPoint: () => void;
   replayRuler: () => void;
+  setBallMode: (enabled: boolean, opts?: { initialProgress?: number }) => boolean;
+  resetBallRelease: () => void;
+  setSittingHours: (hours: number) => number;
   captureSnapshotDataUrl: () => string | null;
   destroy: () => void;
 };

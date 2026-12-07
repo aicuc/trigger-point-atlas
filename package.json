@@ -1,7 +1,7 @@
 {
   "name": "guantong-trigger-point-atlas",
-  "version": "1.1.0",
-  "description": "GuanTong (观痛) — Zero-dependency Three.js 3D Myofascial Trigger Point, Referred Pain & Posture Chain Reverse-Lookup Atlas + <trigger-point-atlas> Web Component & Bilingual JSON Dataset.",
+  "version": "1.2.0",
+  "description": "GuanTong (观痛) — Zero-dependency Three.js 3D Myofascial Trigger Point, Referred Pain, Tactile 3D Fascia-Ball Release & Posture Chain Simulator + <trigger-point-atlas> Web Component & Bilingual JSON Dataset.",
   "type": "module",
   "main": "./src/lib/index.js",
   "module": "./src/lib/index.js",

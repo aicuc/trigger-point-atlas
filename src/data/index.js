@@ -8,8 +8,9 @@ import { REGIONS, POSTURE_CHAINS, HOT_PAIN_SHORTCUTS } from './regions-and-chain
 import { UPPER_TRIGGER_POINTS } from './trigger-points-upper.js';
 import { LOWER_TRIGGER_POINTS } from './trigger-points-lower.js';
 import { UI_TEXT } from './i18n.js';
+import { QUICK_BADGES, ANATOMICAL_DANGER_ZONES, detectDangerZone } from './quick-badges.js';
 
-export { REGIONS, POSTURE_CHAINS, HOT_PAIN_SHORTCUTS, UI_TEXT };
+export { REGIONS, POSTURE_CHAINS, HOT_PAIN_SHORTCUTS, UI_TEXT, QUICK_BADGES, ANATOMICAL_DANGER_ZONES, detectDangerZone };
 
 export const regions = REGIONS;
 export const postureChains = POSTURE_CHAINS;
@@ -40,6 +41,7 @@ export function computeReferralSpanCm(point) {
 export const triggerPoints = [...UPPER_TRIGGER_POINTS, ...LOWER_TRIGGER_POINTS].map((raw, idx) => {
   const reg = regionById[raw.region] || REGIONS[0];
   const referralSpanCm = computeReferralSpanCm(raw);
+  const qb = QUICK_BADGES[raw.code] || {};
   const acupointUrl = raw.relatedAcupoint?.code
     ? `https://aicuc.github.io/3d-acupoint-atlas/?point=${encodeURIComponent(raw.relatedAcupoint.code)}`
     : null;
@@ -47,6 +49,7 @@ export const triggerPoints = [...UPPER_TRIGGER_POINTS, ...LOWER_TRIGGER_POINTS].
   return {
     id: idx,
     ...raw,
+    quickBadges: qb,
     regionName: reg.name,
     enRegionName: reg.enName,
     regionColor: reg.color,
@@ -233,11 +236,19 @@ export function reverseLookupBy3DPoint(inputPos, options = {}) {
 export function localizePoint(point, lang = 'zh') {
   if (!point) return null;
   const isEn = lang === 'en';
+  const qb = point.quickBadges || QUICK_BADGES[point.code] || {};
   return {
     ...point,
     displayName: isEn ? point.enName : point.name,
+    shortDisplayName: isEn
+      ? point.enName.replace(/\s*\(.*?\)\s*/g, '').trim()
+      : point.name.replace(/（.*?）/g, '').trim(),
     secondaryName: isEn ? `${point.name} · ${point.latin}` : `${point.enName} · ${point.latin}`,
     displayRegion: isEn ? point.enRegionName : point.regionName,
+    painChip: (isEn ? qb.enPainChip : qb.painChip) || (isEn ? point.referredZones[0]?.enLabel : point.referredZones[0]?.label) || '',
+    rulerChip: (isEn ? qb.enRulerChip : qb.rulerChip) || (isEn ? point.bonyRuler.enBadge : point.bonyRuler.badge),
+    releaseChip: (isEn ? qb.enReleaseChip : qb.releaseChip) || '',
+    warnChip: (isEn ? qb.enWarnChip : qb.warnChip) || '',
     displaySymptoms: isEn ? point.enSymptoms : point.symptoms,
     displayHabit: isEn ? point.enHabitTrigger : point.habitTrigger,
     displayZones: point.referredZones.map((z) => ({
@@ -272,7 +283,7 @@ export function localizeChain(chain, lang = 'zh') {
 export function createAtlasDataset() {
   return {
     name: 'guantong-trigger-point-atlas',
-    version: '1.1.0',
+    version: '1.2.0',
     title: '观痛 · 3D 肌筋膜激痛点与牵涉痛反查图谱',
     enTitle: 'GuanTong — 3D Myofascial Trigger Point, Referred Pain & Posture Chain Atlas',
     license: 'MIT',

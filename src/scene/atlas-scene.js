@@ -13,6 +13,7 @@ import {
   postureChainsById,
   reverseLookupBy3DPoint,
   localizePoint,
+  detectDangerZone,
 } from '../data/index.js';
 
 export const SHADER_MODES = ['thermal', 'fascia', 'biomech', 'neuro'];
@@ -227,6 +228,8 @@ function attachBiomechShader(mat, uniforms) {
     shader.uniforms.uHeatCount = uniforms.uHeatCount;
     shader.uniforms.uCulpritPos = uniforms.uCulpritPos;
     shader.uniforms.uBilateral = uniforms.uBilateral;
+    shader.uniforms.uReleaseProgress = uniforms.uReleaseProgress;
+    shader.uniforms.uSittingBoost = uniforms.uSittingBoost;
 
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', `#include <common>\nvarying vec3 vObjPos;\nvarying vec3 vObjNormal;`)
@@ -242,6 +245,8 @@ function attachBiomechShader(mat, uniforms) {
          uniform int uHeatCount;
          uniform vec4 uCulpritPos;
          uniform float uBilateral;
+         uniform float uReleaseProgress;
+         uniform float uSittingBoost;
          varying vec3 vObjPos;
          varying vec3 vObjNormal;
 
@@ -262,8 +267,9 @@ function attachBiomechShader(mat, uniforms) {
          vec3 nDir = normalize(normal);
          float fresnel = pow(1.0 - clamp(abs(dot(nDir, vDir)), 0.0, 1.0), 2.35);
 
-         // 1. Evaluate 3D Referred-Pain Infrared Surface Heat Field
+         // 1. Evaluate 3D Referred-Pain Infrared Surface Heat Field (modulated by sitting load & fascia-ball release!)
          float heat = 0.0;
+         float radScale = mix(0.82, 1.28, clamp((uSittingBoost - 0.5) / 1.05, 0.0, 1.0));
          float mottle = 0.94 + 0.06 * sin(vObjPos.x * 24.0 + uTime * 2.2) * cos(vObjPos.y * 24.0 - uTime * 1.5);
          for (int i = 0; i < 8; i++) {
            if (i >= uHeatCount) break;
@@ -272,11 +278,13 @@ function attachBiomechShader(mat, uniforms) {
            if (uBilateral > 0.5 && abs(hz.x) > 0.02) {
              d = min(d, length(vObjPos - vec3(-hz.x, hz.y, hz.z)));
            }
-           float zVal = smoothstep(hz.w * 1.52, hz.w * 0.10, d) * mottle;
+           float zVal = smoothstep(hz.w * 1.52 * radScale, hz.w * 0.10, d) * mottle;
            heat = max(heat, zVal);
          }
-         vec3 irCol = thermalRamp(clamp(heat, 0.0, 1.0));
-         float isotherm = smoothstep(0.91, 0.99, abs(sin(heat * 18.85))) * step(0.14, heat);
+         heat = clamp(heat * uSittingBoost * (1.0 - 0.50 * uReleaseProgress), 0.0, 1.25);
+         vec3 calmCyan = vec3(0.0, 0.88, 0.98);
+         vec3 irCol = mix(thermalRamp(clamp(heat, 0.0, 1.0)), calmCyan, uReleaseProgress * 0.92);
+         float isotherm = smoothstep(0.91, 0.99, abs(sin(heat * 18.85))) * step(0.14, heat) * (1.0 - 0.7 * uReleaseProgress);
 
          // 2. Evaluate Culprit Trigger-Point Electric-Cyan Skin Beacon
          float culpritGlow = 0.0;
@@ -312,7 +320,7 @@ function attachBiomechShader(mat, uniforms) {
            float gridX = smoothstep(0.982, 0.999, abs(sin(vObjPos.x * 25.132)));
            float rulerGrid = max(gridY, gridX * 0.7);
            vec3 platBase = mix(vec3(0.76, 0.81, 0.88), vec3(0.12, 0.42, 0.56), rulerGrid * 0.45);
-           diffuseColor.rgb = mix(platBase, vec3(0.98, 0.24, 0.26), heat * 0.78);
+           diffuseColor.rgb = mix(platBase, vec3(0.98, 0.24, 0.26), heat * 0.78 * (1.0 - 0.6 * uReleaseProgress));
            totalEmissiveRadiance += irCol * heat * 0.72 + vec3(0.0, 0.75, 0.95) * fresnel * 0.18;
          } else {
            // Mode 3: 神经透视 (Neuro X-Ray)
@@ -327,7 +335,7 @@ function attachBiomechShader(mat, uniforms) {
          totalEmissiveRadiance += vec3(0.0, 0.92, 1.0) * culpritGlow * 1.35;`
       );
   };
-  mat.customProgramCacheKey = () => 'guantong-biomech-shader-v1';
+  mat.customProgramCacheKey = () => 'guantong-biomech-shader-v2';
 }
 
 /**
@@ -346,6 +354,139 @@ function createCrossMarkerMesh(size = 0.075, thickness = 0.015, colorHex = 0x00e
   bar2.rotation.z = -Math.PI / 4;
   grp.add(bar1, bar2);
   return { group: grp, material: mat };
+}
+
+/**
+ * Builds the 3D Tactile Lacrosse / Fascia Release Ball + 36-segment 3D Circular Progress Ring.
+ */
+function createFasciaBallRig() {
+  const root = new T.Group();
+  root.name = 'fascia-ball-rig';
+  root.visible = false;
+
+  // Procedural grip-band texture for realistic clinical myofascial ball look
+  const c = document.createElement('canvas');
+  c.width = 256;
+  c.height = 128;
+  const ctx = c.getContext('2d');
+  if (ctx) {
+    ctx.fillStyle = '#84cc16';
+    ctx.fillRect(0, 0, 256, 128);
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(0, 50, 256, 28);
+    ctx.fillStyle = '#00e5ff';
+    ctx.fillRect(0, 61, 256, 6);
+    ctx.fillStyle = 'rgba(255,255,255,0.22)';
+    for (let x = 8; x < 256; x += 16) {
+      for (let y = 12; y < 120; y += 18) {
+        if (y > 46 && y < 82) continue;
+        ctx.beginPath();
+        ctx.arc(x, y, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+  const ballTex = new T.CanvasTexture(c);
+  ballTex.colorSpace = T.SRGBColorSpace;
+
+  const ballRadius = 0.082;
+  const ballMat = new T.MeshPhysicalMaterial({
+    map: ballTex,
+    color: 0xd9f99d,
+    emissive: new T.Color(0x4d7c0f),
+    emissiveIntensity: 0.55,
+    roughness: 0.34,
+    metalness: 0.06,
+    clearcoat: 0.55,
+    clearcoatRoughness: 0.25,
+  });
+  const ballSphere = new T.Mesh(new T.SphereGeometry(ballRadius, 28, 20), ballMat);
+  // Position sphere center at z = ballRadius * 0.72 so it visually sinks slightly into soft tissue!
+  ballSphere.position.z = ballRadius * 0.72;
+  root.add(ballSphere);
+
+  // Surface-flush contact compression ring
+  const contactMat = new T.MeshBasicMaterial({
+    color: 0xa3e635,
+    side: T.DoubleSide,
+    transparent: true,
+    opacity: 0.85,
+    depthWrite: false,
+  });
+  const contactRing = new T.Mesh(new T.RingGeometry(0.068, 0.088, 36), contactMat);
+  contactRing.position.z = 0.008;
+  root.add(contactRing);
+
+  // Background track for circular release progress ring
+  const trackRing = new T.Mesh(
+    new T.RingGeometry(0.118, 0.142, 48),
+    new T.MeshBasicMaterial({
+      color: 0x1e293b,
+      side: T.DoubleSide,
+      transparent: true,
+      opacity: 0.65,
+      depthWrite: false,
+    })
+  );
+  trackRing.position.z = 0.01;
+  root.add(trackRing);
+
+  // 36 discrete glowing arc segments for zero-allocation 0% -> 100% 3D Release Progress Ring
+  const SEG_COUNT = 36;
+  const segments = [];
+  const segSpan = (Math.PI * 2) / SEG_COUNT;
+  for (let i = 0; i < SEG_COUNT; i++) {
+    // Start at top (12 o'clock = PI/2) and sweep clockwise
+    const startTheta = Math.PI / 2 - (i + 0.88) * segSpan;
+    const segGeo = new T.RingGeometry(0.116, 0.146, 3, 1, startTheta, segSpan * 0.78);
+    const segMat = new T.MeshBasicMaterial({
+      color: 0x00e5ff,
+      side: T.DoubleSide,
+      transparent: true,
+      opacity: 0.96,
+      depthWrite: false,
+    });
+    const segMesh = new T.Mesh(segGeo, segMat);
+    segMesh.position.z = 0.013;
+    segMesh.visible = false;
+    root.add(segMesh);
+    segments.push(segMesh);
+  }
+
+  function setProgress(progress, inDanger = false) {
+    const p = Math.max(0, Math.min(1, progress));
+    const litCount = Math.round(p * SEG_COUNT);
+    for (let i = 0; i < SEG_COUNT; i++) {
+      segments[i].visible = i < litCount;
+      if (i < litCount) {
+        segments[i].material.color.setHex(p >= 0.995 ? 0xa3e635 : 0x00e5ff);
+      }
+    }
+    if (inDanger) {
+      ballMat.color.setHex(0xfca5a5);
+      ballMat.emissive.setHex(0xdc2626);
+      ballMat.emissiveIntensity = 1.05;
+      contactMat.color.setHex(0xff4d4f);
+    } else if (p >= 0.995) {
+      ballMat.color.setHex(0xa5f3fc);
+      ballMat.emissive.setHex(0x00e5ff);
+      ballMat.emissiveIntensity = 0.85;
+      contactMat.color.setHex(0x00e5ff);
+    } else {
+      ballMat.color.setHex(0xd9f99d);
+      ballMat.emissive.setHex(0x4d7c0f);
+      ballMat.emissiveIntensity = 0.55 + p * 0.35;
+      contactMat.color.setHex(0xa3e635);
+    }
+  }
+
+  return {
+    root,
+    ballSphere,
+    contactRing,
+    setProgress,
+    dispose: () => ballTex.dispose(),
+  };
 }
 
 function resolveVerticalStack(items, minY, maxY) {
@@ -390,11 +531,15 @@ export function mountTriggerPointAtlas(container, options = {}) {
     visibleCodes: null, // null = all
     quizTargetCode: null,
     quizAnswered: false,
+    ballMode: Boolean(options.ballMode),
+    releaseProgress: Number(options.initialReleaseProgress) || 0,
+    sittingHours: Number.isFinite(Number(options.sittingHours)) ? Number(options.sittingHours) : 6,
   };
 
   const overlays = options.overlays || {};
 
   const heatZonesArray = Array.from({ length: 8 }, () => new T.Vector4(0, 0, 0, 0.24));
+  const computeSitBoost = (hrs) => 0.48 + (Math.max(0, Math.min(12, hrs)) / 12) * 1.08;
   const shaderUniforms = {
     uTime: { value: 0 },
     uShaderMode: { value: SHADER_MODE_INDEX[state.material] || 0 },
@@ -402,6 +547,8 @@ export function mountTriggerPointAtlas(container, options = {}) {
     uHeatCount: { value: 0 },
     uCulpritPos: { value: new T.Vector4(0, 0, 0, 1) },
     uBilateral: { value: state.bilateral ? 1 : 0 },
+    uReleaseProgress: { value: state.releaseProgress },
+    uSittingBoost: { value: computeSitBoost(state.sittingHours) },
   };
 
   let scene;
@@ -420,6 +567,10 @@ export function mountTriggerPointAtlas(container, options = {}) {
   let innerTargetRing;
   let reverseProbeGroup;
   let quizFeedbackGroup;
+  let fasciaBallRig;
+  let isScrubbingBody = false;
+  let lastBallSurfPos = null;
+  let activeDangerId = null;
   let resizeObserver = null;
   let rafId = 0;
   let flyAnim = null;
@@ -599,8 +750,14 @@ export function mountTriggerPointAtlas(container, options = {}) {
     quizFeedbackGroup = new T.Group();
     scene.add(quizFeedbackGroup);
 
+    // 3D Tactile Fascia / Lacrosse Ball Rig
+    fasciaBallRig = createFasciaBallRig();
+    scene.add(fasciaBallRig.root);
+
     // Referral Clouds/Arcs & 3D Bony Locating Ruler Layers
     referralLayer = createReferralLayer(scene, humanMesh);
+    referralLayer.setSittingHours(state.sittingHours);
+    referralLayer.setReleaseProgress(state.releaseProgress);
     rulerLayer = createLocatingRuler(scene, humanMesh);
 
     // Overlay DOM elements for bony ruler pills
@@ -617,6 +774,9 @@ export function mountTriggerPointAtlas(container, options = {}) {
 
     applyBodyMaterial(state.material);
     syncSelectionVisuals({ focus: false });
+    if (state.ballMode) {
+      parkFasciaBallNearCulprit();
+    }
     if (options.view && CAMERA_VIEWS.includes(options.view)) {
       setView(options.view, { immediate: true });
     } else {
@@ -649,6 +809,11 @@ export function mountTriggerPointAtlas(container, options = {}) {
         outerTargetRing.rotation.z = elapsed * 1.15;
         const s = 1 + 0.12 * Math.sin(elapsed * 4.0);
         innerTargetRing.scale.setScalar(s);
+      }
+
+      if (fasciaBallRig?.root.visible) {
+        const pulse = 1 + 0.08 * Math.sin(elapsed * 5.2);
+        fasciaBallRig.contactRing.scale.setScalar(isScrubbingBody ? 1.18 : pulse);
       }
 
       referralLayer.update(elapsed);
@@ -1218,11 +1383,112 @@ export function mountTriggerPointAtlas(container, options = {}) {
     });
   }
 
+  function parkFasciaBallNearCulprit() {
+    if (!fasciaBallRig || !humanMesh) return;
+    const pt = getActivePoint();
+    if (!pt) return;
+    const sx = pt.bilateral ? state.side : 1;
+    const probe = new T.Vector3(pt.pos[0] * sx + 0.03 * sx, pt.pos[1] + 0.02, pt.pos[2]);
+    const surf = nearestSurface(humanMesh, probe);
+    fasciaBallRig.root.visible = state.ballMode;
+    fasciaBallRig.root.position.copy(surf.point);
+    fasciaBallRig.root.lookAt(surf.point.clone().add(surf.normal));
+    fasciaBallRig.setProgress(state.releaseProgress, false);
+    lastBallSurfPos = surf.point.clone();
+  }
+
+  function applyReleaseProgress(val, emitting = true, releasingNow = false) {
+    const clamped = Math.max(0, Math.min(1, val));
+    const wasDone = state.releaseProgress >= 0.995;
+    state.releaseProgress = clamped;
+    shaderUniforms.uReleaseProgress.value = clamped;
+    referralLayer?.setReleaseProgress(clamped);
+    fasciaBallRig?.setProgress(clamped, Boolean(activeDangerId));
+    if (emitting) {
+      options.onBallProgress?.({
+        progress: Number(clamped.toFixed(3)),
+        releasing: releasingNow,
+        justCompleted: !wasDone && clamped >= 0.995,
+        point: getActivePoint(),
+      });
+    }
+  }
+
+  function updateBallOnSurface(hitPoint, pressing) {
+    if (!fasciaBallRig || !humanMesh) return;
+    const surf = nearestSurface(humanMesh, hitPoint);
+    fasciaBallRig.root.visible = true;
+    fasciaBallRig.root.position.copy(surf.point);
+    fasciaBallRig.root.lookAt(surf.point.clone().add(surf.normal));
+
+    let moveDist = 0.012;
+    if (lastBallSurfPos) {
+      moveDist = surf.point.distanceTo(lastBallSurfPos);
+      const delta = surf.point.clone().sub(lastBallSurfPos);
+      fasciaBallRig.ballSphere.rotation.x += delta.y * 16;
+      fasciaBallRig.ballSphere.rotation.y -= delta.x * 16;
+    }
+    lastBallSurfPos = surf.point.clone();
+
+    // 1. Check Anatomical Forbidden Neurovascular Zone!
+    const danger = detectDangerZone([surf.point.x, surf.point.y, surf.point.z]);
+    const nextDangerId = danger ? danger.zone.id : null;
+    if (nextDangerId !== activeDangerId) {
+      activeDangerId = nextDangerId;
+      options.onDangerZone?.(danger);
+    }
+
+    if (danger) {
+      fasciaBallRig.setProgress(state.releaseProgress, true);
+      return;
+    }
+
+    // 2. Check proximity to active Culprit `✕` (either side if bilateral)
+    const pt = getActivePoint();
+    if (!pt) return;
+    const sx = pt.bilateral ? state.side : 1;
+    const c1 = nearestSurface(humanMesh, new T.Vector3(pt.pos[0] * sx, pt.pos[1], pt.pos[2])).point;
+    let distToCulprit = surf.point.distanceTo(c1);
+    if (pt.bilateral) {
+      const c2 = nearestSurface(humanMesh, new T.Vector3(-pt.pos[0] * sx, pt.pos[1], pt.pos[2])).point;
+      distToCulprit = Math.min(distToCulprit, surf.point.distanceTo(c2));
+    }
+
+    if (distToCulprit <= 0.27 && state.releaseProgress < 1) {
+      const pressureMult = pressing ? 2.6 : 0.95;
+      const scrubGain = (0.012 + Math.min(0.045, moveDist * 0.85)) * pressureMult;
+      applyReleaseProgress(state.releaseProgress + scrubGain, true, true);
+    } else {
+      fasciaBallRig.setProgress(state.releaseProgress, false);
+      if (pressing) {
+        options.onBallProgress?.({
+          progress: Number(state.releaseProgress.toFixed(3)),
+          releasing: false,
+          justCompleted: false,
+          point: pt,
+        });
+      }
+    }
+  }
+
   function bindPointerEvents() {
     const dom = renderer.domElement;
 
     dom.addEventListener('pointerdown', (e) => {
       pointerDown = { x: e.clientX, y: e.clientY, time: performance.now() };
+      if (state.ballMode && !isQuizPending()) {
+        const rect = dom.getBoundingClientRect();
+        ndc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        ndc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(ndc, camera);
+        const bodyHits = raycaster.intersectObject(humanMesh, false);
+        if (bodyHits.length > 0) {
+          isScrubbingBody = true;
+          controls.enabled = false;
+          dom.style.cursor = 'grabbing';
+          updateBallOnSurface(bodyHits[0].point, true);
+        }
+      }
     });
 
     dom.addEventListener('pointermove', (e) => {
@@ -1230,6 +1496,25 @@ export function mountTriggerPointAtlas(container, options = {}) {
       ndc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       ndc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
       raycaster.setFromCamera(ndc, camera);
+
+      if (state.ballMode && !isQuizPending()) {
+        if (overlays.hoverTipEl) overlays.hoverTipEl.hidden = true;
+        const bodyHits = raycaster.intersectObject(humanMesh, false);
+        if (bodyHits.length > 0) {
+          dom.style.cursor = isScrubbingBody ? 'grabbing' : 'grab';
+          updateBallOnSurface(bodyHits[0].point, isScrubbingBody);
+          return;
+        }
+        if (!isScrubbingBody) {
+          dom.style.cursor = 'grab';
+          if (activeDangerId) {
+            activeDangerId = null;
+            options.onDangerZone?.(null);
+            fasciaBallRig?.setProgress(state.releaseProgress, false);
+          }
+        }
+        return;
+      }
 
       if (!isQuizPending()) {
         const hitables = markers.filter((m) => m.hitMesh.visible).map((m) => m.hitMesh);
@@ -1243,7 +1528,7 @@ export function mountTriggerPointAtlas(container, options = {}) {
             overlays.hoverTipEl.hidden = false;
             overlays.hoverTipEl.style.left = `${e.clientX - rect.left}px`;
             overlays.hoverTipEl.style.top = `${e.clientY - rect.top}px`;
-            overlays.hoverTipEl.innerHTML = `<strong>✕ ${lp.displayName}</strong><small>${m.point.code}</small><div class="hover-sub">${lp.displayZones[0]?.displayLabel || ''}</div>`;
+            overlays.hoverTipEl.innerHTML = `<strong>✕ ${lp.shortDisplayName}</strong><small>${m.point.code}</small><div class="hover-sub">${lp.painChip}</div>`;
           }
           return;
         }
@@ -1255,21 +1540,52 @@ export function mountTriggerPointAtlas(container, options = {}) {
       dom.style.cursor = bodyHit.length > 0 ? 'crosshair' : 'grab';
     });
 
+    const releaseScrubLock = () => {
+      if (isScrubbingBody) {
+        isScrubbingBody = false;
+        if (controls) controls.enabled = true;
+        options.onBallProgress?.({
+          progress: Number(state.releaseProgress.toFixed(3)),
+          releasing: false,
+          justCompleted: false,
+          point: getActivePoint(),
+        });
+      }
+    };
+
     dom.addEventListener('pointerleave', () => {
       if (overlays.hoverTipEl) overlays.hoverTipEl.hidden = true;
+      releaseScrubLock();
     });
 
+    dom.addEventListener('pointercancel', releaseScrubLock);
+
     dom.addEventListener('pointerup', (e) => {
+      const wasScrubbing = isScrubbingBody;
+      releaseScrubLock();
       if (!pointerDown) return;
       const moved = Math.hypot(e.clientX - pointerDown.x, e.clientY - pointerDown.y);
       const elapsedMs = performance.now() - pointerDown.time;
       pointerDown = null;
+      if (wasScrubbing && moved > 4) return;
       if (moved > 6 || elapsedMs > 550) return;
 
       const rect = dom.getBoundingClientRect();
       ndc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       ndc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
       raycaster.setFromCamera(ndc, camera);
+
+      // In Ball Mode, a quick tap on another `✕` marker switches the ball to that knot
+      if (state.ballMode && !isQuizPending()) {
+        const hitables = markers.filter((m) => m.hitMesh.visible).map((m) => m.hitMesh);
+        const markerHits = raycaster.intersectObjects(hitables, false);
+        if (markerHits.length > 0) {
+          const m = markers[markerHits[0].object.userData.markerIdx];
+          state.side = m.side;
+          selectPoint(m.point.code, { focus: true });
+        }
+        return;
+      }
 
       // 1. Blind Culprit Quiz Mode: Click anywhere on body to submit culprit guess!
       if (isQuizPending()) {
@@ -1343,7 +1659,11 @@ export function mountTriggerPointAtlas(container, options = {}) {
     clearQuizFeedbackMeshes();
     state.quizTargetCode = null;
     state.quizAnswered = false;
+    const pointChanged = state.selectedCode !== pt.code;
     state.selectedCode = pt.code;
+    if (pointChanged) {
+      applyReleaseProgress(0, true, false);
+    }
 
     // If an active posture chain does not contain this point, exit chain highlight cleanly
     if (state.chainId && !postureChainsById[state.chainId]?.pointCodes.includes(pt.code)) {
@@ -1352,6 +1672,7 @@ export function mountTriggerPointAtlas(container, options = {}) {
     }
 
     syncSelectionVisuals({ focus });
+    if (state.ballMode) parkFasciaBallNearCulprit();
     options.onSelect?.(pt);
     return pt;
   }
@@ -1450,6 +1771,44 @@ export function mountTriggerPointAtlas(container, options = {}) {
     rulerLayer?.replay();
   }
 
+  function setBallMode(enabled, { initialProgress } = {}) {
+    state.ballMode = Boolean(enabled);
+    if (!state.ballMode) {
+      isScrubbingBody = false;
+      if (controls) controls.enabled = true;
+      if (fasciaBallRig) fasciaBallRig.root.visible = false;
+      if (activeDangerId) {
+        activeDangerId = null;
+        options.onDangerZone?.(null);
+      }
+    } else {
+      if (typeof initialProgress === 'number') {
+        applyReleaseProgress(initialProgress, false, false);
+      }
+      parkFasciaBallNearCulprit();
+    }
+    options.onBallModeChange?.(state.ballMode);
+    return state.ballMode;
+  }
+
+  function resetBallRelease() {
+    applyReleaseProgress(0, true, false);
+    if (state.ballMode) parkFasciaBallNearCulprit();
+  }
+
+  function setSittingHours(hours) {
+    const h = Math.max(0, Math.min(12, Number(hours) || 0));
+    state.sittingHours = h;
+    shaderUniforms.uSittingBoost.value = computeSitBoost(h);
+    referralLayer?.setSittingHours(h);
+    // Increasing sitting hours re-tightens previously released fascia slightly if dragged high
+    if (h >= 8 && state.releaseProgress >= 0.99) {
+      applyReleaseProgress(0, true, false);
+    }
+    options.onSittingChange?.(h);
+    return h;
+  }
+
   function captureSnapshotDataUrl() {
     if (!renderer || !scene || !camera) return null;
     renderer.render(scene, camera);
@@ -1459,6 +1818,7 @@ export function mountTriggerPointAtlas(container, options = {}) {
   function destroy() {
     cancelAnimationFrame(rafId);
     resizeObserver?.disconnect();
+    fasciaBallRig?.dispose();
     referralLayer?.dispose();
     rulerLayer?.dispose();
     controls?.dispose();
@@ -1484,6 +1844,9 @@ export function mountTriggerPointAtlas(container, options = {}) {
     setAutoRotate,
     setVisibleCodes,
     replayRuler,
+    setBallMode,
+    resetBallRelease,
+    setSittingHours,
     startQuizCase,
     revealQuizAnswer,
     stopQuiz,

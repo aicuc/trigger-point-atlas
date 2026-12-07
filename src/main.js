@@ -1,5 +1,5 @@
 /**
- * Standalone Studio Controller for GuanTong (观痛) · 3D Myofascial Trigger Point & Referred Pain Atlas.
+ * Standalone Studio Controller for GuanTong (观痛) v1.2.0 · Tactile Release & Posture Simulator Edition.
  */
 import { mountTriggerPointAtlas, SHADER_MODES } from './scene/atlas-scene.js';
 import {
@@ -16,49 +16,128 @@ import {
 } from './data/index.js';
 import { exportPrescriptionCardPng } from './card-exporter.js';
 
-// High-yield distant-referral clinical cases for Blind Culprit 3D Quiz (`#quizToggleBtn`)
+// High-yield distant-referral clinical cases for Blind Culprit 3D Quiz
 const QUIZ_DECK = [
   {
     code: 'TP05',
-    zhCase: '肩胛骨内侧缝（膏肓区）深层顽固酸痛，越找人揉后背越痛，偶尔大拇指食指发麻！',
-    enCase: 'Stubborn deep inner shoulder-blade ("rhomboid area") ache that worsens when massaged, plus occasional thumb tingling!',
+    zhCase: '肩胛骨内侧缝（膏肓区）深层酸痛，越揉后背越痛，伴拇指发麻！',
+    enCase: 'Stubborn inner shoulder-blade ache that worsens when rubbed, plus thumb tingling!',
   },
   {
     code: 'TP32',
-    zhCase: '臀部外侧连着大腿外后侧、小腿一直串痛到外脚踝，酷似“坐骨神经痛”，但腰椎检查正常！',
-    enCase: 'Severe sciatica-like pain shooting down the outer thigh and calf to the ankle, yet lumbar spine MRI is clean!',
+    zhCase: '臀外侧连大腿外后侧、小腿串痛到外脚踝（酷似坐骨神经痛），腰椎核磁正常！',
+    enCase: 'Sciatica-like pain shooting down outer thigh & calf to ankle, yet lumbar MRI is clean!',
   },
   {
     code: 'TP10',
-    zhCase: '肩膀正前方深处剧痛，晚上压着痛醒，手背到身后扣内衣/摸后兜卡住刺痛！',
-    enCase: 'Deep FRONT-of-shoulder pain that wakes the patient at night and hurts sharply when reaching behind the back!',
+    zhCase: '肩膀正前方深处剧痛，反手扣内衣/摸后兜卡住刺痛！',
+    enCase: 'Deep FRONT-of-shoulder pain hurting sharply when reaching behind the back!',
   },
   {
     code: 'TP42',
-    zhCase: '早晨下床第一步脚后跟正底心像踩钉子刺痛，换了多双软鞋垫揉脚底仍反复发作！',
-    enCase: 'Piercing plantar heel pain on first morning steps ("plantar fasciitis"), unresponsive to soft heel cushions!',
+    zhCase: '早晨下床第一步脚后跟底心像踩钉子刺痛，揉脚底换鞋垫无效！',
+    enCase: 'Piercing morning plantar heel pain unresponsive to soft heel cushions!',
   },
   {
     code: 'TP03',
-    zhCase: '一侧太阳穴反复跳痛（偏头痛），盯电脑耸肩打字下午加重！',
-    enCase: 'Throbbing unilateral temple headache worsening every afternoon while typing at a high desk!',
+    zhCase: '单侧太阳穴反复跳痛（偏头痛），耸肩盯电脑下午加重！',
+    enCase: 'Throbbing unilateral temple headache worsening while typing at a high desk!',
   },
   {
     code: 'TP28',
-    zhCase: '连续久坐开会后站起身前几步腰直不起来，后腰沿脊柱竖着一条痛，捶后腰无效！',
-    enCase: 'Cannot stand upright after sitting for hours; vertical band of pain along lumbar spine—rubbing the back does nothing!',
+    zhCase: '久坐起身前几步直不起腰，后腰竖条状痛，捶后腰无效！',
+    enCase: 'Cannot stand straight after prolonged sitting; vertical lumbar pain—rubbing back fails!',
   },
   {
     code: 'TP35',
-    zhCase: '下楼梯膝盖骨正前方刺痛、久坐看电影起身膝盖僵痛，膝盖无红肿积液！',
-    enCase: 'Sharp kneecap pain walking DOWN stairs and stiffness standing after a movie, with zero joint swelling!',
+    zhCase: '下楼梯膝盖骨正前方刺痛，膝关节无红肿积液！',
+    enCase: 'Sharp kneecap pain walking DOWN stairs with zero joint swelling!',
   },
   {
     code: 'TP24',
-    zhCase: '掌心朝下握普通鼠标半天后，手腕掌侧与大鱼际发麻酸痛（酷似腕管综合征）！',
-    enCase: 'Palm-side wrist and thumb-pad aching/tingling after hours using a flat horizontal mouse ("carpal tunnel mimic")!',
+    zhCase: '掌心朝下握鼠标半天后，手腕掌侧与大鱼际麻痛（伪腕管）！',
+    enCase: 'Palm-side wrist & thumb-pad tingling after hours on a flat mouse!',
   },
 ];
+
+/**
+ * Pure Web Audio API Low-Frequency Fascia-Release Resonance & Neurovascular Hazard Synthesizer.
+ */
+function createFasciaAudio() {
+  let ctx = null;
+  let lastHumAt = 0;
+  let lastHazardAt = 0;
+
+  function ensureCtx() {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return null;
+    if (!ctx) ctx = new AudioCtx();
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+    return ctx;
+  }
+
+  function playReleaseGrain(progress) {
+    const nowMs = performance.now();
+    if (nowMs - lastHumAt < 75) return;
+    lastHumAt = nowMs;
+    const ac = ensureCtx();
+    if (!ac || ac.state !== 'running') return;
+
+    const t = ac.currentTime;
+    const osc = ac.createOscillator();
+    const gain = ac.createGain();
+    osc.type = 'sine';
+    // Warm therapeutic low-frequency hum rising gently from 108 Hz -> 196 Hz
+    osc.frequency.setValueAtTime(108 + progress * 88, t);
+    gain.gain.setValueAtTime(0.001, t);
+    gain.gain.exponentialRampToValueAtTime(0.038, t + 0.025);
+    gain.gain.exponentialRampToValueAtTime(0.0008, t + 0.14);
+    osc.connect(gain).connect(ac.destination);
+    osc.start(t);
+    osc.stop(t + 0.15);
+  }
+
+  function playCompleteChime() {
+    const ac = ensureCtx();
+    if (!ac || ac.state !== 'running') return;
+    const t = ac.currentTime;
+    [396, 528].forEach((freq, idx) => {
+      const osc = ac.createOscillator();
+      const gain = ac.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, t + idx * 0.11);
+      gain.gain.setValueAtTime(0.001, t + idx * 0.11);
+      gain.gain.exponentialRampToValueAtTime(0.065, t + idx * 0.11 + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0008, t + idx * 0.11 + 0.42);
+      osc.connect(gain).connect(ac.destination);
+      osc.start(t + idx * 0.11);
+      osc.stop(t + idx * 0.11 + 0.44);
+    });
+  }
+
+  function playDangerBlip() {
+    const nowMs = performance.now();
+    if (nowMs - lastHazardAt < 450) return;
+    lastHazardAt = nowMs;
+    const ac = ensureCtx();
+    if (!ac || ac.state !== 'running') return;
+    const t = ac.currentTime;
+    const osc = ac.createOscillator();
+    const gain = ac.createGain();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(210, t);
+    osc.frequency.linearRampToValueAtTime(145, t + 0.16);
+    gain.gain.setValueAtTime(0.035, t);
+    gain.gain.exponentialRampToValueAtTime(0.0008, t + 0.18);
+    osc.connect(gain).connect(ac.destination);
+    osc.start(t);
+    osc.stop(t + 0.19);
+  }
+
+  return { playReleaseGrain, playCompleteChime, playDangerBlip };
+}
+
+const fasciaAudio = createFasciaAudio();
 
 const urlParams = new URLSearchParams(window.location.search);
 const initialLang = urlParams.get('lang') === 'en' ? 'en' : 'zh';
@@ -70,12 +149,20 @@ const initialChainId = urlParams.has('chain')
     ? null
     : 'upper-crossed';
 const initialShader = SHADER_MODES.includes(urlParams.get('shader')) ? urlParams.get('shader') : 'thermal';
+const initialBallMode = urlParams.get('ball') === '1';
+const initialReleaseVal = Number(urlParams.get('release')) || 0;
+const initialSitHours = urlParams.has('sit') ? Math.max(0, Math.min(12, Number(urlParams.get('sit')) || 6)) : 6;
 
 const uiState = {
   lang: initialLang,
+  wideMode: false,
+  ballMode: initialBallMode,
+  releaseProgress: initialReleaseVal,
+  sittingHours: initialSitHours,
+  activeDanger: null,
   regionFilter: 'all',
   query: '',
-  selectedCode: triggerPointsByCode[initialPointCode] ? initialPointCode : 'TP05',
+  selectedCode: triggerPointsByCode[initialPointCode] ? initialPointCode : 'TP03',
   activeChainId: postureChainsById[initialChainId] ? initialChainId : null,
   activeHotId: null,
   quizActive: false,
@@ -96,7 +183,7 @@ function showToast(msg) {
   clearTimeout(uiState.toastTimer);
   uiState.toastTimer = setTimeout(() => {
     toast.hidden = true;
-  }, 3200);
+  }, 3000);
 }
 
 function syncUrlParams() {
@@ -115,6 +202,9 @@ atlas = mountTriggerPointAtlas(el('canvasHost'), {
   chain: uiState.activeChainId,
   material: initialShader,
   lang: uiState.lang,
+  ballMode: uiState.ballMode,
+  initialReleaseProgress: uiState.releaseProgress,
+  sittingHours: uiState.sittingHours,
   showReferral: true,
   showRuler: true,
   showLabels: true,
@@ -145,6 +235,31 @@ atlas = mountTriggerPointAtlas(el('canvasHost'), {
     });
     if (atlas) updateTelemetry(atlas.getActivePoint());
   },
+  onBallModeChange: (enabled) => {
+    uiState.ballMode = enabled;
+    syncBallHud();
+  },
+  onBallProgress: ({ progress, releasing, justCompleted }) => {
+    uiState.releaseProgress = progress;
+    if (releasing && progress < 1) {
+      fasciaAudio.playReleaseGrain(progress);
+    }
+    if (justCompleted) {
+      fasciaAudio.playCompleteChime();
+    }
+    syncBallHud(releasing);
+    if (atlas) updateTelemetry(atlas.getActivePoint());
+  },
+  onDangerZone: (danger) => {
+    uiState.activeDanger = danger;
+    if (danger) fasciaAudio.playDangerBlip();
+    renderDangerBanner();
+  },
+  onSittingChange: (hrs) => {
+    uiState.sittingHours = hrs;
+    renderSittingHud();
+    if (atlas) updateTelemetry(atlas.getActivePoint());
+  },
   onReverseLookup: ({ matches }) => {
     renderReverseLookupBar(matches);
   },
@@ -153,12 +268,67 @@ atlas = mountTriggerPointAtlas(el('canvasHost'), {
   },
 });
 
+function syncBallHud(releasing = false) {
+  const t = UI_TEXT[uiState.lang];
+  const btn = el('ballModeToggleBtn');
+  const tryBtn = el('dossierTryBallBtn');
+  const hud = el('ballStatusHud');
+
+  btn.classList.toggle('active', uiState.ballMode);
+  btn.textContent = uiState.ballMode ? t.ballModeActiveBtn : t.ballModeBtn;
+  tryBtn.classList.toggle('active', uiState.ballMode);
+
+  hud.hidden = !uiState.ballMode;
+  if (!uiState.ballMode) return;
+
+  const pct = Math.round(uiState.releaseProgress * 100);
+  const circum = 94.25;
+  el('ballRingArc').setAttribute('stroke-dashoffset', String((circum * (1 - uiState.releaseProgress)).toFixed(2)));
+  el('ballPctText').textContent = `${pct}%`;
+  hud.classList.toggle('done', pct >= 100);
+
+  if (pct >= 100) {
+    el('ballHintText').textContent = t.tactile.ballDone;
+  } else if (releasing || pct > 0) {
+    el('ballHintText').textContent = `${t.tactile.ballReleasing} (${pct}%)`;
+  } else {
+    el('ballHintText').textContent = t.tactile.ballIdleHint;
+  }
+}
+
+function renderDangerBanner() {
+  const banner = el('dangerAlertHud');
+  if (!uiState.activeDanger || !uiState.ballMode) {
+    banner.hidden = true;
+    return;
+  }
+  const t = UI_TEXT[uiState.lang].tactile;
+  const z = uiState.activeDanger.zone;
+  const zName = uiState.lang === 'en' ? z.enName : z.name;
+  banner.textContent = `${t.dangerPrefix}${zName}${t.dangerSuffix}`;
+  banner.hidden = false;
+}
+
+function renderSittingHud() {
+  const t = UI_TEXT[uiState.lang].tactile;
+  const hrs = uiState.sittingHours;
+  el('sittingSlider').value = String(hrs);
+  el('sittingLabel').textContent = t.sitLabel;
+
+  const stageIdx = hrs <= 2 ? 0 : hrs <= 5 ? 1 : hrs <= 8 ? 2 : 3;
+  const stageText = t.sitStages[stageIdx].replace(/^\d+h\+?\s*/, '');
+  const badge = el('sittingStageBadge');
+  badge.textContent = `${hrs}h ${stageText}`;
+  badge.className = `sit-badge ${hrs <= 3 ? 'calm' : hrs <= 7 ? 'warn' : 'flare'}`;
+}
+
 function renderStaticI18n() {
   const t = UI_TEXT[uiState.lang];
   document.documentElement.lang = uiState.lang === 'en' ? 'en' : 'zh-CN';
 
   el('brandTitle').textContent = t.brandTitle;
   el('brandSub').textContent = t.brandSub;
+  el('wideToggleBtn').textContent = uiState.wideMode ? t.wideActiveBtn : t.wideBtn;
   el('langToggleBtn').textContent = t.langBtn;
   el('langToggleBtn').title = t.langTitle;
   el('quizToggleBtn').textContent = uiState.quizActive ? t.quizActiveBtn : t.quizBtn;
@@ -175,16 +345,15 @@ function renderStaticI18n() {
 
   el('teleCulpritLabel').textContent = t.telemetry.culpritCode;
   el('teleSpanLabel').textContent = t.telemetry.referralSpan;
-  el('teleZonesLabel').textContent = t.telemetry.zonesCount;
+  el('teleTensionLabel').textContent = t.telemetry.tensionLoad;
   el('teleModeLabel').textContent = t.telemetry.mode;
-  el('clickBodyHint').textContent = t.clickBodyHint;
   el('reverseMatchLabel').textContent = t.clickReverseBadge;
+  el('resetKnotBtn').textContent = t.tactile.resetKnot;
 
   el('legPain').textContent = t.legend.painZone;
   el('legCulprit').textContent = t.legend.culprit;
   el('legArc').textContent = t.legend.arc;
 
-  // Shader & View Dock buttons
   document.querySelectorAll('#shaderGroup .dock-btn').forEach((b) => {
     b.textContent = t.shaders[b.dataset.shader] || b.dataset.shader;
   });
@@ -198,19 +367,22 @@ function renderStaticI18n() {
   el('toggleBilateralBtn').textContent = t.toggles.bilateral;
   el('toggleRotateBtn').textContent = t.toggles.rotate;
 
-  // Dossier headings
+  // Compact Right Panel
   el('dossierCulpritTag').textContent = t.dossier.culpritTag;
+  el('dossierTryBallBtn').textContent = t.dossier.tryBallBtn;
+  el('badgeLocLbl').textContent = t.dossier.badgeLoc;
+  el('badgeRelLbl').textContent = t.dossier.badgeRel;
+  el('badgeWarnLbl').textContent = t.dossier.badgeWarn;
+  el('replayRulerBtn').textContent = t.dossier.replayRuler;
   el('referredTitle').textContent = t.dossier.referredTitle;
   el('symptomsTitle').textContent = t.dossier.symptomsTitle;
-  el('habitTitle').textContent = t.dossier.habitTitle;
-  el('rulerTitle').textContent = t.dossier.rulerTitle;
-  el('replayRulerBtn').textContent = t.dossier.replayRuler;
-  el('releaseTitle').textContent = t.dossier.releaseTitle;
-  el('redFlagTitle').textContent = t.dossier.redFlagTitle;
-  el('acupointTitle').textContent = t.dossier.acupointTitle;
   el('acupointJumpText').textContent = t.dossier.acupointJump;
   el('chainBoxTitle').textContent = t.dossier.chainBoxTitle;
-  el('chainOrderLabel').textContent = t.dossier.chainOrderLabel;
+  el('detailsSummary').textContent = t.dossier.detailsSummary;
+  el('habitTitle').textContent = t.dossier.habitTitle;
+  el('rulerTitle').textContent = t.dossier.rulerTitle;
+  el('releaseTitle').textContent = t.dossier.releaseTitle;
+  el('redFlagTitle').textContent = t.dossier.redFlagTitle;
   el('disclaimerShort').textContent = t.disclaimerShort;
 
   // Quiz card
@@ -236,6 +408,9 @@ function renderStaticI18n() {
   el('forkEditLink').textContent = t.contrib.forkEditBtn;
   el('openIssueLink').textContent = t.contrib.issueBtn;
 
+  syncBallHud();
+  renderSittingHud();
+  renderDangerBanner();
   renderHotShortcuts();
   renderChainsGrid();
   renderRegionTabs();
@@ -277,12 +452,15 @@ function renderChainsGrid() {
   wrap.innerHTML = postureChains
     .map((c) => {
       const lc = localizeChain(c, uiState.lang);
-      const shortTitle = lc.displayName.split('·')[0].trim();
+      const shortTitle = lc.displayName
+        .split('·')[0]
+        .replace(/Chain$/i, '')
+        .trim();
       const active = uiState.activeChainId === c.id ? 'active' : '';
       return `
         <button class="chain-btn ${active}" data-chain="${c.id}" type="button">
           <strong>${shortTitle}</strong>
-          <span>${c.pointCodes.join(' → ')}</span>
+          <em>${c.pointCodes.length}✕</em>
         </button>
       `;
     })
@@ -335,7 +513,6 @@ function renderDirectoryList() {
   const matches = searchTriggerPoints(uiState.query, { region: uiState.regionFilter });
   el('directoryCount').textContent = String(matches.length);
 
-  // Sync 3D marker filter when user filters region or types search query
   if (uiState.regionFilter !== 'all' || uiState.query.trim()) {
     atlas.setVisibleCodes(matches.map((p) => p.code));
   } else {
@@ -347,17 +524,16 @@ function renderDirectoryList() {
     .map((p) => {
       const lp = localizePoint(p, uiState.lang);
       const active = p.code === uiState.selectedCode ? 'active' : '';
-      const zoneText = lp.displayZones[0]?.displayLabel || '';
       return `
         <button class="pt-item ${active}" data-code="${p.code}" type="button">
-          <div class="pt-main">
-            <div class="pt-title-line">
-              <span class="pt-code">${p.code}</span>
-              <span>${lp.displayName}</span>
-            </div>
-            <div class="pt-zone-sub">🔴 ${zoneText}</div>
+          <div class="pt-title-line">
+            <span class="pt-code">${p.code}</span>
+            <span class="pt-name">${lp.shortDisplayName}</span>
           </div>
-          <span class="pt-span-tag">Δ${p.referralSpanCm}cm</span>
+          <div class="pt-right-chips">
+            <span class="pt-pain-chip">🔴 ${lp.painChip}</span>
+            <span class="pt-span-tag">Δ${p.referralSpanCm}cm</span>
+          </div>
         </button>
       `;
     })
@@ -375,14 +551,18 @@ function renderDirectoryList() {
 
 function renderChainCard() {
   const box = el('activeChainCard');
+  const detailWrap = el('detailsChainWrap');
   if (!uiState.activeChainId || !postureChainsById[uiState.activeChainId]) {
     box.hidden = true;
+    detailWrap.hidden = true;
     return;
   }
   box.hidden = false;
+  detailWrap.hidden = false;
+
   const chain = localizeChain(postureChainsById[uiState.activeChainId], uiState.lang);
   el('chainHotTag').textContent = chain.displayHotTag;
-  el('chainCardName').textContent = chain.displayName;
+  el('chainCardName').textContent = chain.displayName.split('·')[0].trim();
   el('chainCardMechanism').textContent = chain.displayMechanism;
   el('chainCardOrder').textContent = chain.displayReleaseOrder;
 
@@ -392,7 +572,8 @@ function renderChainCard() {
       const pt = localizePoint(triggerPointsByCode[code], uiState.lang);
       if (!pt) return '';
       const active = code === uiState.selectedCode ? 'active' : '';
-      return `<button class="chain-step-pill ${active}" data-chain-pt="${code}" type="button">${idx + 1}. ${pt.displayName}</button>`;
+      const arrow = idx < chain.pointCodes.length - 1 ? '<span class="chain-arrow">➔</span>' : '';
+      return `<button class="chain-step-pill ${active}" data-chain-pt="${code}" type="button">${idx + 1} ${pt.shortDisplayName}</button>${arrow}`;
     })
     .join('');
 
@@ -409,25 +590,31 @@ function renderDossier(pt) {
 
   el('dossierRegionBadge').textContent = lp.displayRegion;
   el('dossierCode').textContent = pt.code;
-  el('dossierName').textContent = lp.displayName;
-  el('dossierLatin').textContent = lp.secondaryName;
+  el('dossierName').textContent = lp.shortDisplayName;
+  el('dossierLatin').textContent = uiState.lang === 'en' ? pt.latin : pt.enName;
 
   el('dossierSpanText').textContent =
     uiState.lang === 'en'
-      ? `Cross-Regional Referral Span ≈ ${pt.referralSpanCm} cm ${pt.isDistantReferral ? '· DISTANT CULPRIT' : '· LOCAL'}`
-      : `声东击西传导跨度 ≈ ${pt.referralSpanCm} cm ${pt.isDistantReferral ? '· 远端隐藏真凶' : '· 邻近投射'}`;
+      ? `Δ ${pt.referralSpanCm} cm · ${pt.isDistantReferral ? 'DISTANT' : 'LOCAL'}`
+      : `跨度 Δ ${pt.referralSpanCm} cm · ${pt.isDistantReferral ? '远端真凶' : '邻近'}`;
   el('dossierSpanFill').style.width = `${Math.min(100, Math.max(18, pt.referralSpanCm * 2.1))}%`;
 
-  el('dossierZonesList').innerHTML = lp.displayZones
-    .map((z) => `<li>${z.displayLabel}</li>`)
+  // 3 Crisp Visual Action Badges
+  el('badgeLocVal').textContent = lp.rulerChip;
+  el('badgeRelVal').textContent = lp.releaseChip;
+  el('badgeWarnVal').textContent = lp.warnChip;
+
+  // Compact chips instead of bullets/paragraphs
+  el('dossierZonesChips').innerHTML = lp.displayZones
+    .map((z) => `<span class="zone-chip">🔴 ${z.displayLabel}</span>`)
     .join('');
 
   el('dossierSymptoms').innerHTML = lp.displaySymptoms
     .map((s) => `<span class="symptom-chip">${s}</span>`)
     .join('');
 
+  // Collapsible clinical details drawer content
   el('dossierHabit').textContent = lp.displayHabit;
-  el('dossierRulerFormula').textContent = `${lp.displayRuler.displayAnchorA} ↔ ${lp.displayRuler.displayAnchorB} · ${lp.displayRuler.displayBadge}`;
   el('dossierRulerTip').textContent = lp.displayRuler.displayTip;
   el('dossierRelease').textContent = lp.displayRelease;
   el('dossierRedFlag').textContent = lp.displayRedFlag;
@@ -435,7 +622,7 @@ function renderDossier(pt) {
   const acuSec = el('acupointCrossSection');
   if (pt.relatedAcupoint) {
     acuSec.hidden = false;
-    el('dossierAcupointCode').textContent = `${pt.relatedAcupoint.code} · ${pt.relatedAcupoint.name}`;
+    el('dossierAcupointCode').textContent = `🏺 ${pt.relatedAcupoint.code} · ${pt.relatedAcupoint.name}`;
     el('dossierAcupointLink').href = pt.relatedAcupoint.url;
   } else {
     acuSec.hidden = true;
@@ -448,13 +635,26 @@ function updateTelemetry(pt) {
   const modeLabels = {
     thermal: 'THERMAL IR',
     fascia: 'MYOFASCIA',
-    biomech: 'BIOMECH MATTE',
+    biomech: 'BIOMECH',
     neuro: 'NEURO X-RAY',
   };
-  el('teleCulpritVal').textContent = `${pt.code} · ${uiState.lang === 'en' ? pt.enName.split(' ')[0] : pt.name.slice(0, 5)}`;
+  const lp = localizePoint(pt, uiState.lang);
+  el('teleCulpritVal').textContent = `${pt.code} · ${lp.shortDisplayName}`;
   el('teleSpanVal').textContent = `≈ ${pt.referralSpanCm} cm`;
-  el('teleZonesVal').textContent =
-    uiState.lang === 'en' ? `${pt.referredZones.length} ZONES` : `${pt.referredZones.length} 处热区`;
+
+  // Live Muscle Tension Load % combining sitting duration (0..12h) and fascia-ball release (0..100%)
+  const baseTension = 22 + Math.round((uiState.sittingHours / 12) * 76);
+  const effectiveTension = Math.max(8, Math.round(baseTension * (1 - uiState.releaseProgress * 0.84)));
+  const tEl = el('teleTensionVal');
+  tEl.textContent = `${effectiveTension}%`;
+  tEl.className = `tele-v ${effectiveTension <= 34 ? 'lime' : effectiveTension <= 72 ? 'coral' : 'coral'}`;
+  const fill = el('teleTensionFill');
+  fill.style.width = `${effectiveTension}%`;
+  fill.style.background =
+    uiState.releaseProgress >= 0.99
+      ? 'linear-gradient(90deg, #00e5ff, #a3e635)'
+      : 'linear-gradient(90deg, #a3e635, #ff7a45, #ff4d4f)';
+
   el('teleModeVal').textContent = modeLabels[st.material] || st.material.toUpperCase();
 }
 
@@ -469,7 +669,7 @@ function renderReverseLookupBar(matches) {
   pills.innerHTML = matches
     .map((m, idx) => {
       const lp = localizePoint(m.point, uiState.lang);
-      return `<button class="rev-pill ${idx === 0 ? 'active' : ''}" data-rev="${m.point.code}" type="button">#${idx + 1} ✕ ${lp.displayName} (${m.point.code})</button>`;
+      return `<button class="rev-pill ${idx === 0 ? 'active' : ''}" data-rev="${m.point.code}" type="button">#${idx + 1} ✕ ${lp.shortDisplayName}</button>`;
     })
     .join('');
 
@@ -482,7 +682,7 @@ function renderReverseLookupBar(matches) {
   });
 }
 
-/* ---------------- Blind Culprit 3D Quiz (`#quizToggleBtn`) ---------------- */
+/* ---------------- Blind Culprit 3D Quiz ---------------- */
 function renderQuizCaseText() {
   const t = UI_TEXT[uiState.lang].quiz;
   const item = QUIZ_DECK[uiState.quizIdx % QUIZ_DECK.length];
@@ -521,7 +721,7 @@ function handleQuizAnswer(res) {
   };
   const fb = el('quizFeedbackBox');
   fb.hidden = false;
-  fb.innerHTML = `<strong>${msgMap[res.grade]}</strong><br/><span>✕ ${lp.displayName} (${res.point.code}) · ${t.distanceUnit} ≈ ${res.errorCm} cm (+${res.pointsAwarded} pts)</span>`;
+  fb.innerHTML = `<strong>${msgMap[res.grade]}</strong><br/><span>✕ ${lp.shortDisplayName} (${res.point.code}) · ${t.distanceUnit} ≈ ${res.errorCm} cm (+${res.pointsAwarded})</span>`;
 }
 
 function stopQuizIfActive() {
@@ -533,7 +733,7 @@ function stopQuizIfActive() {
   atlas.stopQuiz();
 }
 
-/* ---------------- Auto Tour (`#tourToggleBtn`) ---------------- */
+/* ---------------- Auto Tour ---------------- */
 function toggleAutoTour() {
   const t = UI_TEXT[uiState.lang];
   if (uiState.tourTimer) {
@@ -554,7 +754,7 @@ function toggleAutoTour() {
   };
 
   stepTour();
-  uiState.tourTimer = setInterval(stepTour, 4200);
+  uiState.tourTimer = setInterval(stepTour, 4000);
   el('tourToggleBtn').textContent = t.tourActiveBtn;
 }
 
@@ -589,14 +789,7 @@ function buildContribJsonObject() {
     region: reg,
     pos,
     bilateral: true,
-    referredZones: [
-      {
-        label: zLabel,
-        enLabel: zLabel,
-        pos: zPos,
-        radius: 0.24,
-      },
-    ],
+    referredZones: [{ label: zLabel, enLabel: zLabel, pos: zPos, radius: 0.24 }],
     symptoms: syms.length ? syms : [zLabel],
     enSymptoms: syms.length ? syms : [zLabel],
     selfRelease: release,
@@ -623,6 +816,34 @@ function refreshContribPreview() {
 }
 
 /* ---------------- Bind UI Controls ---------------- */
+el('wideToggleBtn').onclick = () => {
+  uiState.wideMode = !uiState.wideMode;
+  el('workspaceGrid').classList.toggle('wide-mode', uiState.wideMode);
+  el('wideToggleBtn').classList.toggle('active', uiState.wideMode);
+  el('wideToggleBtn').textContent = uiState.wideMode
+    ? UI_TEXT[uiState.lang].wideActiveBtn
+    : UI_TEXT[uiState.lang].wideBtn;
+};
+
+el('ballModeToggleBtn').onclick = () => {
+  stopQuizIfActive();
+  atlas.setBallMode(!uiState.ballMode);
+};
+
+el('dossierTryBallBtn').onclick = () => {
+  stopQuizIfActive();
+  atlas.setBallMode(true);
+  atlas.focusPoint();
+};
+
+el('resetKnotBtn').onclick = () => {
+  atlas.resetBallRelease();
+};
+
+el('sittingSlider').addEventListener('input', (e) => {
+  atlas.setSittingHours(Number(e.target.value));
+});
+
 el('langToggleBtn').onclick = () => {
   uiState.lang = uiState.lang === 'en' ? 'zh' : 'en';
   atlas.setLanguage(uiState.lang);
@@ -635,6 +856,7 @@ el('quizToggleBtn').onclick = () => {
     stopQuizIfActive();
   } else {
     if (uiState.tourTimer) toggleAutoTour();
+    if (uiState.ballMode) atlas.setBallMode(false);
     uiState.quizActive = true;
     el('reverseMatchBar').hidden = true;
     el('quizHudCard').hidden = false;
@@ -651,7 +873,7 @@ el('quizRevealBtn').onclick = () => {
     const lp = localizePoint(pt, uiState.lang);
     const fb = el('quizFeedbackBox');
     fb.hidden = false;
-    fb.innerHTML = `<strong>✕ ${lp.displayName} (${pt.code})</strong><br/><span>${lp.displayRuler.displayTip}</span>`;
+    fb.innerHTML = `<strong>✕ ${lp.shortDisplayName} (${pt.code})</strong> · <span>${lp.rulerChip}</span>`;
   }
 };
 

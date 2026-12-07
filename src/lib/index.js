@@ -29,4 +29,7 @@ export {
   localizeChain,
   createAtlasDataset,
   UI_TEXT,
+  QUICK_BADGES,
+  ANATOMICAL_DANGER_ZONES,
+  detectDangerZone,
 } from '../data/index.js';

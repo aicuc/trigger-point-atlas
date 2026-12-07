@@ -226,6 +226,8 @@ export function createReferralLayer(scene, humanMesh) {
   let impulseSprites = [];
   let labelAnchors = [];
   let chainGroup = null;
+  let releaseProgress = 0; // 0..1 (1 = knot fully released, red heat cools to calm cyan)
+  let sittingHours = 6; // 0..12h sitting overload simulator
 
   function clearGroupChildren(grp) {
     while (grp.children.length > 0) {
@@ -381,23 +383,50 @@ export function createReferralLayer(scene, humanMesh) {
   }
 
   function update(elapsed) {
+    const sitNorm = Math.max(0, Math.min(1, sittingHours / 12));
+    const sitBoost = 0.52 + sitNorm * 0.96; // 0.52 at 0h -> 1.0 at 6h -> 1.48 at 12h
+    const calmFactor = 1 - releaseProgress * 0.68;
+
+    const hotTint = new T.Color(0xffffff);
+    const coolCyanTint = new T.Color(0x00e5ff);
+    const patchTint = hotTint.clone().lerp(coolCyanTint, releaseProgress * 0.92);
+
     for (const patch of activePatches) {
-      const pulse = 0.76 + 0.22 * Math.sin(elapsed * 2.8 + patch.phase);
-      patch.mesh.material.opacity = pulse;
+      const pulseSpeed = (2.2 + sitNorm * 2.4) * calmFactor;
+      const pulse = (0.62 + 0.24 * Math.sin(elapsed * pulseSpeed + patch.phase)) * sitBoost * calmFactor;
+      patch.mesh.material.opacity = Math.min(0.98, Math.max(0.18, pulse));
+      patch.mesh.material.color.copy(patchTint);
+      const s = (0.86 + sitNorm * 0.28) * (1 - releaseProgress * 0.18);
+      patch.mesh.scale.setScalar(1);
+      // subtle breathing scale via opacity/color keeps surface vertices flush with skin
+      void s;
+    }
+
+    for (const arc of activeArcs) {
+      arc.material.opacity = Math.min(0.96, (0.58 + sitNorm * 0.36) * (1 - releaseProgress * 0.65));
     }
 
     const colorCyan = new T.Color(0x00e5ff);
-    const colorCoral = new T.Color(0xff4d4f);
+    const colorCoral = new T.Color(0xff4d4f).lerp(colorCyan, releaseProgress * 0.9);
+    const speedScale = (0.55 + sitNorm * 1.45) * (1 - releaseProgress * 0.65);
 
     for (const item of impulseSprites) {
-      const t = (elapsed * item.speed + item.offset) % 1;
+      const t = (elapsed * item.speed * speedScale + item.offset) % 1;
       item.curve.getPointAt(t, item.sprite.position);
       if (!item.isChain) {
         item.sprite.material.color.copy(colorCyan).lerp(colorCoral, t);
-        const s = 0.065 + 0.045 * Math.sin(t * Math.PI);
+        const s = (0.058 + 0.044 * Math.sin(t * Math.PI)) * (0.85 + sitNorm * 0.32);
         item.sprite.scale.set(s, s, s);
       }
     }
+  }
+
+  function setReleaseProgress(val) {
+    releaseProgress = Math.max(0, Math.min(1, Number(val) || 0));
+  }
+
+  function setSittingHours(hours) {
+    sittingHours = Math.max(0, Math.min(12, Number(hours) ?? 6));
   }
 
   function setVisible(v) {
@@ -420,6 +449,8 @@ export function createReferralLayer(scene, humanMesh) {
     update,
     clear,
     setVisible,
+    setReleaseProgress,
+    setSittingHours,
     getLabelAnchors,
     dispose,
   };
