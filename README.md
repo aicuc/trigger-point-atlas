@@ -5,7 +5,7 @@
 
 [**🇨🇳 简体中文**](./README.md) · [**🇺🇸 English**](./README.en.md)
 
-[![Live Demo](https://img.shields.io/badge/🌐_在线交互图谱-Live_3D_Studio-00e5ff?style=for-the-badge)](https://aicuc.github.io/trigger-point-atlas/)
+[![Live Demo](https://img.shields.io/badge/🌐_在线交互图谱-Live_3D_Studio-00e5ff?style=for-the-badge)](https://guantong.hicuc.com/)
 [![GitHub Stars](https://img.shields.io/github/stars/aicuc/trigger-point-atlas?style=for-the-badge&logo=github&color=f59e0b)](https://github.com/aicuc/trigger-point-atlas/stargazers)
 [![GitHub Forks](https://img.shields.io/github/forks/aicuc/trigger-point-atlas?style=for-the-badge&logo=github&color=a3e635)](https://github.com/aicuc/trigger-point-atlas/network/members)
 [![CI](https://img.shields.io/github/actions/workflow/status/aicuc/trigger-point-atlas/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/aicuc/trigger-point-atlas/actions/workflows/ci.yml)
@@ -14,7 +14,7 @@
 **「感觉太阳穴跳痛，真凶在肩膀；后背膏肓越揉越痛，真凶在颈侧斜角肌；以为腰突坐骨神经痛，真凶在臀小肌！」**  
 *A zero-dependency Three.js `<trigger-point-atlas>` Web Component, 44-point Travell & Simons bilingual JSON dataset, and 3D infrared thermography studio.*
 
-[**👉 启动在线 3D 交互工作站 (Live Demo)**](https://aicuc.github.io/trigger-point-atlas/) · [**🧩 Web Component 嵌入示例**](https://aicuc.github.io/trigger-point-atlas/examples/embed-demo.html) · [**🤝 零代码贡献激痛点 (Good First Issues)**](https://github.com/aicuc/trigger-point-atlas/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+[**👉 启动在线 3D 交互工作站 (Live Demo)**](https://guantong.hicuc.com/) · [**🧩 Web Component 嵌入示例**](https://guantong.hicuc.com/examples/embed-demo.html) · [**🤝 零代码贡献激痛点 (Good First Issues)**](https://github.com/aicuc/trigger-point-atlas/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
 
 </div>
 
@@ -39,7 +39,7 @@
 - 📐 **体表 3D 摸骨找结节定位尺 + 安全自救处方 + 禁区红旗警示**：每个激痛点均投射骨骼基准标尺（如 `C7 大椎 ↔ 肩峰中点`、`髂前上棘内侧窝`），给出 60 秒网球/花生球松解与拉伸方案，并明确标注**颈动脉窦、臂丛神经、腘窝血管、深静脉血栓 DVT 与马尾综合征红旗征**！
 - ⛓️ **6 大久坐与运动体态代偿链多点共振**：内置**上交叉综合征、下交叉久坐腰痛链、假性坐骨神经痛链（90%误以为腰突！）、鼠标手与手指发麻链、低头族偏头痛链、跑者膝与足底晨痛链**。
 - 🎯 **「揪出真凶」3D 临床牵涉痛盲测 + 2x 高清自救处方卡导出 + 中英双语实时切换 (`?lang=en|zh`)**。
-- 🏺 **现代肌筋膜 × 传统经穴空间同构联动**：44 个经典激痛点均关联空间高度重合的传统经穴编码（如 `GB20 风池`、`GB21 肩井`、`SI11 天宗`、`GB30 环跳`），支持一键跨站跳转至姊妹项目 [**观穴 3D 图谱**](https://aicuc.github.io/3d-acupoint-atlas/) 对比研习！
+- 🏺 **现代肌筋膜 × 传统经穴空间同构联动**：44 个经典激痛点均关联空间高度重合的传统经穴编码（如 `GB20 风池`、`GB21 肩井`、`SI11 天宗`、`GB30 环跳`），支持一键跨站跳转至姊妹项目 [**观穴 3D 图谱**](https://xuewei.hicuc.com/) 对比研习！
 
 ---
 
@@ -123,13 +123,13 @@ npm pack --dry-run   # 预检 npm 发布包清单
 
 | 项目 | 垂直领域 | 在线交互预览 | GitHub 仓库 |
 | :--- | :--- | :--- | :--- |
-| **🏺 观穴 GuanXue** | 3D 东方人体经络穴位与骨度取穴图谱 | [在线体验](https://aicuc.github.io/3d-acupoint-atlas/) | [aicuc/3d-acupoint-atlas](https://github.com/aicuc/3d-acupoint-atlas) |
-| **🎯 观痛 GuanTong** | 3D 肌筋膜激痛点、红外牵涉痛反查与体态代偿链图谱 | [在线体验](https://aicuc.github.io/trigger-point-atlas/) | [aicuc/trigger-point-atlas](https://github.com/aicuc/trigger-point-atlas) |
-| **🍵 辨茶 BianCha** | 体质辨识与节气草本茶饮配伍罗盘 | [在线体验](https://aicuc.github.io/herbal-tea-compass/) | [aicuc/herbal-tea-compass](https://github.com/aicuc/herbal-tea-compass) |
-| **🏯 观构 GuanGou** | 3D 东方古建斗拱榫卯与屋顶规制爆炸拆解图谱 | [在线体验](https://aicuc.github.io/dougong-3d-atlas/) | [aicuc/dougong-3d-atlas](https://github.com/aicuc/dougong-3d-atlas) |
-| **🚨 破门 PoMen** | 3D 新能源车断电机械开门与破窗逃生图谱 | [在线体验](https://aicuc.github.io/ev-escape-atlas/) | [aicuc/ev-escape-atlas](https://github.com/aicuc/ev-escape-atlas) |
-| **🏠 透壁 TouBi** | 3D 房屋隐蔽工程与反味/漏水/串串房排查沙盘 | [在线体验](https://aicuc.github.io/home-xray-lab/) | [aicuc/home-xray-lab](https://github.com/aicuc/home-xray-lab) |
-| **💊 辨药 BianYao** | 家庭药箱混吃冲突与中成药隐形西药雷达 | [在线体验](https://aicuc.github.io/otc-conflict-radar/) | [aicuc/otc-conflict-radar](https://github.com/aicuc/otc-conflict-radar) |
+| **🏺 观穴 GuanXue** | 3D 东方人体经络穴位与骨度取穴图谱 | [在线体验](https://xuewei.hicuc.com/) | [aicuc/3d-acupoint-atlas](https://github.com/aicuc/3d-acupoint-atlas) |
+| **🎯 观痛 GuanTong** | 3D 肌筋膜激痛点、红外牵涉痛反查与体态代偿链图谱 | [在线体验](https://guantong.hicuc.com/) | [aicuc/trigger-point-atlas](https://github.com/aicuc/trigger-point-atlas) |
+| **🍵 辨茶 BianCha** | 体质辨识与节气草本茶饮配伍罗盘 | [在线体验](https://guancao.hicuc.com/) | [aicuc/herbal-tea-compass](https://github.com/aicuc/herbal-tea-compass) |
+| **🏯 观构 GuanGou** | 3D 东方古建斗拱榫卯与屋顶规制爆炸拆解图谱 | [在线体验](https://guangou.hicuc.com/) | [aicuc/dougong-3d-atlas](https://github.com/aicuc/dougong-3d-atlas) |
+| **🚨 破门 PoMen** | 3D 新能源车断电机械开门与破窗逃生图谱 | [在线体验](https://pomen.hicuc.com/) | [aicuc/ev-escape-atlas](https://github.com/aicuc/ev-escape-atlas) |
+| **🏠 透壁 TouBi** | 3D 房屋隐蔽工程与反味/漏水/串串房排查沙盘 | [在线体验](https://toubi.hicuc.com/) | [aicuc/home-xray-lab](https://github.com/aicuc/home-xray-lab) |
+| **💊 辨药 BianYao** | 家庭药箱混吃冲突与中成药隐形西药雷达 | [在线体验](https://bianyao.hicuc.com/) | [aicuc/otc-conflict-radar](https://github.com/aicuc/otc-conflict-radar) |
 
 ---
 

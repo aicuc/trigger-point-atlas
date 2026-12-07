@@ -5,7 +5,7 @@
 
 [**🇨🇳 简体中文**](./README.md) · [**🇺🇸 English**](./README.en.md)
 
-[![Live Demo](https://img.shields.io/badge/🌐_Live_3D_Studio-Open_Atlas-00e5ff?style=for-the-badge)](https://aicuc.github.io/trigger-point-atlas/?lang=en)
+[![Live Demo](https://img.shields.io/badge/🌐_Live_3D_Studio-Open_Atlas-00e5ff?style=for-the-badge)](https://guantong.hicuc.com/?lang=en)
 [![GitHub Stars](https://img.shields.io/github/stars/aicuc/trigger-point-atlas?style=for-the-badge&logo=github&color=f59e0b)](https://github.com/aicuc/trigger-point-atlas/stargazers)
 [![GitHub Forks](https://img.shields.io/github/forks/aicuc/trigger-point-atlas?style=for-the-badge&logo=github&color=a3e635)](https://github.com/aicuc/trigger-point-atlas/network/members)
 [![CI](https://img.shields.io/github/actions/workflow/status/aicuc/trigger-point-atlas/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/aicuc/trigger-point-atlas/actions/workflows/ci.yml)
@@ -13,7 +13,7 @@
 
 *Feel a throbbing temple headache? The culprit is in your Upper Trapezius. Inner shoulder-blade ache? Check your neck Scalenes. Sciatica-like leg pain? Check Gluteus Minimus!*
 
-[**👉 Launch Live 3D Studio (`?lang=en`)**](https://aicuc.github.io/trigger-point-atlas/?lang=en) · [**🧩 Web Component Embed Demo**](https://aicuc.github.io/trigger-point-atlas/examples/embed-demo.html) · [**🤝 Contribute a Trigger Point**](https://github.com/aicuc/trigger-point-atlas/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+[**👉 Launch Live 3D Studio (`?lang=en`)**](https://guantong.hicuc.com/?lang=en) · [**🧩 Web Component Embed Demo**](https://guantong.hicuc.com/examples/embed-demo.html) · [**🤝 Contribute a Trigger Point**](https://github.com/aicuc/trigger-point-atlas/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
 
 </div>
 
@@ -94,13 +94,13 @@ Explore and **Star ⭐ / Fork 🍴** our sibling **zero-dependency, embeddable 3
 
 | Project | Domain | Live Interactive Studio | Repository |
 | :--- | :--- | :--- | :--- |
-| **🏺 观穴 GuanXue** | 3D Oriental Acupoint, Meridian & Proportional Bone-Ruler Atlas | [Live Demo](https://aicuc.github.io/3d-acupoint-atlas/) | [aicuc/3d-acupoint-atlas](https://github.com/aicuc/3d-acupoint-atlas) |
-| **🎯 观痛 GuanTong** | 3D Myofascial Trigger Point, Referred Pain & Posture Chain Atlas | [Live Demo](https://aicuc.github.io/trigger-point-atlas/?lang=en) | [aicuc/trigger-point-atlas](https://github.com/aicuc/trigger-point-atlas) |
-| **🍵 辨茶 BianCha** | Constitutional Herbal Tea & Solar-Term Pairing Compass | [Live Demo](https://aicuc.github.io/herbal-tea-compass/) | [aicuc/herbal-tea-compass](https://github.com/aicuc/herbal-tea-compass) |
-| **🏯 观构 GuanGou** | 3D Ancient Chinese Timber, Dougong & Joinery Exploded Atlas | [Live Demo](https://aicuc.github.io/dougong-3d-atlas/) | [aicuc/dougong-3d-atlas](https://github.com/aicuc/dougong-3d-atlas) |
-| **🚨 破门 PoMen** | 3D EV Power-Loss Mechanical Door Release & Escape Atlas | [Live Demo](https://aicuc.github.io/ev-escape-atlas/) | [aicuc/ev-escape-atlas](https://github.com/aicuc/ev-escape-atlas) |
-| **🏠 透壁 TouBi** | 3D Home Hidden Plumbing, Odor & Inspection X-Ray Lab | [Live Demo](https://aicuc.github.io/home-xray-lab/) | [aicuc/home-xray-lab](https://github.com/aicuc/home-xray-lab) |
-| **💊 辨药 BianYao** | Household OTC Medication Overlap & Hidden Ingredient Radar | [Live Demo](https://aicuc.github.io/otc-conflict-radar/) | [aicuc/otc-conflict-radar](https://github.com/aicuc/otc-conflict-radar) |
+| **🏺 观穴 GuanXue** | 3D Oriental Acupoint, Meridian & Proportional Bone-Ruler Atlas | [Live Demo](https://xuewei.hicuc.com/) | [aicuc/3d-acupoint-atlas](https://github.com/aicuc/3d-acupoint-atlas) |
+| **🎯 观痛 GuanTong** | 3D Myofascial Trigger Point, Referred Pain & Posture Chain Atlas | [Live Demo](https://guantong.hicuc.com/?lang=en) | [aicuc/trigger-point-atlas](https://github.com/aicuc/trigger-point-atlas) |
+| **🍵 辨茶 BianCha** | Constitutional Herbal Tea & Solar-Term Pairing Compass | [Live Demo](https://guancao.hicuc.com/) | [aicuc/herbal-tea-compass](https://github.com/aicuc/herbal-tea-compass) |
+| **🏯 观构 GuanGou** | 3D Ancient Chinese Timber, Dougong & Joinery Exploded Atlas | [Live Demo](https://guangou.hicuc.com/) | [aicuc/dougong-3d-atlas](https://github.com/aicuc/dougong-3d-atlas) |
+| **🚨 破门 PoMen** | 3D EV Power-Loss Mechanical Door Release & Escape Atlas | [Live Demo](https://pomen.hicuc.com/) | [aicuc/ev-escape-atlas](https://github.com/aicuc/ev-escape-atlas) |
+| **🏠 透壁 TouBi** | 3D Home Hidden Plumbing, Odor & Inspection X-Ray Lab | [Live Demo](https://toubi.hicuc.com/) | [aicuc/home-xray-lab](https://github.com/aicuc/home-xray-lab) |
+| **💊 辨药 BianYao** | Household OTC Medication Overlap & Hidden Ingredient Radar | [Live Demo](https://bianyao.hicuc.com/) | [aicuc/otc-conflict-radar](https://github.com/aicuc/otc-conflict-radar) |
 
 ---
 

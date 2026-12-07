@@ -51,7 +51,7 @@ test('curates 44+ canonical Travell & Simons bilingual trigger points across 5 r
     assert.ok(p.redFlag.includes('⚠️') && p.enRedFlag.includes('⚠️'), `${p.code} missing ⚠️ red-flag warning`);
     assert.ok(p.bonyRuler?.anchorA?.pos && p.bonyRuler?.anchorB?.pos, `${p.code} missing 3D bony ruler`);
     assert.ok(
-      p.relatedAcupoint?.url?.startsWith('https://aicuc.github.io/3d-acupoint-atlas/?point='),
+      p.relatedAcupoint?.url?.startsWith('https://xuewei.hicuc.com/?point='),
       `${p.code} missing cross-atlas acupoint URL`
     );
   }

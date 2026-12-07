@@ -43,7 +43,7 @@ export const triggerPoints = [...UPPER_TRIGGER_POINTS, ...LOWER_TRIGGER_POINTS].
   const referralSpanCm = computeReferralSpanCm(raw);
   const qb = QUICK_BADGES[raw.code] || {};
   const acupointUrl = raw.relatedAcupoint?.code
-    ? `https://aicuc.github.io/3d-acupoint-atlas/?point=${encodeURIComponent(raw.relatedAcupoint.code)}`
+    ? `https://xuewei.hicuc.com/?point=${encodeURIComponent(raw.relatedAcupoint.code)}`
     : null;
 
   return {
